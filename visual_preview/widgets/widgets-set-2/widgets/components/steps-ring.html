@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Steps Ring · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .st { width: min(260px, 88vw); background: #fff; border-radius: 22px; padding: 20px; box-shadow: var(--shadow); }
+    .st-head { color: var(--steps); font-weight: 700; display: flex; gap: 8px; align-items: center; }
+    .st-sub { color: var(--muted); font-size: 13px; margin: 2px 0 16px; }
+    .ring-wrap { position: relative; width: 180px; height: 180px; margin: 0 auto 8px; }
+    .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-val { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+    .ring-val strong { font-size: 36px; letter-spacing: -0.03em; }
+    .ring-val span { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="steps-ring" data-widget-id="steps-ring" data-ref-set="widgets-set-2">
+
+      <div class="st">
+        <div class="st-head mw-a">🚶 Steps</div>
+        <div class="st-sub mw-a">Let's move forward!</div>
+        <div class="ring-wrap mw-b">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#e8ece8" stroke-width="10"/>
+            <circle id="prog" cx="60" cy="60" r="48" fill="none" stroke="var(--steps)" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+          <div class="ring-val"><strong id="val">0</strong><span>Your Goal: 10000</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("steps-ring"), (gsap, tl, root, { countUp }) => {
+      const circ = 2 * Math.PI * 48;
+      gsap.set("#prog", { strokeDasharray: circ, strokeDashoffset: circ });
+      const val = countUp(root.querySelector("#val"), 6844);
+      tl.from(root.querySelector(".st"), { scale: 0.92, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .to("#prog", { strokeDashoffset: circ * (1 - 0.6844), duration: 1.15, ease: "power2.out" }, 0.15)
+        .to(val.proxy, { v: 6844, duration: 1.15, ease: "power2.out", onUpdate: val.apply }, 0.15)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

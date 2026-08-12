@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heart Rate · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .hh { width: min(240px, 86vw); background: #fff; border-radius: 24px; padding: 20px; box-shadow: var(--shadow-sm); }
+    .hh-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .hh-title { font-weight: 700; }
+    .hh-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .hh-ico { width: 36px; height: 36px; border-radius: 50%; background: #ff3b30; color: #fff; display: grid; place-items: center; box-shadow: 0 0 16px rgba(255,59,48,.35); }
+    .hh-chart { height: 72px; margin: 8px 0 12px; }
+    .hh-chart svg { width: 100%; height: 100%; }
+    .hh-val { font-size: 32px; font-weight: 700; }
+    .hh-val span { font-size: 14px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="health-heart-rate" data-widget-id="health-heart-rate" data-ref-set="widgets-set-1">
+
+      <div class="hh">
+        <div class="hh-top mw-a"><div><div class="hh-title">Heart Rate</div><div class="hh-sub">30/08</div></div><div class="hh-ico">♡</div></div>
+        <div class="hh-chart mw-b">
+          <svg viewBox="0 0 200 72" fill="none">
+            <path id="ecg" d="M0 40 H30 L40 40 L48 12 L58 60 L68 40 H95 L105 40 L113 18 L122 55 L132 40 H200" stroke="#ff3b30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M0 40 H30 L40 40 L48 12 L58 60 L68 40 H95 L105 40 L113 18 L122 55 L132 40 H200 V72 H0Z" fill="url(#hg)" opacity=".35"/>
+            <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff3b30"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="hh-val mw-c"><span id="bpm">0</span><span>bpm</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("health-heart-rate"), (gsap, tl, root, { countUp }) => {
+      const path = root.querySelector("#ecg");
+      const len = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+      const bpm = countUp(root.querySelector("#bpm"), 84);
+      tl.from(root.querySelector(".hh"), { y: 20, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .to(path, { strokeDashoffset: 0, duration: 1.1, ease: "power1.inOut" }, 0.15)
+        .to(bpm.proxy, { v: 84, duration: 0.9, ease: "power2.out", onUpdate: bpm.apply }, 0.25)
+        .to({}, { duration: 1.3 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

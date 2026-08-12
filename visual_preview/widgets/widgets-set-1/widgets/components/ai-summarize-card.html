@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Summarize Card · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .ai {
+      width: min(300px, 90vw); padding: 36px 28px 28px; text-align: center;
+      background: #fff; border-radius: 28px; box-shadow: var(--glow-purple), var(--shadow);
+    }
+    .ai-icon-wrap { position: relative; width: 88px; height: 88px; margin: 0 auto 22px; }
+    .ai-icon {
+      width: 88px; height: 88px; border-radius: 22px; background: #fff;
+      box-shadow: 0 0 0 10px rgba(138,92,245,.08), var(--shadow-sm);
+      display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .ai-icon svg { width: 64px; }
+    .spark { position: absolute; color: var(--accent-2); font-size: 14px; }
+    .spark.l { left: -10px; top: 18px; }
+    .spark.r { right: -8px; bottom: 20px; }
+    .ai h2 { font-size: 20px; line-height: 1.25; margin-bottom: 22px; letter-spacing: -0.02em; }
+    .ai .pill { width: 100%; height: 48px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="ai-summarize-card" data-widget-id="ai-summarize-card" data-ref-set="widgets-set-1">
+
+      <div class="ai">
+        <div class="ai-icon-wrap mw-a">
+          <span class="spark l">✦</span>
+          <div class="ai-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="12" y="16" width="22" height="4" rx="2" fill="#c5c5d4"/>
+              <rect x="12" y="24" width="16" height="4" rx="2" fill="#c5c5d4"/>
+              <circle cx="44" cy="22" r="8" fill="#d8d8e6"/>
+              <path d="M10 40 C18 34, 26 48, 34 40 S50 34, 56 44" stroke="#8a5cf5" stroke-width="3" fill="none" stroke-linecap="round" id="graph"/>
+            </svg>
+          </div>
+          <span class="spark r">✦</span>
+        </div>
+        <h2 class="mw-b">Generate candidate interview summary</h2>
+        <button class="pill pill-primary mw-c">✦ Summarize</button>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("ai-summarize-card"), (gsap, tl, root) => {
+      const path = root.querySelector("#graph");
+      const len = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+      tl.from(root.querySelector(".ai"), { y: 30, opacity: 0, scale: 0.94, duration: 0.55, ease: "power3.out" })
+        .from(root.querySelectorAll(".spark"), { scale: 0, stagger: 0.1, duration: 0.35, ease: "back.out(2)" }, 0.2)
+        .to(path, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 0.25)
+        .from(root.querySelector(".mw-b"), { y: 14, opacity: 0, duration: 0.4 }, 0.35)
+        .from(root.querySelector(".mw-c"), { y: 16, opacity: 0, duration: 0.4, ease: "back.out(1.4)" }, 0.5)
+        .to(root.querySelectorAll(".spark"), { scale: 1.25, yoyo: true, repeat: 3, duration: 0.35, ease: "sine.inOut" }, 0.9)
+        .to({}, { duration: 1 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>01a2 — Hours Cost · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <style>
+    .wrap {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 1.5rem; max-width: 1080px; margin: 0 auto;
+    }
+    .display { font-size: 3rem; color: var(--accent-deep); max-width: 22ch; }
+    .meters { display: grid; grid-template-columns: repeat(3, 320px); gap: 1.1rem; justify-content: start; }
+    .m {
+      width: 320px; background: var(--surface); border-radius: 22px; padding: 1.25rem 1.2rem;
+      box-shadow: var(--shadow-float); border: 1px solid var(--line);
+    }
+    .m h3 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.55rem; }
+    .big { font-family: var(--font-display); font-size: 2.8rem; color: var(--accent-deep); line-height: 1; }
+    .sub { margin-top: 0.45rem; font-size: 0.82rem; color: var(--ink-soft); font-weight: 600; line-height: 1.35; }
+    .bar { margin-top: 1rem; height: 10px; background: var(--paper-2); border-radius: 99px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #e07840); }
+    .bar.teal i { background: linear-gradient(90deg, var(--teal), #3d8f84); }
+    .bar.gold i { background: linear-gradient(90deg, #d4a84b, #e8c76a); }
+    .note { align-self: flex-start; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="hours-cost">
+        <div>
+          <p class="eyebrow">Every day</p>
+          <h1 class="display">Hours spent on work that doesn’t need a person.</h1>
+        </div>
+        <div class="meters">
+          <div class="m" data-m>
+            <h3>Team capacity</h3>
+            <div class="big"><span id="a">0</span>%</div>
+            <div class="sub">Tied up in loops &amp; follow-ups</div>
+            <div class="bar"><i id="ba"></i></div>
+          </div>
+          <div class="m" data-m>
+            <h3>Open loops</h3>
+            <div class="big" id="b">0</div>
+            <div class="sub">Before lunch — still waiting</div>
+            <div class="bar teal"><i id="bb"></i></div>
+          </div>
+          <div class="m" data-m>
+            <h3>Human attention</h3>
+            <div class="big"><span id="c">0</span>h</div>
+            <div class="sub">Spent moving information</div>
+            <div class="bar gold"><i id="bc"></i></div>
+          </div>
+        </div>
+        <div class="note hand-note" data-m>there’s a better way →</div>
+      </div>
+    </div>
+    <div class="timecode">0:05 — 0:09</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=2"></script>
+  <script src="../shared/motion.js"></script>
+  <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const a = api.countUp(root.querySelector("#a"), 38, { from: 0 });
+      const b = api.countUp(root.querySelector("#b"), 47, { from: 0 });
+      const c = api.countUp(root.querySelector("#c"), 4.5, { from: 0, decimals: 1 });
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll("[data-m]"), { y: 28, stagger: 0.12, duration: 0.9 }), 0.15)
+        .to(a.proxy, { v: 38, duration: 1.1, ease: "power2.out", onUpdate: () => a.apply() }, 0.35)
+        .to("#ba", { width: "38%", duration: 1.1, ease: "power2.out" }, 0.35)
+        .to(b.proxy, { v: 47, duration: 1.1, ease: "power2.out", onUpdate: () => b.apply() }, 0.45)
+        .to("#bb", { width: "72%", duration: 1.1, ease: "power2.out" }, 0.45)
+        .to(c.proxy, { v: 4.5, duration: 1.1, ease: "power2.out", onUpdate: () => c.apply() }, 0.55)
+        .to("#bc", { width: "55%", duration: 1.1, ease: "power2.out" }, 0.55)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+</body>
+</html>

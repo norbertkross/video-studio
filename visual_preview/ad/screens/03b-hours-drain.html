@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>03b — Hours Drain · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <style>
+    .layout {
+      display: grid;
+      grid-template-columns: 440px 560px;
+      gap: 64px;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      max-width: 1100px;
+    }
+    .copy .display {
+      font-size: 3rem;
+      color: var(--accent-deep);
+    }
+    .widget-wrap {
+      position: relative;
+      width: 560px;
+    }
+    .cp {
+      width: 560px;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 1.25rem 1.3rem 1.1rem;
+      box-shadow: var(--shadow-float);
+      border: 1px solid var(--line);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .leg { display: flex; gap: 1rem; color: var(--ink); font-weight: 700; font-size: 0.75rem; }
+    .leg i {
+      display: inline-block; width: 18px; height: 3px; margin-right: 6px;
+      vertical-align: middle; border-radius: 2px;
+    }
+    .leg .a { background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+    .leg .i { background: #c8c0b4; background-image: repeating-linear-gradient(90deg,#c8c0b4 0 4px,transparent 4px 8px); }
+    .chart { height: 180px; width: 100%; }
+    .chart svg { width: 500px; height: 180px; overflow: visible; }
+    .axis {
+      display: flex; justify-content: space-between;
+      font-size: 0.62rem; color: var(--muted); margin-top: 0.5rem; letter-spacing: 0.04em; font-weight: 600;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .stat {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line);
+    }
+    .stat .k { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .stat .v { font-family: var(--font-display); font-size: 1.85rem; color: var(--accent-deep); margin-top: 0.15rem; }
+    .float-note {
+      position: absolute;
+      top: -4%;
+      right: -2%;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="layout">
+        <div class="copy" id="copy">
+          <p class="eyebrow">The cost</p>
+          <h1 class="display">And every one of those tasks takes time away from work that moves the business.</h1>
+          <p class="lede">Busywork compounds. Ideal progress stays flat. Actual progress drifts — until someone notices.</p>
+        </div>
+        <div class="widget-wrap" id="drain">
+          <div class="float-note hand-note">hours lost →</div>
+          <div class="cp">
+            <div class="top">
+              <span>Team capacity · this quarter</span>
+              <div class="leg">
+                <span><i class="a"></i>Busywork load</span>
+                <span><i class="i"></i>Ideal focus</span>
+              </div>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 440 180" fill="none">
+                <path id="ideal" d="M20 150 L420 40" stroke="#c8c0b4" stroke-width="2" stroke-dasharray="6 6"/>
+                <path id="actual" d="M20 148 C70 140, 100 110, 140 105 S200 95, 240 70 300 55, 340 35 390 22, 420 18" stroke="#c45c2c" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="axis"><span>WK1</span><span>WK4</span><span>WK8</span><span>WK12</span></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><div class="k">Hours / week on loops</div><div class="v" id="h1">0</div></div>
+            <div class="stat"><div class="k">On work that ships</div><div class="v" id="h2">0%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:35 — 0:40</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=2"></script>
+  <script src="../shared/motion.js"></script>
+  <script>
+    MotionWidget.mount(document.getElementById("drain"), (gsap, tl, root, api) => {
+      const ideal = root.querySelector("#ideal");
+      const actual = root.querySelector("#actual");
+      const li = ideal.getTotalLength(), la = actual.getTotalLength();
+      gsap.set(ideal, { strokeDasharray: "6 6", strokeDashoffset: li });
+      gsap.set(actual, { strokeDasharray: la, strokeDashoffset: la });
+
+      const c1 = api.countUp(root.querySelector("#h1"), 18, { from: 0 });
+      const c2 = api.countUp(root.querySelector("#h2"), 34, { from: 0, suffix: "%" });
+
+      tl.add(api.enter(gsap, root.querySelector("#copy"), { x: -18, y: 0, duration: 0.85 }), 0)
+        .add(api.enter(gsap, root.querySelector(".cp"), { y: 24, duration: 0.85 }), 0.1)
+        .to(ideal, { strokeDashoffset: 0, duration: 1, ease: "power2.out" }, 0.25)
+        .to(actual, { strokeDashoffset: 0, duration: 1.25, ease: "power2.out" }, 0.4)
+        .add(api.enter(gsap, root.querySelector(".stat-row"), { y: 16, duration: 0.8 }), 0.9)
+        .to(c1.proxy, { v: 18, duration: 1, ease: "power2.out", onUpdate: () => c1.apply() }, 0.95)
+        .to(c2.proxy, { v: 34, duration: 1, ease: "power2.out", onUpdate: () => c2.apply() }, 0.95)
+        .add(api.enter(gsap, root.querySelector(".float-note"), { scale: 0.96, duration: 0.75 }), 1.1)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+</body>
+</html>

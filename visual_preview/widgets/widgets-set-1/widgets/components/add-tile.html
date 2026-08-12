@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Tile · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .at {
+      width: 120px; height: 120px; border-radius: 28px; background: #fff; box-shadow: var(--shadow);
+      display: grid; place-items: center;
+    }
+    .plus {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--gradient-plus);
+      display: grid; place-items: center; color: #fff; font-size: 32px; font-weight: 300; line-height: 1;
+      box-shadow: 0 10px 22px rgba(76,131,255,.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="add-tile" data-widget-id="add-tile" data-ref-set="widgets-set-1">
+<div class="at"><div class="plus mw-a">+</div></div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("add-tile"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".at"), { scale: 0.8, opacity: 0, duration: 0.45, ease: "back.out(1.6)" })
+        .from(root.querySelector(".mw-a"), { scale: 0, rotation: -90, duration: 0.5, ease: "back.out(2)" }, 0.1)
+        .to(root.querySelector(".mw-a"), { scale: 1.08, yoyo: true, repeat: 1, duration: 0.3 }, 0.7)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

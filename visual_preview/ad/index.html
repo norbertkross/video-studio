@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sailnex Ad · Story Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a1612;
+      --muted: #6b5e52;
+      --paper: #efe5d8;
+      --surface: #fffaf4;
+      --accent: #c45c2c;
+      --line: rgba(26, 22, 18, 0.1);
+      --font-display: "Instrument Serif", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 30%, #fff8f0, transparent 60%),
+        var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+      transition: grid-template-columns 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .shell.panel-hidden {
+      grid-template-columns: 1fr;
+    }
+
+    aside {
+      position: relative;
+      z-index: 20;
+      height: 100%;
+      min-height: 0;
+      border-right: 1px solid var(--line);
+      background: rgba(255, 250, 244, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 1.15rem 1.15rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .shell.panel-hidden aside {
+      display: none;
+    }
+
+    .aside-header {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+    }
+
+    .aside-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-right: 0.1rem;
+    }
+
+    .aside-top .logo {
+      padding-bottom: 0;
+    }
+
+    .panel-toggle {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: #3d342c;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .panel-toggle:hover,
+    .panel-toggle:focus-visible {
+      background: rgba(196, 92, 44, 0.12);
+      border-color: rgba(196, 92, 44, 0.35);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .panel-toggle svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .panel-reopen {
+      position: fixed;
+      top: 0.85rem;
+      left: 0.85rem;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      height: 38px;
+      padding: 0 0.85rem 0 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 250, 244, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(40, 28, 16, 0.12);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .shell.panel-hidden .panel-reopen {
+      display: inline-flex;
+    }
+
+    .panel-reopen:hover,
+    .panel-reopen:focus-visible {
+      border-color: rgba(196, 92, 44, 0.35);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .panel-reopen svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      padding: 0 0.35rem 0.5rem;
+    }
+
+    .logo i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: block;
+      box-shadow: 0 0 0 4px rgba(196, 92, 44, 0.15);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      padding: 0 0.35rem;
+      color: #9e3f18;
+    }
+
+    .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+      padding: 0 0.35rem 0.5rem;
+    }
+
+    .beats {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      overflow-x: hidden;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding-right: 0.15rem;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+    }
+
+    .beats::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .beats::-webkit-scrollbar-thumb {
+      background: rgba(26, 22, 18, 0.18);
+      border-radius: 999px;
+    }
+
+    .beat {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: stretch;
+      gap: 0.35rem;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 0.15rem 0.15rem 0.15rem 0.15rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .beat:hover {
+      background: rgba(196, 92, 44, 0.07);
+    }
+
+    .beat.active {
+      background: rgba(196, 92, 44, 0.12);
+      border-color: rgba(196, 92, 44, 0.25);
+    }
+
+    .beat-select {
+      text-align: left;
+      border: 0;
+      background: transparent;
+      border-radius: 10px;
+      padding: 0.55rem 0.55rem 0.55rem 0.6rem;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .beat-select .t {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .beat-select .n {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .beat-select .d {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .caption-btn {
+      align-self: center;
+      position: relative;
+      width: 34px;
+      height: 34px;
+      margin-right: 0.35rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: #3d342c;
+      display: grid;
+      place-items: center;
+      cursor: help;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .caption-btn:hover,
+    .caption-btn:focus-visible,
+    .caption-btn.is-open {
+      background: rgba(196, 92, 44, 0.12);
+      border-color: rgba(196, 92, 44, 0.35);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .caption-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    /* Fixed on <body> so it never clips under sidebar scroll / iframe */
+    #narrator-tip {
+      position: fixed;
+      z-index: 2147483647;
+      width: min(340px, calc(100vw - 24px));
+      padding: 0.85rem 0.95rem;
+      background: var(--ink);
+      color: #fffaf4;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(40, 28, 16, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+      text-align: left;
+    }
+
+    #narrator-tip.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #narrator-tip::before {
+      content: "";
+      position: absolute;
+      right: 100%;
+      top: var(--arrow-top, 50%);
+      transform: translateY(-50%);
+      border: 7px solid transparent;
+      border-right-color: var(--ink);
+    }
+
+    #narrator-tip .tip-label {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 250, 244, 0.55);
+      margin-bottom: 0.4rem;
+    }
+
+    #narrator-tip .tip-body {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      font-weight: 500;
+      color: #fffaf4;
+    }
+
+    .controls {
+      flex-shrink: 0;
+      display: flex;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding: 0.85rem 0 1.15rem;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 250, 244, 0.72), rgba(255, 250, 244, 0.98) 28%);
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+    }
+
+    .controls button {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 0.65rem;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .controls button.primary {
+      background: var(--ink);
+      color: #fffaf4;
+      border-color: var(--ink);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 250, 244, 0.8);
+      backdrop-filter: blur(8px);
+    }
+
+    .bar strong {
+      font-size: 0.9rem;
+      letter-spacing: -0.01em;
+    }
+
+    .bar span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .aspect-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .aspect-switcher {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(26, 22, 18, 0.06);
+      border: 1px solid var(--line);
+    }
+
+    .aspect-switcher button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .aspect-switcher button:hover {
+      color: var(--ink);
+    }
+
+    .aspect-switcher button.is-active {
+      background: var(--ink);
+      color: #fffaf4;
+    }
+
+    .aspect-flip {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fffaf4;
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 20px rgba(196, 92, 44, 0.28);
+      white-space: nowrap;
+    }
+
+    .aspect-flip:hover {
+      filter: brightness(1.05);
+    }
+
+    .viewport {
+      flex: 1;
+      min-height: 0;
+      padding: 1.25rem;
+      display: grid;
+      place-items: center;
+      justify-items: center;
+      align-content: center;
+      overflow: hidden;
+    }
+
+    .frame {
+      width: min(100%, 1280px);
+      aspect-ratio: 16 / 9;
+      background: #1a1612;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(40, 28, 16, 0.18);
+      border: 1px solid var(--line);
+      margin-inline: auto;
+      /* Preview hosts a fixed design stage scaled inside the iframe */
+      contain: strict;
+      transition: width 0.25s ease, max-height 0.25s ease, aspect-ratio 0.01s linear;
+    }
+
+    .frame[data-aspect="9-16"] {
+      aspect-ratio: 9 / 16;
+      width: min(420px, 46vh, 100%);
+      height: auto;
+      max-height: min(820px, calc(100vh - 7.5rem));
+    }
+
+    .shell.panel-hidden main {
+      width: 100%;
+      align-items: stretch;
+    }
+
+    .shell.panel-hidden .bar {
+      position: relative;
+      justify-content: center;
+    }
+
+    .shell.panel-hidden .bar strong {
+      text-align: center;
+    }
+
+    .shell.panel-hidden .bar-actions {
+      position: absolute;
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .shell.panel-hidden .viewport {
+      width: 100%;
+      padding: clamp(1.25rem, 3vh, 2.5rem) clamp(1.25rem, 4vw, 3rem);
+      place-items: center;
+      justify-items: center;
+      align-content: center;
+    }
+
+    .shell.panel-hidden .frame {
+      width: min(92vw, 1480px);
+      max-height: calc(100vh - 7rem);
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .shell.panel-hidden .frame[data-aspect="9-16"] {
+      width: min(480px, 48vh, 92vw);
+      height: auto;
+      max-height: min(900px, calc(100vh - 7rem));
+    }
+
+    .frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #f3ebe2;
+    }
+
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: 1fr;
+        height: 100vh;
+        height: 100dvh;
+      }
+      .shell.panel-hidden { grid-template-columns: 1fr; }
+      aside {
+        max-height: none;
+        height: 42vh;
+      }
+      .shell.panel-hidden aside {
+        display: none;
+      }
+      main {
+        height: auto;
+        min-height: 58vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <button type="button" class="panel-reopen" id="panel-reopen" aria-label="Show side panel" title="Show panel (])">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Beats
+    </button>
+    <aside id="aside" aria-label="Story beats">
+      <div class="aside-header">
+        <div class="aside-top">
+          <div class="logo"><i></i> Sailnex</div>
+          <button type="button" class="panel-toggle" id="panel-hide" aria-label="Hide side panel" title="Hide panel ([)">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <h1>Your business. With an AI workforce.</h1>
+        <p class="sub">90-second master brand ad · rich editorial visuals. Hover the speaking-head icon on each beat to preview narrator copy.</p>
+      </div>
+      <div class="beats" id="beats"></div>
+      <div class="controls">
+        <button type="button" id="prev">← Prev</button>
+        <button type="button" class="primary" id="next">Next →</button>
+      </div>
+    </aside>
+    <main>
+      <div class="bar">
+        <strong id="title">Loading…</strong>
+        <div class="bar-actions">
+          <div class="aspect-switch" aria-label="Preview aspect ratio">
+            <div class="aspect-switcher" role="group">
+              <button type="button" data-aspect="16-9" class="is-active" title="Landscape 1920×1080">16:9</button>
+              <button type="button" data-aspect="9-16" title="Portrait 1080×1920">9:16</button>
+            </div>
+            <button type="button" class="aspect-flip" id="aspect-flip" title="Flip aspect ratio">⇄ Switch to 9:16</button>
+          </div>
+          <span id="meta">Desktop 16:9</span>
+          <button type="button" class="panel-toggle" id="panel-toggle-bar" aria-label="Toggle side panel" title="Toggle panel ([ / ])">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="7" height="16" rx="1.5" stroke="currentColor" stroke-width="1.75"/>
+              <rect x="13" y="4" width="8" height="16" rx="1.5" stroke="currentColor" stroke-width="1.75"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="viewport">
+        <div class="frame" id="preview-frame" data-aspect="16-9">
+          <iframe id="frame" title="Sailnex ad screen" src="screens/01a-open-hook.html?aspect=16-9"></iframe>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const headIcon = `
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="9" r="3.25" stroke="currentColor" stroke-width="1.75"/>
+        <path d="M6.5 19.25c1.2-2.6 3-3.9 5.5-3.9s4.3 1.3 5.5 3.9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        <path d="M17.25 8.25c.9.55 1.5 1.55 1.5 2.7 0 1.05-.45 1.95-1.2 2.55" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        <path d="M19.4 6.9c1.35.95 2.2 2.5 2.2 4.25 0 1.7-.8 3.2-2.05 4.15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    const screens = [
+      {
+        file: "screens/01a-open-hook.html",
+        time: "0:00–0:05",
+        name: "Open · Hook",
+        desc: "Orbit of AI-ready work",
+        narrator: "Your business has work AI can do.",
+      },
+      {
+        file: "screens/01a2-hours-cost.html",
+        time: "0:05–0:09",
+        name: "Open · Cost",
+        desc: "Hours on loops meters",
+        narrator: "Every day, your people spend hours on work that doesn’t necessarily need a person.",
+      },
+      {
+        file: "screens/01b-open-collage.html",
+        time: "0:09–0:14",
+        name: "Open · Collage",
+        desc: "Business collage + live chips",
+        narrator: "Your business already has customers, employees, emails, documents, meetings, a CRM, support, and knowledge — and the invisible work moving between them.",
+      },
+      {
+        file: "screens/02a-desk-agenda.html",
+        time: "0:14–0:18",
+        name: "Desk · Agenda",
+        desc: "Calendar heartbeat",
+        narrator: "A company already runs on conversations and calendars.",
+      },
+      {
+        file: "screens/02b-desk-inbox.html",
+        time: "0:18–0:22",
+        name: "Desk · Inbox",
+        desc: "Threads of half-finished work",
+        narrator: "Half-finished work lives in every thread — customers, CRM, ops, support.",
+      },
+      {
+        file: "screens/02-business.html",
+        time: "0:22–0:26",
+        name: "Desk · OS",
+        desc: "Held together by people",
+        narrator: "The operating system is already there — it’s just held together by people.",
+      },
+      {
+        file: "screens/03a-busy-tasks.html",
+        time: "0:26–0:30",
+        name: "Busy · Tasks",
+        desc: "Open loops stacking",
+        narrator: "Open loops stacking before lunch — follow-ups, handoffs, waiting on humans.",
+      },
+      {
+        file: "screens/03-busywork.html",
+        time: "0:30–0:35",
+        name: "Busy · Verbs",
+        desc: "Verb storm of invisible work",
+        narrator: "Following up. Searching. Sorting. Writing. Summarizing. Scheduling. Checking. Updating. Moving information. Watching for things that need attention.",
+      },
+      {
+        file: "screens/03b-hours-drain.html",
+        time: "0:35–0:40",
+        name: "Hours Drain",
+        desc: "Busywork vs ideal progress",
+        narrator: "And every one of those tasks takes time away from the work that actually moves your business forward.",
+      },
+      {
+        file: "screens/04-possibility.html",
+        time: "0:40–0:45",
+        name: "Possibility",
+        desc: "What if you could change that?",
+        narrator: "What if you could change that?",
+      },
+      {
+        file: "screens/05a-workforce-hook.html",
+        time: "0:45–0:49",
+        name: "Workforce · Hook",
+        desc: "Discover → maintain stack",
+        narrator: "Sailnex helps businesses discover where AI can create real leverage — then we design, build, integrate, launch, and maintain the systems that make it happen.",
+      },
+      {
+        file: "screens/05a2-not-this.html",
+        time: "0:49–0:53",
+        name: "Workforce · Not this",
+        desc: "Not chatbot / dashboard / demo",
+        narrator: "Not a chatbot. Not another dashboard. Not a flashy demo. A layer of AI workers built around how your company already operates.",
+      },
+      {
+        file: "screens/05b-workforce-layer.html",
+        time: "0:53–0:58",
+        name: "Workforce · Layer",
+        desc: "Sailnex layer stack",
+        narrator: "A layer of AI workers built around how your company already operates.",
+      },
+      {
+        file: "screens/05c-ai-acting.html",
+        time: "0:58–1:03",
+        name: "AI Acting",
+        desc: "Summarize · schedule · draft",
+        narrator: "We turn the way your business already works into intelligent workflows that understand, decide, create, communicate — and hand off when it matters.",
+      },
+      {
+        file: "screens/06-capabilities.html",
+        time: "1:03–1:10",
+        name: "Capabilities",
+        desc: "Flow + live outcomes",
+        narrator: "Workflows that can understand, decide, create, communicate, coordinate, execute, monitor, and escalate.",
+      },
+      {
+        file: "screens/07-around-you.html",
+        time: "1:10–1:16",
+        name: "Around you",
+        desc: "Build AI around the company",
+        narrator: "No need to rebuild your company around AI. We build AI around your company — your CRM, email, calendar, documents, knowledge, and business systems.",
+      },
+      {
+        file: "screens/08a-trust-promise.html",
+        time: "1:16–1:20",
+        name: "Trust · Promise",
+        desc: "Monitor · improve · stay",
+        narrator: "And we don’t disappear after the demo.",
+      },
+      {
+        file: "screens/08-trust.html",
+        time: "1:20–1:25",
+        name: "Trust · Monitor",
+        desc: "Live coverage radar",
+        narrator: "We monitor it. Improve it. Keep it running. And keep finding new opportunities to give your team leverage.",
+      },
+      {
+        file: "screens/09a-payoff-statement.html",
+        time: "1:25–1:29",
+        name: "Payoff · Statement",
+        desc: "Get work done flow",
+        narrator: "AI shouldn’t just answer questions. It should get work done.",
+      },
+      {
+        file: "screens/09-payoff.html",
+        time: "1:29–1:34",
+        name: "Payoff · CTA",
+        desc: "Book AI Process Map",
+        narrator: "Sailnex — AI automation that actually ships. Book a free 30-minute AI Process Map.",
+      },
+    ];
+
+    let index = 0;
+    const shell = document.getElementById("shell");
+    const beatsEl = document.getElementById("beats");
+    const frame = document.getElementById("frame");
+    const previewFrame = document.getElementById("preview-frame");
+    const title = document.getElementById("title");
+    const meta = document.getElementById("meta");
+    const aspectFlip = document.getElementById("aspect-flip");
+    const PANEL_KEY = "sailnex-ad-panel-hidden";
+    const ASPECT_KEY = "sailnex-ad-aspect";
+    const ASPECTS = {
+      "16-9": { label: "16:9", meta: "1920×1080", next: "9-16" },
+      "9-16": { label: "9:16", meta: "1080×1920", next: "16-9" },
+    };
+
+    function normalizeAspect(value) {
+      if (value === "9-16" || value === "9:16" || value === "portrait") return "9-16";
+      if (value === "16-9" || value === "16:9" || value === "landscape") return "16-9";
+      return null;
+    }
+
+    let aspect = normalizeAspect(new URLSearchParams(location.search).get("aspect"))
+      || normalizeAspect(localStorage.getItem(ASPECT_KEY))
+      || "16-9";
+
+    function screenUrl(file) {
+      const url = new URL(file, location.href);
+      url.searchParams.set("aspect", aspect);
+      url.searchParams.set("v", "2"); // bust stale screen / stage-fit cache
+      return url.pathname + url.search;
+    }
+
+    function syncAspectChrome() {
+      const info = ASPECTS[aspect];
+      previewFrame.setAttribute("data-aspect", aspect);
+      document.documentElement.setAttribute("data-aspect", aspect);
+      document.querySelectorAll(".aspect-switcher [data-aspect]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.getAttribute("data-aspect") === aspect);
+      });
+      aspectFlip.textContent = `⇄ Switch to ${ASPECTS[info.next].label}`;
+      localStorage.setItem(ASPECT_KEY, aspect);
+      const url = new URL(location.href);
+      url.searchParams.set("aspect", aspect);
+      history.replaceState(null, "", url);
+    }
+
+    function setAspect(next, { reload = true } = {}) {
+      aspect = normalizeAspect(next) || "16-9";
+      syncAspectChrome();
+      if (reload) {
+        const s = screens[index];
+        if (s) frame.src = screenUrl(s.file);
+      }
+      try {
+        frame.contentWindow?.postMessage({ type: "sailnex-aspect", aspect }, "*");
+      } catch {
+        /* cross-origin / not ready */
+      }
+      if (screens[index]) {
+        meta.textContent = `${screens[index].time} · ${ASPECTS[aspect].label} · ${ASPECTS[aspect].meta}`;
+      }
+    }
+
+    function setPanelHidden(hidden) {
+      shell.classList.toggle("panel-hidden", hidden);
+      localStorage.setItem(PANEL_KEY, hidden ? "1" : "0");
+      document.getElementById("panel-toggle-bar").setAttribute("aria-pressed", String(hidden));
+      document.getElementById("panel-hide").setAttribute("aria-expanded", String(!hidden));
+      if (hidden && typeof hideTip === "function") hideTip();
+    }
+
+    function togglePanel() {
+      setPanelHidden(!shell.classList.contains("panel-hidden"));
+    }
+
+    document.getElementById("panel-hide").addEventListener("click", () => setPanelHidden(true));
+    document.getElementById("panel-reopen").addEventListener("click", () => setPanelHidden(false));
+    document.getElementById("panel-toggle-bar").addEventListener("click", togglePanel);
+
+    document.querySelector(".aspect-switcher").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-aspect]");
+      if (!btn) return;
+      setAspect(btn.getAttribute("data-aspect"));
+    });
+    aspectFlip.addEventListener("click", () => setAspect(ASPECTS[aspect].next));
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const tipEl = document.createElement("div");
+    tipEl.id = "narrator-tip";
+    tipEl.setAttribute("role", "tooltip");
+    tipEl.innerHTML = `<span class="tip-label">Narrator</span><span class="tip-body"></span>`;
+    document.body.appendChild(tipEl);
+    const tipBody = tipEl.querySelector(".tip-body");
+    let openBtn = null;
+
+    function hideTip() {
+      tipEl.classList.remove("is-open");
+      if (openBtn) openBtn.classList.remove("is-open");
+      openBtn = null;
+    }
+
+    function placeTip(btn) {
+      const rect = btn.getBoundingClientRect();
+      const gap = 10;
+      const tipWidth = Math.min(340, window.innerWidth - 24);
+      let left = rect.right + gap;
+      if (left + tipWidth > window.innerWidth - 12) {
+        left = Math.max(12, rect.left - tipWidth - gap);
+      }
+
+      tipEl.style.width = `${tipWidth}px`;
+      tipEl.style.left = `${left}px`;
+      tipEl.style.top = "0px";
+      tipEl.classList.add("is-open");
+      btn.classList.add("is-open");
+
+      const tipHeight = tipEl.offsetHeight;
+      let top = rect.top + rect.height / 2 - tipHeight / 2;
+      top = Math.max(12, Math.min(top, window.innerHeight - tipHeight - 12));
+      tipEl.style.top = `${top}px`;
+
+      const arrowTop = rect.top + rect.height / 2 - top;
+      tipEl.style.setProperty("--arrow-top", `${arrowTop}px`);
+    }
+
+    function showTip(btn) {
+      const row = btn.closest(".beat");
+      if (!row) return;
+      const s = screens[Number(row.dataset.i)];
+      if (!s) return;
+      if (openBtn && openBtn !== btn) openBtn.classList.remove("is-open");
+      openBtn = btn;
+      tipBody.textContent = s.narrator;
+      placeTip(btn);
+    }
+
+    function renderBeats() {
+      hideTip();
+      beatsEl.innerHTML = screens.map((s, i) => `
+        <div class="beat ${i === index ? "active" : ""}" data-i="${i}">
+          <button type="button" class="beat-select" data-select>
+            <span class="t">${s.time}</span>
+            <span class="n">${String(i + 1).padStart(2, "0")} · ${s.name}</span>
+            <span class="d">${s.desc}</span>
+          </button>
+          <button type="button" class="caption-btn" aria-label="Show narrator script for ${escapeHtml(s.name)}" data-caption>
+            ${headIcon}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function show(i) {
+      index = (i + screens.length) % screens.length;
+      const s = screens[index];
+      frame.src = screenUrl(s.file);
+      title.textContent = `${String(index + 1).padStart(2, "0")} · ${s.name}`;
+      meta.textContent = `${s.time} · ${ASPECTS[aspect].label} · ${ASPECTS[aspect].meta}`;
+      renderBeats();
+    }
+
+    beatsEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-caption]")) {
+        e.preventDefault();
+        return;
+      }
+      const select = e.target.closest("[data-select]");
+      if (!select) return;
+      const row = select.closest(".beat");
+      if (!row) return;
+      show(Number(row.dataset.i));
+    });
+
+    beatsEl.addEventListener("pointerenter", (e) => {
+      const btn = e.target.closest("[data-caption]");
+      if (!btn || !beatsEl.contains(btn)) return;
+      showTip(btn);
+    }, true);
+
+    beatsEl.addEventListener("pointerleave", (e) => {
+      const btn = e.target.closest("[data-caption]");
+      if (!btn || !beatsEl.contains(btn)) return;
+      hideTip();
+    }, true);
+
+    beatsEl.addEventListener("focusin", (e) => {
+      const btn = e.target.closest("[data-caption]");
+      if (btn) showTip(btn);
+    });
+
+    beatsEl.addEventListener("focusout", (e) => {
+      const btn = e.target.closest("[data-caption]");
+      if (btn) hideTip();
+    });
+
+    window.addEventListener("scroll", () => { if (openBtn) placeTip(openBtn); }, true);
+    window.addEventListener("resize", hideTip);
+
+    document.getElementById("prev").addEventListener("click", () => show(index - 1));
+    document.getElementById("next").addEventListener("click", () => show(index + 1));
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); show(index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+      if (e.key === "Escape") hideTip();
+      if (e.key === "[" || e.key === "]") {
+        e.preventDefault();
+        setPanelHidden(e.key === "[");
+      }
+      if ((e.key === "b" || e.key === "B") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        togglePanel();
+      }
+      if ((e.key === "a" || e.key === "A") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setAspect(ASPECTS[aspect].next);
+      }
+    });
+
+    syncAspectChrome();
+    show(0);
+    setPanelHidden(localStorage.getItem(PANEL_KEY) === "1");
+  </script>
+</body>
+</html>

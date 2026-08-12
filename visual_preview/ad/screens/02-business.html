@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>02 — Business Desk · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <style>
+    .wrap {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 1.25rem; max-width: 1100px; margin: 0 auto;
+    }
+    .display { font-size: 2.9rem; color: var(--accent-deep); max-width: 22ch; }
+    .desk { position: relative; width: 1100px; height: 460px; margin: 0 auto; }
+    .w {
+      position: absolute; background: var(--surface); box-shadow: var(--shadow-float);
+      border: 1px solid var(--line);
+    }
+    .w-tasks {
+      width: 280px; left: 40px; top: 36px; height: 340px; border-radius: 26px; overflow: hidden; border: 0;
+      background: linear-gradient(160deg, #e07840, #c45c2c 55%, #9e3f18); transform: rotate(-3deg);
+    }
+    .w-tasks .time {
+      position: absolute; top: 16%; left: 0; right: 0; text-align: center; color: #fffaf4;
+      font-size: 2rem; font-weight: 600;
+    }
+    .w-tasks .glass {
+      position: absolute; left: 8%; right: 8%; bottom: 8%; padding: 0.85rem;
+      border-radius: 16px; background: rgba(255,250,244,0.9); font-size: 0.78rem; line-height: 1.4; color: var(--ink-soft);
+    }
+    .w-metric {
+      width: 300px; right: 60px; top: 24px; border-radius: 22px; padding: 1.15rem 1.2rem; transform: rotate(2deg);
+    }
+    .w-metric .label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+    .w-metric .val { font-family: var(--font-display); font-size: 2.6rem; color: var(--accent-deep); margin: 0.25rem 0; }
+    .bars { display: flex; align-items: flex-end; gap: 5px; height: 42px; margin-top: 0.55rem; }
+    .bars i { flex: 1; background: var(--accent-soft); border-radius: 3px 3px 0 0; height: var(--h, 40%); }
+    .bars i.on { background: var(--accent); }
+    .stack {
+      position: absolute; left: 360px; bottom: 28px; width: 340px;
+      display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .pill {
+      background: var(--surface); border-radius: 14px; padding: 0.7rem 0.95rem;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--line);
+      font-size: 0.82rem; font-weight: 700; color: var(--ink-soft);
+      display: flex; align-items: center; gap: 0.55rem;
+    }
+    .pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .note { position: absolute; right: 100px; bottom: 90px; z-index: 3; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="business-desk">
+        <div>
+          <p class="eyebrow">The operating system</p>
+          <h1 class="display">Already there — just held together by people.</h1>
+        </div>
+        <div class="desk">
+          <div class="w w-tasks" data-w>
+            <div class="time">9:41</div>
+            <div class="glass">Morning brief: <strong>47 open loops</strong> before lunch.</div>
+          </div>
+          <div class="w w-metric" data-w>
+            <div class="label">Pipeline moving</div>
+            <div class="val" id="metric-val">$0</div>
+            <div class="bars">
+              <i style="--h:35%"></i><i class="on" style="--h:55%"></i><i style="--h:40%"></i>
+              <i class="on" style="--h:78%"></i><i style="--h:50%"></i><i class="on" style="--h:92%"></i>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="pill" data-w><i></i> CRM · half-updated fields</div>
+            <div class="pill" data-w><i></i> Docs · waiting on legal</div>
+            <div class="pill" data-w><i></i> Support · same FAQ again</div>
+          </div>
+          <div class="note hand-note" data-w>as it already runs →</div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:22 — 0:26</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=2"></script>
+  <script src="../shared/motion.js"></script>
+  <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const cu = api.countUp(root.querySelector("#metric-val"), 184000, { prefix: "$", from: 0 });
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll("[data-w]"), { y: 30, scale: 0.97, stagger: 0.1, duration: 0.9 }), 0.12)
+        .to(cu.proxy, { v: 184000, duration: 1.25, ease: "power2.out", onUpdate: () => cu.apply() }, 0.45)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+</body>
+</html>

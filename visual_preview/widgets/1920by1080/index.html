@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-aspect="16-9">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1920 × 1080</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+    :root {
+      --ink: #f5f5f8;
+      --muted: #9a9aad;
+      --line: rgba(255,255,255,.1);
+      --card: #16161e;
+      --accent: #e94e89;
+      --font-sans: "DM Sans", "Avenir Next", sans-serif;
+      --font-display: "Instrument Serif", Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0f0f14;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .lede { color: var(--muted); max-width: 56ch; line-height: 1.5; margin-bottom: 20px; }
+    .mode-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 36px; }
+    .mode-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 999px; text-decoration: none;
+      border: 1px solid var(--line); color: var(--muted); font-weight: 700; font-size: 13px;
+    }
+    .mode-pill.is-active { background: #fff; color: #111; border-color: #fff; }
+    .mode-pill:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+    .mode-pill.is-active:hover { color: #111; }
+    .set-block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .set-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .set-head h2 { font-size: 1.25rem; }
+    .open-set { color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .set-count { color: var(--muted); font-size: 12px; margin: 6px 0 14px; }
+    .mini-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mini {
+      text-decoration: none; color: #d8d8e4; background: #22222c;
+      border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-size: 12px;
+    }
+    .mini:hover { border-color: rgba(233,78,137,.45); color: #fff; }
+    .mini.more { color: var(--accent); }
+    .nav-home { color: var(--muted); text-decoration: none; font-size: 13px; margin-bottom: 18px; display: inline-block; }
+    .nav-home:hover { color: #fff; }
+    .frame-note {
+      margin-top: 28px; padding: 14px 16px; border-radius: 14px;
+      background: rgba(255,255,255,.03); border: 1px solid var(--line);
+      color: var(--muted); font-size: 13px; line-height: 1.45;
+    }
+  </style>
+</head>
+<body class="gallery-body">
+  <div class="wrap">
+    <a class="nav-home" href="../index.html">← All widgets</a>
+    <h1>1920 × 1080</h1>
+    <p class="lede">Landscape composition frame for desktop video and HTML motion transitions. Widgets are centered and scaled into a locked 16:9 stage.</p>
+    <div class="mode-row gallery-toolbar">
+      <a class="mode-pill is-active" href="../1920by1080/index.html">16:9 · 1920×1080</a>
+      <a class="mode-pill" href="../9by16/index.html">9:16 · 1080×1920</a>
+    </div>
+    
+      <section class="set-block">
+        <div class="set-head">
+          <h2>widgets-set-1</h2>
+          <a class="open-set" href="../widgets-set-1/widgets/index.html?aspect=16-9">Open set gallery →</a>
+        </div>
+        <p class="set-count">27 widgets</p>
+        <div class="mini-grid"><a class="mini" href="../widgets-set-1/widgets/components/profile-banner.html?aspect=16-9">Profile Banner</a><a class="mini" href="../widgets-set-1/widgets/components/freelancer-row.html?aspect=16-9">Freelancer Row</a><a class="mini" href="../widgets-set-1/widgets/components/payout-summary.html?aspect=16-9">Payout Summary</a><a class="mini" href="../widgets-set-1/widgets/components/search-pill.html?aspect=16-9">Search Pill</a><a class="mini" href="../widgets-set-1/widgets/components/ai-summarize-card.html?aspect=16-9">AI Summarize Card</a><a class="mini" href="../widgets-set-1/widgets/components/credit-gauge.html?aspect=16-9">Credit Gauge</a><a class="mini" href="../widgets-set-1/widgets/components/accident-gauge.html?aspect=16-9">Accident Gauge</a><a class="mini" href="../widgets-set-1/widgets/components/appointments-timeline.html?aspect=16-9">Appointments Timeline</a><a class="mini more" href="../widgets-set-1/widgets/index.html?aspect=16-9">+19 more</a></div>
+      </section>
+
+      <section class="set-block">
+        <div class="set-head">
+          <h2>widgets-set-2</h2>
+          <a class="open-set" href="../widgets-set-2/widgets/index.html?aspect=16-9">Open set gallery →</a>
+        </div>
+        <p class="set-count">26 widgets</p>
+        <div class="mini-grid"><a class="mini" href="../widgets-set-2/widgets/components/heart-rate-chart.html?aspect=16-9">Heart Rate Chart</a><a class="mini" href="../widgets-set-2/widgets/components/steps-ring.html?aspect=16-9">Steps Ring</a><a class="mini" href="../widgets-set-2/widgets/components/water-bars.html?aspect=16-9">Water Bars</a><a class="mini" href="../widgets-set-2/widgets/components/running-map.html?aspect=16-9">Running Map</a><a class="mini" href="../widgets-set-2/widgets/components/birthday-card.html?aspect=16-9">Birthday Card</a><a class="mini" href="../widgets-set-2/widgets/components/birthday-simple.html?aspect=16-9">Birthday Simple</a><a class="mini" href="../widgets-set-2/widgets/components/data-usage.html?aspect=16-9">Data Usage</a><a class="mini" href="../widgets-set-2/widgets/components/sprint-review.html?aspect=16-9">Sprint Review</a><a class="mini more" href="../widgets-set-2/widgets/index.html?aspect=16-9">+18 more</a></div>
+      </section>
+
+      <section class="set-block">
+        <div class="set-head">
+          <h2>widgets-set-3</h2>
+          <a class="open-set" href="../widgets-set-3/widgets/index.html?aspect=16-9">Open set gallery →</a>
+        </div>
+        <p class="set-count">24 widgets</p>
+        <div class="mini-grid"><a class="mini" href="../widgets-set-3/widgets/components/todays-activity.html?aspect=16-9">Today's Activity</a><a class="mini" href="../widgets-set-3/widgets/components/weather-temp.html?aspect=16-9">Weather Temp</a><a class="mini" href="../widgets-set-3/widgets/components/expenses-gauge.html?aspect=16-9">Expenses Gauge</a><a class="mini" href="../widgets-set-3/widgets/components/healthy-meal-plan.html?aspect=16-9">Healthy Meal Plan</a><a class="mini" href="../widgets-set-3/widgets/components/progress-calories.html?aspect=16-9">Progress Calories</a><a class="mini" href="../widgets-set-3/widgets/components/recipes-stats.html?aspect=16-9">Recipes Stats</a><a class="mini" href="../widgets-set-3/widgets/components/calories-summary.html?aspect=16-9">Calories Summary</a><a class="mini" href="../widgets-set-3/widgets/components/food-item.html?aspect=16-9">Food Item</a><a class="mini more" href="../widgets-set-3/widgets/index.html?aspect=16-9">+16 more</a></div>
+      </section>
+
+      <section class="set-block">
+        <div class="set-head">
+          <h2>widgets-set-4</h2>
+          <a class="open-set" href="../widgets-set-4/widgets/index.html?aspect=16-9">Open set gallery →</a>
+        </div>
+        <p class="set-count">21 widgets</p>
+        <div class="mini-grid"><a class="mini" href="../widgets-set-4/widgets/components/sales-chart.html?aspect=16-9">Sales Chart</a><a class="mini" href="../widgets-set-4/widgets/components/refunds-bar.html?aspect=16-9">Refunds Bar</a><a class="mini" href="../widgets-set-4/widgets/components/recent-sales.html?aspect=16-9">Recent Sales</a><a class="mini" href="../widgets-set-4/widgets/components/agenda-card.html?aspect=16-9">Agenda Card</a><a class="mini" href="../widgets-set-4/widgets/components/comparison-progress.html?aspect=16-9">Comparison Progress</a><a class="mini" href="../widgets-set-4/widgets/components/glass-clock.html?aspect=16-9">Glass Clock</a><a class="mini" href="../widgets-set-4/widgets/components/glass-stock.html?aspect=16-9">Glass Stock</a><a class="mini" href="../widgets-set-4/widgets/components/glass-weather.html?aspect=16-9">Glass Weather</a><a class="mini more" href="../widgets-set-4/widgets/index.html?aspect=16-9">+13 more</a></div>
+      </section>
+    <p class="frame-note">Opening a widget from this folder locks preview to <strong>1920×1080</strong>. Use the floating switcher on any preview to flip modes instantly — widgets scale and reflow to fit the frame.</p>
+  </div>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

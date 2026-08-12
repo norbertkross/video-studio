@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>04 — Possibility · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <style>
+    .center {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: 480px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(transparent, transparent) padding-box,
+        linear-gradient(135deg, rgba(201,162,39,0.55), rgba(196,92,44,0.45), rgba(201,162,39,0.2)) border-box;
+      opacity: 0;
+      animation: scaleIn 1.25s var(--ease) 0.25s forwards, pulseSoft 5s ease-in-out 1.2s infinite;
+      pointer-events: none;
+    }
+
+    .orbit-ring.inner {
+      width: 360px;
+      animation-delay: 0.4s, 1.5s;
+      opacity: 0;
+    }
+
+    .hero-orb {
+      position: relative;
+      z-index: 2;
+      width: 220px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, #fffaf4, #f3ebe2 45%, #e8ddd0);
+      box-shadow: var(--shadow-float), inset 0 0 40px rgba(201, 162, 39, 0.12);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      animation: scaleIn 1.15s var(--ease) 0.45s forwards;
+      margin-bottom: 2rem;
+    }
+
+    .hero-orb svg {
+      width: 54%;
+      filter: drop-shadow(0 8px 16px rgba(196, 92, 44, 0.25));
+      animation: floatY 4s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 1.05s var(--ease) 0.55s forwards;
+    }
+
+    .display {
+      position: relative;
+      z-index: 2;
+      max-width: 16ch;
+      font-size: 3.4rem;
+      color: var(--accent-deep);
+      opacity: 0;
+      animation: fadeUp 1s var(--ease) 0.7s forwards;
+    }
+
+    .underline {
+      width: 72px;
+      height: 4px;
+      margin: 1.5rem auto 0;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      opacity: 0;
+      transform: scaleX(0.2);
+      animation: lineGrow 1.05s var(--ease) 1.15s forwards;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes lineGrow {
+      to { opacity: 1; transform: scaleX(1); }
+    }
+
+    .lede {
+      position: relative;
+      z-index: 2;
+      max-width: 28rem;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      animation: fadeUp 1.05s var(--ease) 1.25s forwards;
+    }
+
+    .float-icon {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      animation: paperIn 1.05s var(--ease) forwards, floatY 5s ease-in-out infinite;
+    }
+
+    .float-icon svg { width: 28px; height: 28px; }
+    .float-icon.f1 { top: 22%; left: 18%; --rot: -8deg; animation-delay: 1s, 0s; }
+    .float-icon.f2 { top: 28%; right: 16%; --rot: 6deg; animation-delay: 1.2s, 0.5s; }
+    .float-icon.f3 { bottom: 24%; left: 22%; --rot: 4deg; animation-delay: 1.35s, 1s; }
+    .float-icon.f4 { bottom: 22%; right: 18%; --rot: -5deg; animation-delay: 1.5s, 0.7s; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="center">
+        <div class="orbit-ring" aria-hidden="true"></div>
+        <div class="orbit-ring inner" aria-hidden="true"></div>
+        <div class="float-icon f1" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M8 22V10l8-4 8 4v12l-8 4-8-4z" stroke="#c45c2c" stroke-width="2"/><path d="M16 14v12M8 10l8 4 8-4" stroke="#c45c2c" stroke-width="2"/></svg>
+        </div>
+        <div class="float-icon f2" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M6 16l6 6L26 8" stroke="#2a6b63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="float-icon f3" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#c9a227" stroke-width="2.5"/><path d="M16 10v6l4 2" stroke="#1a1612" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="float-icon f4" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M6 24V18M12 24V12M18 24V15M24 24V8" stroke="#c45c2c" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M5 10l7-4 5 3 8-6" stroke="#2a6b63" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 3h4v4" stroke="#2a6b63" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="hero-orb" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="agentFace" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e07840"/>
+                <stop offset="1" stop-color="#c45c2c"/>
+              </linearGradient>
+              <linearGradient id="agentGlow" x1="32" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#c9a227" stop-opacity="0.35"/>
+                <stop offset="1" stop-color="#c45c2c" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="24" fill="url(#agentGlow)"/>
+            <!-- antenna -->
+            <path d="M32 10v6" stroke="#1a1612" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="32" cy="8" r="3" fill="#c9a227" stroke="#1a1612" stroke-width="1.5"/>
+            <!-- head -->
+            <rect x="16" y="16" width="32" height="28" rx="12" fill="url(#agentFace)" stroke="#1a1612" stroke-width="2"/>
+            <!-- visor -->
+            <rect x="21" y="24" width="22" height="10" rx="5" fill="#fffaf4" opacity="0.95"/>
+            <circle cx="26.5" cy="29" r="2.2" fill="#1a1612"/>
+            <circle cx="37.5" cy="29" r="2.2" fill="#1a1612"/>
+            <path d="M29 29h6" stroke="#c9a227" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- spark nodes -->
+            <circle cx="12" cy="28" r="2.5" fill="#2a6b63"/>
+            <circle cx="52" cy="28" r="2.5" fill="#2a6b63"/>
+            <path d="M14.5 28h1.5M48 28h1.5" stroke="#2a6b63" stroke-width="2" stroke-linecap="round"/>
+            <!-- body notch -->
+            <path d="M26 44h12" stroke="#fffaf4" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+            <path d="M28 50c2.2 3 5.8 3 8 0" stroke="#1a1612" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="eyebrow">Possibility</p>
+        <h1 class="display">What if you could change that?</h1>
+        <div class="underline"></div>
+        <p class="lede">Give every hour of busywork back to the work that actually moves the business forward.</p>
+      </div>
+    </div>
+    <div class="timecode">0:40 — 0:45</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=2"></script>
+</body>
+</html>

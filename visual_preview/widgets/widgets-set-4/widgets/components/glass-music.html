@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glass Music · widgets-set-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .gm { width: min(400px, 94vw); display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 28px;
+      background: linear-gradient(110deg, rgba(255,220,235,.8), rgba(255,255,255,.55)); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.5); box-shadow: var(--shadow-float); }
+    .art { width: 72px; height: 72px; border-radius: 16px; background: linear-gradient(145deg,#3a6a9a,#e8a0c0); position: relative; flex-shrink: 0; }
+    .play { position: absolute; right: -6px; bottom: -6px; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--pink); display: grid; place-items: center; font-size: 12px; box-shadow: var(--shadow-sm); }
+    .meta { flex: 1; min-width: 0; }
+    .genre { font-size: 11px; letter-spacing: .08em; margin-bottom: 2px; }
+    .title { font-size: 20px; font-weight: 800; letter-spacing: .04em; }
+    .artist { font-size: 13px; margin-bottom: 10px; }
+    .scrub { position: relative; height: 4px; background: rgba(0,0,0,.12); border-radius: 999px; }
+    .scrub i { display: block; height: 100%; width: 0; background: var(--pink); border-radius: inherit; }
+    .time { position: absolute; top: -22px; right: 0; background: #fff; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 600; box-shadow: var(--shadow-sm); }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="glass">
+    <div class="widget" id="glass-music" data-widget-id="glass-music" data-ref-set="widgets-set-4">
+
+      <div class="gm">
+        <div class="art mw-a"><button class="play">▶</button></div>
+        <div class="meta">
+          <div class="genre mw-b">♪ HIPHOP</div>
+          <div class="title mw-b">PARANOYA</div>
+          <div class="artist mw-b">Koorosh</div>
+          <div class="scrub mw-c"><i id="fill"></i><span class="time" id="t">0:00 / 3:20</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("glass-music"), (gsap, tl, root) => {
+      const t = { s: 0 };
+      tl.from(root.querySelector(".gm"), { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelector(".mw-a"), { scale: 0.85, duration: 0.4, ease: "back.out(1.5)" }, 0.1)
+        .from(root.querySelectorAll(".mw-b"), { y: 8, opacity: 0, stagger: 0.06, duration: 0.3 }, 0.2)
+        .to("#fill", { width: "68%", duration: 1.4, ease: "none" }, 0.3)
+        .to(t, { s: 135, duration: 1.4, ease: "none", onUpdate: () => {
+          const s = Math.round(t.s); root.querySelector("#t").textContent = Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" / 3:20";
+        }}, 0.3)
+        .to({}, { duration: 0.9 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

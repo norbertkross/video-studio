@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sprint Review · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .sr { width: min(300px, 90vw); background: #fff; border-radius: 28px; padding: 14px; box-shadow: var(--shadow); overflow: hidden; }
+    .pills { display: flex; gap: 8px; margin-bottom: 10px; }
+    .pill { height: 28px; padding: 0 12px; border-radius: 999px; background: #eef2ff; color: var(--accent); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .pill.rec { background: #fff1f1; color: #e11; }
+    .pill.rec::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e11; }
+    .scene {
+      height: 140px; border-radius: 18px; position: relative; overflow: hidden; margin-bottom: 12px;
+      background: linear-gradient(160deg, #5a2a2a, #c45c4a 40%, #e8a070);
+    }
+    .cursor { position: absolute; font-size: 11px; font-weight: 700; color: #fff; padding: 4px 8px; border-radius: 8px; }
+    .cursor::before { content: "↖"; display: block; font-size: 14px; line-height: 1; }
+    .c1 { left: 28%; top: 35%; background: #f2668b; }
+    .c2 { left: 58%; top: 48%; background: #f5a623; }
+    .foot { display: flex; align-items: center; gap: 10px; padding: 4px 6px; }
+    .foot .avatar { width: 40px; height: 40px; background: linear-gradient(145deg, #f0c8a0, #c48a60); }
+    .foot strong { display: block; font-size: 14px; }
+    .foot span { font-size: 12px; color: var(--muted); }
+    .badge { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: #ececf2; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lavender">
+    <div class="widget" id="sprint-review" data-widget-id="sprint-review" data-ref-set="widgets-set-2">
+
+      <div class="sr">
+        <div class="pills mw-a"><span class="pill">Screen Share</span><span class="pill rec" id="timer">0:00</span></div>
+        <div class="scene mw-b">
+          <div class="cursor c1">Alice</div>
+          <div class="cursor c2">Alex</div>
+        </div>
+        <div class="foot mw-c"><div class="avatar"></div><div><strong>Sprint Review</strong><span>Sprint Planning</span></div><div class="badge">8</div></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("sprint-review"), (gsap, tl, root) => {
+      const t = { s: 0 };
+      tl.from(root.querySelector(".sr"), { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelectorAll(".cursor"), { scale: 0, stagger: 0.15, duration: 0.4, ease: "back.out(1.8)" }, 0.25)
+        .to(root.querySelector(".c1"), { x: 18, y: -10, duration: 1.2, ease: "sine.inOut" }, 0.5)
+        .to(root.querySelector(".c2"), { x: -12, y: 14, duration: 1.2, ease: "sine.inOut" }, 0.55)
+        .to(t, { s: 22, duration: 1.5, ease: "none", onUpdate: () => {
+          const s = Math.round(t.s);
+          root.querySelector("#timer").textContent = "0:" + String(s).padStart(2, "0");
+        }}, 0.2)
+        .to({}, { duration: 0.8 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

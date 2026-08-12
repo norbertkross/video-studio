@@ -1,0 +1,324 @@
+/* Aspect framing — 1920×1080 (16:9) and 1080×1920 (9:16) */
+
+:root {
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --stage-pad: 64px;
+  --fit-scale: 1;
+}
+
+html[data-aspect="16-9"] {
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+}
+
+html[data-aspect="9-16"] {
+  --stage-w: 1080px;
+  --stage-h: 1920px;
+  --stage-pad: 72px;
+}
+
+/* Viewport shell around the composition frame */
+html[data-aspect] body.widget-preview,
+html[data-aspect] body:has(> .stage) {
+  margin: 0;
+  min-height: 100%;
+  background: #0c0c10;
+  overflow: hidden;
+}
+
+html[data-aspect] .stage-shell {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 40%, rgba(255, 255, 255, 0.04), transparent 60%),
+    #0c0c10;
+}
+
+html[data-aspect] .stage {
+  width: var(--stage-w);
+  height: var(--stage-h);
+  min-height: 0;
+  max-width: none;
+  padding: var(--stage-pad);
+  overflow: hidden;
+  place-items: center;
+  transform: scale(var(--fit-scale));
+  transform-origin: center center;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 40px 100px rgba(0, 0, 0, 0.55);
+}
+
+/* Keep theme backgrounds working inside framed stages */
+html[data-aspect] .stage[data-theme="dark"] { background: #050508; }
+html[data-aspect] .stage[data-theme="lavender"] { background: linear-gradient(135deg, #e0e7ff, #f3e8ff); }
+html[data-aspect] .stage[data-theme="paper"] { background: #f3ebe2; }
+html[data-aspect] .stage[data-theme="lime"] { background: #d8f5c8; }
+html[data-aspect] .stage[data-theme="yellow"] { background: #f1e07b; }
+html[data-aspect] .stage[data-theme="dots"] {
+  background-color: #f3f4f8;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+html[data-aspect] .stage[data-theme="travel"] { background: #7477a1; }
+html[data-aspect] .stage[data-theme="sky"] { background: linear-gradient(180deg, #e8f1ff, #f7f9fc); }
+html[data-aspect] .stage[data-theme="glass"] { background: linear-gradient(160deg, #e8f0ff, #fff0f5 50%, #fff8e8); }
+html[data-aspect] .stage[data-theme="cream"] { background: #f5f2e8; }
+html[data-aspect] .stage[data-theme="field"] {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 80%, rgba(90, 140, 70, 0.35), transparent 60%),
+    linear-gradient(180deg, #c8d8b8, #7a9a62);
+}
+html[data-aspect] .stage[data-theme="music"] {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 90, 160, 0.25), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(120, 60, 180, 0.3), transparent 45%),
+    #2a1824;
+}
+
+/* Widget scales to fit stage content box */
+html[data-aspect] .widget {
+  max-width: calc(var(--stage-w) - (var(--stage-pad) * 2));
+  max-height: calc(var(--stage-h) - (var(--stage-pad) * 2));
+  transform: scale(var(--w-scale, 1));
+  transform-origin: center center;
+}
+
+/* —— 9:16 seamless stacking for wide layouts —— */
+html[data-aspect="9-16"] .pb,
+html[data-aspect="9-16"] .ap,
+html[data-aspect="9-16"] .gs,
+html[data-aspect="9-16"] .mb,
+html[data-aspect="9-16"] .ca,
+html[data-aspect="9-16"] .pm {
+  grid-template-columns: 1fr !important;
+  width: min(920px, 100%) !important;
+}
+
+html[data-aspect="9-16"] .pb-story {
+  position: relative !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 16px auto 0 !important;
+}
+
+html[data-aspect="9-16"] .gs,
+html[data-aspect="9-16"] .mb,
+html[data-aspect="9-16"] .cc,
+html[data-aspect="9-16"] .ca {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: min(920px, 100%) !important;
+  height: auto !important;
+}
+
+html[data-aspect="9-16"] .ca .card {
+  height: 220px !important;
+}
+
+html[data-aspect="9-16"] .ta .metrics,
+html[data-aspect="9-16"] .hr-foot,
+html[data-aspect="9-16"] .stats {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+}
+
+html[data-aspect="9-16"] .mid {
+  grid-template-columns: 1fr !important;
+}
+
+html[data-aspect="9-16"] .title {
+  text-align: left !important;
+}
+
+html[data-aspect="9-16"] .rd .tip {
+  position: relative !important;
+  right: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  margin-top: 16px;
+}
+
+html[data-aspect="9-16"] .widget > * {
+  max-width: 100%;
+}
+
+/* Cap overflow against stage, don't stretch small widgets */
+html[data-aspect] .widget > * {
+  max-width: min(var(--widget-max, 920px), 100%);
+}
+
+html[data-aspect="16-9"] {
+  --widget-max: 1400px;
+}
+
+html[data-aspect="9-16"] {
+  --widget-max: 920px;
+}
+
+/* Sticky header — always visible way to flip 16:9 ↔ 9:16 */
+.aspect-header {
+  position: sticky;
+  top: 0;
+  z-index: 10000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 16px;
+  background: rgba(12, 12, 16, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  color: #f0f0f6;
+}
+
+html[data-aspect] body.widget-preview .aspect-header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+html[data-aspect] body.widget-preview .stage-shell {
+  padding-top: 64px;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.aspect-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.aspect-header-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8e8ea3;
+}
+
+.aspect-header-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.aspect-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.aspect-switcher {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.aspect-switcher a,
+.aspect-switcher button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #b8b8c8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 8px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.aspect-switcher a:hover,
+.aspect-switcher button:hover {
+  color: #fff;
+}
+
+.aspect-switcher a.is-active,
+.aspect-switcher button.is-active {
+  background: #fff;
+  color: #111;
+}
+
+.aspect-switcher .asp-meta {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .aspect-switcher .asp-meta {
+    display: inline;
+    opacity: 0.7;
+    font-weight: 500;
+    margin-left: 4px;
+  }
+}
+
+.aspect-flip {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #e94e89;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(233, 78, 137, 0.35);
+  white-space: nowrap;
+}
+
+.aspect-flip:hover {
+  filter: brightness(1.06);
+}
+
+.aspect-flip:active {
+  transform: translateY(1px);
+}
+
+.aspect-flip-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.aspect-badge {
+  display: none;
+}
+
+/* Gallery mode toggle row (legacy / folder pills) */
+.gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 28px;
+}
+
+.gallery-toolbar .aspect-switcher {
+  /* switcher lives in sticky header now */
+  display: none;
+}
+

@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8" /><title>17-trust-promise</title></head>
+<body>
+  <template>
+    <style>
+    .wrap {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 1.5rem; max-width: 1120px; margin: 0 auto;
+    }
+    .display { font-size: 3.4rem; color: var(--accent-deep); max-width: 14ch; }
+    .timeline {
+      display: grid; grid-template-columns: repeat(4, 260px); gap: 0.85rem;
+      position: relative; width: max-content;
+    }
+    .line {
+      position: absolute; left: 28px; right: 28px; top: 28px; height: 2px; z-index: 0;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+    }
+    .step {
+      width: 260px; background: var(--surface); border-radius: 18px; padding: 1.1rem 1rem;
+      box-shadow: var(--shadow-float); border: 1px solid var(--line); position: relative; z-index: 1;
+    }
+    .dot {
+      width: 14px; height: 14px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-soft); margin-bottom: 0.85rem;
+    }
+    .step h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.3rem; }
+    .step p { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+  </style>
+    <div class="stage" id="frame-17-trust-promise" data-composition-id="17-trust-promise" data-start="76" data-duration="4" data-width="1920" data-height="1080">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="trust-promise">
+        <div>
+          <p class="eyebrow">After the demo</p>
+          <h1 class="display">We don’t disappear.</h1>
+        </div>
+        <div class="timeline">
+          <div class="line" id="line"></div>
+          <div class="step" data-s><div class="dot"></div><h3>Monitor</h3><p>Watch production for drift, exceptions, quiet risk.</p></div>
+          <div class="step" data-s><div class="dot"></div><h3>Improve</h3><p>Tune workflows from real outcomes — not slides.</p></div>
+          <div class="step" data-s><div class="dot"></div><h3>Keep live</h3><p>Security, handoffs, and uptime as ongoing work.</p></div>
+          <div class="step" data-s><div class="dot"></div><h3>Find more</h3><p>Keep discovering new leverage for your team.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">1:16 — 1:20</div>
+  </div>
+    <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 18 }), 0)
+        .to("#line", { scaleX: 1, duration: 0.9, ease: "power2.out" }, 0.15)
+        .add(api.enter(gsap, root.querySelectorAll("[data-s]"), { y: 26, stagger: 0.1, duration: 0.85 }), 0.25)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  </template>
+</body>
+</html>

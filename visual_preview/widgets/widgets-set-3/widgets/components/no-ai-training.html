@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No AI Training · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .na { width: min(280px, 90vw); background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 22px; box-shadow: var(--shadow-sm); text-align: center; }
+    .dash { background: #f7f7fa; border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: left; }
+    .avs { display: flex; justify-content: flex-end; gap: 0; margin-bottom: 8px; }
+    .avs i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; margin-left: -6px; display: block; }
+    .chart { height: 70px; }
+    .chart svg { width: 100%; height: 100%; }
+    h3 { font-size: 17px; margin-bottom: 8px; }
+    p { color: var(--muted); font-size: 13px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="no-ai-training" data-widget-id="no-ai-training" data-ref-set="widgets-set-3">
+
+      <div class="na">
+        <div class="dash mw-a">
+          <div class="avs"><i style="background:#4ade80"></i><i style="background:#4c83ff"></i><i style="background:#ff4d2d"></i></div>
+          <div class="chart">
+            <svg viewBox="0 0 220 70" fill="none">
+              <path class="ln" d="M4 50 C40 48, 60 30, 90 35 S140 55, 170 25 200 20, 216 28" stroke="#4ade80" stroke-width="2"/>
+              <path class="ln" d="M4 40 C35 42, 70 50, 100 38 S150 20, 180 40 205 45, 216 42" stroke="#4c83ff" stroke-width="2"/>
+              <path class="ln" d="M4 55 C45 52, 80 45, 110 50 S160 60, 200 48 210 50, 216 52" stroke="#ff4d2d" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="mw-b">No Student Data in AI Training</h3>
+        <p class="mw-c">Our AI does not store or learn from student information.</p>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("no-ai-training"), (gsap, tl, root) => {
+      const lines = [...root.querySelectorAll(".ln")];
+      lines.forEach((p) => { const len = p.getTotalLength(); gsap.set(p, { strokeDasharray: len, strokeDashoffset: len }); });
+      tl.from(root.querySelector(".na"), { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .to(lines, { strokeDashoffset: 0, stagger: 0.12, duration: 1, ease: "power2.out" }, 0.2)
+        .from(root.querySelectorAll(".mw-b, .mw-c"), { y: 10, opacity: 0, stagger: 0.08, duration: 0.35 }, 0.5)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

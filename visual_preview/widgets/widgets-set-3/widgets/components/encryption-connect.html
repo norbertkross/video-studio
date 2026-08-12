@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Encryption Connect · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .ec { width: min(280px, 90vw); background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 22px; box-shadow: var(--shadow-sm); text-align: center; }
+    .stage2 { height: 120px; position: relative; margin-bottom: 14px; }
+    .shape { position: absolute; border-radius: 16px; }
+    .gear { left: 50%; top: 40%; width: 56px; height: 56px; margin: -28px 0 0 -28px; background: #d8d8e0; border-radius: 50%; display: grid; place-items: center; font-size: 22px; }
+    .star { left: 18%; top: 18%; width: 28px; height: 28px; background: #f5d76e; clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); border-radius: 0; }
+    .drop { right: 20%; top: 22%; width: 22px; height: 28px; background: #4c83ff; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; }
+    .jag { left: 22%; bottom: 18%; width: 34px; height: 24px; background: var(--orange); clip-path: polygon(0 40%,30% 0,55% 35%,80% 10%,100% 45%,70% 100%,40% 70%,15% 100%); }
+    .btn { height: 36px; padding: 0 22px; border-radius: 999px; background: var(--orange); color: #fff; font-weight: 700; margin-bottom: 14px; }
+    h3 { font-size: 18px; margin-bottom: 8px; }
+    p { color: var(--muted); font-size: 13px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="encryption-connect" data-widget-id="encryption-connect" data-ref-set="widgets-set-3">
+
+      <div class="ec">
+        <div class="stage2 mw-a">
+          <div class="shape star"></div><div class="shape drop"></div><div class="shape jag"></div>
+          <div class="gear">⚙</div>
+        </div>
+        <button class="btn mw-b">Connect</button>
+        <h3 class="mw-c">End-to-End Encryption</h3>
+        <p class="mw-d">256-bit encryption in transit and at rest.</p>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("encryption-connect"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".ec"), { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .from(root.querySelectorAll(".shape, .gear"), { scale: 0, stagger: 0.08, duration: 0.4, ease: "back.out(1.8)" }, 0.15)
+        .to(root.querySelector(".star"), { y: -6, yoyo: true, repeat: 3, duration: 0.4, ease: "sine.inOut" }, 0.5)
+        .to(root.querySelector(".drop"), { y: 6, yoyo: true, repeat: 3, duration: 0.45, ease: "sine.inOut" }, 0.55)
+        .from(root.querySelectorAll(".mw-b, .mw-c, .mw-d"), { y: 10, opacity: 0, stagger: 0.08, duration: 0.35 }, 0.4)
+        .to({}, { duration: 1 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Files · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .df { width: min(260px, 88vw); background: #fff; border-radius: 28px; padding: 22px; box-shadow: var(--shadow); }
+    .df-top { display: flex; justify-content: space-between; margin-bottom: 28px; }
+    .folder {
+      width: 52px; height: 40px; border-radius: 10px 10px 8px 8px;
+      background: var(--gradient-folder); position: relative;
+      box-shadow: 0 8px 18px rgba(142,92,246,.3);
+    }
+    .folder::before {
+      content: ""; position: absolute; top: -8px; left: 0; width: 22px; height: 12px;
+      background: inherit; border-radius: 6px 6px 0 0; filter: brightness(1.05);
+    }
+    .dots { color: var(--muted-2); letter-spacing: 2px; }
+    .label { color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+    .title { font-size: 26px; font-weight: 700; margin: 4px 0 22px; letter-spacing: -0.02em; }
+    .counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; color: var(--muted); font-size: 12px; text-align: center; }
+    .counts div { display: grid; gap: 4px; justify-items: center; }
+    .counts i { font-style: normal; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="daily-files" data-widget-id="daily-files" data-ref-set="widgets-set-1">
+
+      <div class="df">
+        <div class="df-top mw-a"><div class="folder"></div><div class="dots">⋮</div></div>
+        <div class="label mw-b">NEW</div>
+        <div class="title mw-c">Daily Files</div>
+        <div class="counts mw-d">
+          <div><i>🖼</i>88</div><div><i>📷</i>12</div><div><i>🎵</i>16</div><div><i>📄</i>85</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("daily-files"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".df"), { y: 24, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelector(".folder"), { scale: 0.6, opacity: 0, duration: 0.45, ease: "back.out(1.8)" }, 0.1)
+        .from(root.querySelectorAll(".mw-b, .mw-c"), { y: 12, opacity: 0, stagger: 0.08, duration: 0.4 }, 0.2)
+        .from(root.querySelectorAll(".counts div"), { y: 10, opacity: 0, stagger: 0.06, duration: 0.35 }, 0.35)
+        .to({}, { duration: 1.4 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

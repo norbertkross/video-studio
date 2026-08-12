@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8" /><title>05-desk-inbox</title></head>
+<body>
+  <template>
+    <style>
+    .wrap {
+      display: grid; grid-template-columns: 460px 420px; gap: 72px;
+      align-items: center; justify-content: center; margin: 0 auto;
+    }
+    .display { font-size: 3rem; color: var(--accent-deep); }
+    .lede { max-width: 26rem; }
+    .inbox {
+      width: 420px; background: var(--surface); border-radius: 28px; overflow: hidden;
+      box-shadow: var(--shadow-float); border: 1px solid var(--line); transform: rotate(1.5deg);
+    }
+    .head {
+      display: flex; align-items: center; gap: 0.55rem;
+      padding: 1rem 1.15rem; border-bottom: 1px solid var(--line); font-weight: 700;
+    }
+    .badge {
+      margin-left: auto; height: 26px; padding: 0 0.65rem; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-deep); font-size: 0.7rem; font-weight: 700;
+      display: grid; place-items: center;
+    }
+    .row {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.8rem 1.15rem; border-bottom: 1px solid var(--line); font-size: 0.86rem;
+    }
+    .row:last-child { border: 0; }
+    .av {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(145deg, #e8c76a, var(--accent));
+    }
+    .user { color: var(--muted); margin-right: 0.35rem; font-weight: 600; }
+    .msg { font-weight: 700; color: var(--ink); }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft); margin-left: auto; flex-shrink: 0;
+    }
+  </style>
+    <div class="stage" id="frame-05-desk-inbox" data-composition-id="05-desk-inbox" data-start="18" data-duration="4" data-width="1920" data-height="1080">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="desk-inbox">
+        <div>
+          <p class="eyebrow">Inboxes</p>
+          <h1 class="display">Half-finished work living in every thread.</h1>
+          <p class="lede">Customers. CRM. Ops. Support. The same questions keep coming back.</p>
+        </div>
+        <div class="inbox" data-w>
+          <div class="head">Inbox <span class="badge" id="n">0 new</span></div>
+          <div class="row" data-r><div class="av"></div><div><span class="user">Maya</span><span class="msg">Can we bump the demo?</span></div><span class="pulse"></span></div>
+          <div class="row" data-r><div class="av" style="filter:hue-rotate(50deg)"></div><div><span class="user">CRM</span><span class="msg">3 leads went cold overnight</span></div><span class="pulse"></span></div>
+          <div class="row" data-r><div class="av" style="filter:hue-rotate(120deg)"></div><div><span class="user">Ops</span><span class="msg">Contract needs a second pass</span></div></div>
+          <div class="row" data-r><div class="av" style="filter:hue-rotate(200deg)"></div><div><span class="user">Support</span><span class="msg">Same FAQ — again</span></div><span class="pulse"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:18 — 0:22</div>
+  </div>
+    <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const cu = api.countUp(root.querySelector("#n"), 14, { from: 0, suffix: " new" });
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
+        .add(api.enter(gsap, root.querySelector(".lede"), { y: 10, duration: 0.75 }), 0.08)
+        .add(api.enter(gsap, root.querySelector("[data-w]"), { y: 36, scale: 0.97, duration: 0.95 }), 0.12)
+        .add(api.enter(gsap, root.querySelectorAll("[data-r]"), { x: 18, y: 0, stagger: 0.1, duration: 0.75 }), 0.35)
+        .to(cu.proxy, { v: 14, duration: 0.9, ease: "power2.out", onUpdate: () => cu.apply() }, 0.4)
+        .add(api.pulse(gsap, root.querySelectorAll(".pulse"), { scale: 1.12, repeat: 1, duration: 0.85, stagger: 0.1 }), 1.0)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  </template>
+</body>
+</html>

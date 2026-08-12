@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Battery Level · widgets-set-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .bl { width: min(240px, 86vw); aspect-ratio: 1; border-radius: 36px; padding: 24px; position: relative; overflow: hidden;
+      background: var(--battery); box-shadow: var(--shadow-float); }
+    .tab { position: absolute; top: -8px; left: 18%; right: 18%; height: 28px; border-radius: 16px; background: rgba(255,255,255,.45); backdrop-filter: blur(8px); }
+    .bolt { font-size: 28px; margin-top: 8px; }
+    .lvl { position: absolute; top: 28px; right: 24px; text-align: right; }
+    .lvl label { display: block; font-size: 12px; font-weight: 600; }
+    .lvl strong { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; }
+    .stat { position: absolute; left: 24px; bottom: 24px; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="battery-level" data-widget-id="battery-level" data-ref-set="widgets-set-4">
+
+      <div class="bl">
+        <div class="tab"></div>
+        <div class="bolt mw-a">⚡</div>
+        <div class="lvl mw-b"><label>Battery level</label><strong id="p">0%</strong></div>
+        <div class="stat mw-c">🔋 Status is discharged</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("battery-level"), (gsap, tl, root, { countUp }) => {
+      const p = countUp(root.querySelector("#p"), 92, { suffix: "%" });
+      tl.from(root.querySelector(".bl"), { scale: 0.88, opacity: 0, duration: 0.55, ease: "back.out(1.5)" })
+        .to(p.proxy, { v: 92, duration: 1.1, ease: "power2.out", onUpdate: p.apply }, 0.2)
+        .from(root.querySelector(".mw-c"), { y: 10, opacity: 0, duration: 0.35 }, 0.5)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

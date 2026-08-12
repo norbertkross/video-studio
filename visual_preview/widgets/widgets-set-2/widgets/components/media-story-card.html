@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Media Story Card · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .ms {
+      width: min(220px, 80vw); height: 300px; border-radius: 26px; overflow: hidden; position: relative;
+      background: linear-gradient(160deg, #1a2030, #3a2a50 40%, #0e8a8a); box-shadow: var(--shadow-float); color: #fff;
+    }
+    .ms-top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; align-items: center; gap: 8px; z-index: 2; }
+    .ms-top .avatar { width: 28px; height: 28px; border: 2px solid rgba(255,255,255,.5); }
+    .ms-top strong { font-size: 13px; flex: 1; }
+    .ms-top span { font-size: 12px; opacity: .75; }
+    .bar { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 3px; background: rgba(255,255,255,.25); border-radius: 999px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: inherit; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="dark">
+    <div class="widget" id="media-story-card" data-widget-id="media-story-card" data-ref-set="widgets-set-2">
+
+      <div class="ms">
+        <div class="ms-top mw-a"><div class="avatar"></div><strong>Erica</strong><span>0:15</span></div>
+        <div class="bar mw-b"><i id="fill"></i></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("media-story-card"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".ms"), { scale: 0.92, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelector(".mw-a"), { y: -10, opacity: 0, duration: 0.35 }, 0.15)
+        .to(root.querySelector("#fill"), { width: "72%", duration: 1.4, ease: "none" }, 0.25)
+        .to({}, { duration: 0.8 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

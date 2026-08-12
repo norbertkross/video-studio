@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8" /><title>12-not-this</title></head>
+<body>
+  <template>
+    <style>
+    .wrap {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 1.35rem; max-width: 1040px; margin: 0 auto;
+    }
+    .display { font-size: 2.9rem; color: var(--accent-deep); max-width: 24ch; }
+    .grid { display: grid; grid-template-columns: repeat(3, 300px); gap: 1rem; }
+    .card {
+      width: 300px; background: var(--surface); border-radius: 22px; padding: 1.25rem 1.15rem;
+      box-shadow: var(--shadow-float); border: 1px solid var(--line); min-height: 150px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.no { background: #f3ebe3; }
+    .card.yes {
+      width: 940px; background: linear-gradient(160deg, #fffaf4, #fce8de);
+      border-color: rgba(196,92,44,0.35); grid-column: 1 / -1; min-height: auto;
+      flex-direction: row; align-items: center; gap: 1.4rem; padding: 1.2rem 1.4rem;
+    }
+    .label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .title { font-family: var(--font-display); font-size: 1.55rem; margin: 0.5rem 0; color: var(--ink); }
+    .strike { text-decoration: line-through; color: var(--muted); }
+    .x {
+      width: 36px; height: 36px; border-radius: 50%; background: #e8ddd0; color: var(--muted);
+      display: grid; place-items: center; font-weight: 700; font-size: 1.1rem;
+    }
+    .check {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: #fffaf4;
+      display: grid; place-items: center; font-weight: 700; flex-shrink: 0;
+      box-shadow: 0 0 0 6px var(--accent-soft);
+    }
+    .yes .title { margin: 0; color: var(--accent-deep); }
+    .yes p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); font-weight: 600; max-width: 42rem; }
+  </style>
+    <div class="stage" id="frame-12-not-this" data-composition-id="12-not-this" data-start="49" data-duration="4" data-width="1920" data-height="1080">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="not-this">
+        <div>
+          <p class="eyebrow">What it isn’t</p>
+          <h1 class="display">Not a chatbot. Not another dashboard. Not a flashy demo.</h1>
+        </div>
+        <div class="grid">
+          <div class="card no" data-c>
+            <div class="x">×</div>
+            <div><div class="label">Not this</div><div class="title strike">Chatbot</div></div>
+          </div>
+          <div class="card no" data-c>
+            <div class="x">×</div>
+            <div><div class="label">Not this</div><div class="title strike">Dashboard</div></div>
+          </div>
+          <div class="card no" data-c>
+            <div class="x">×</div>
+            <div><div class="label">Not this</div><div class="title strike">Flashy demo</div></div>
+          </div>
+          <div class="card yes" data-c>
+            <div class="check">✓</div>
+            <div>
+              <div class="label">This</div>
+              <div class="title">A layer of AI workers</div>
+              <p>Built around how your company already operates — understand, act, monitor, escalate. Humans decide what matters.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:49 — 0:53</div>
+  </div>
+    <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll(".card.no"), { y: 28, stagger: 0.1, duration: 0.85 }), 0.15)
+        .to(root.querySelectorAll(".strike"), { opacity: 0.55, duration: 0.75 }, 0.55)
+        .add(api.enter(gsap, root.querySelector(".card.yes"), { y: 24, scale: 0.96, duration: 0.9, ease: "back.out(1.12)" }), 0.7)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  </template>
+</body>
+</html>

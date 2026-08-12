@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parked Map · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .pm { width: min(340px, 94vw); display: grid; grid-template-columns: 110px 1fr; gap: 14px; background: #fff; border-radius: 24px; padding: 14px; box-shadow: var(--shadow); }
+    .map { border-radius: 16px; background: linear-gradient(#e8e8ee 1px, transparent 1px) 0 0/20px 20px, linear-gradient(90deg,#e8e8ee 1px, transparent 1px) 0 0/20px 20px, #f0f4fa; position: relative; min-height: 110px; }
+    .pin { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 8px rgba(30,111,253,.2); }
+    .info { display: flex; flex-direction: column; justify-content: center; position: relative; padding-right: 36px; }
+    .info .ok { color: var(--blue); font-weight: 700; font-size: 13px; }
+    .info strong { font-size: 28px; letter-spacing: -0.02em; margin: 2px 0 4px; }
+    .info p { font-size: 12px; color: var(--muted); line-height: 1.3; }
+    .go { position: absolute; right: 0; bottom: 0; width: 36px; height: 36px; border-radius: 50%; background: #e8e8ee; display: grid; place-items: center; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="sky">
+    <div class="widget" id="parked-map" data-widget-id="parked-map" data-ref-set="widgets-set-3">
+
+      <div class="pm">
+        <div class="map mw-a"><div class="pin"></div></div>
+        <div class="info mw-b">
+          <div class="ok">Parked Safely</div>
+          <strong>20 ms</strong>
+          <p>5th Block, Koramangala, Bangalore.</p>
+          <button class="go" aria-label="Navigate">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("parked-map"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".pm"), { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .from(root.querySelector(".pin"), { scale: 0, duration: 0.4, ease: "back.out(2)" }, 0.2)
+        .to(root.querySelector(".pin"), { boxShadow: "0 0 0 14px rgba(30,111,253,0)", duration: 0.8, repeat: 2 }, 0.4)
+        .from(root.querySelectorAll(".mw-b > *"), { y: 8, opacity: 0, stagger: 0.06, duration: 0.3 }, 0.25)
+        .to({}, { duration: 1 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

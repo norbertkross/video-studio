@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile Banner · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .pb {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      width: min(920px, 96vw);
+      padding: 32px;
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: var(--shadow-float);
+      position: relative;
+    }
+    .pb-name { font-weight: 700; font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .pb-headline { font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; max-width: 18ch; }
+    .pb-stats { display: flex; gap: 16px; margin: 18px 0 22px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+    .pb-actions { display: flex; gap: 10px; align-items: center; }
+    .pb-more { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--muted); }
+    .pb-media { position: relative; border-radius: 22px; overflow: hidden; min-height: 280px; background: linear-gradient(145deg, #2a2438, #6b4e71 40%, #c9a8a0); }
+    .pb-media-art {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(255,120,180,.35), transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(120,200,255,.25), transparent 45%),
+        linear-gradient(160deg, #3a2f4a, #8a6b78 50%, #e8c4b0);
+    }
+    .pb-pro {
+      position: absolute; top: -8px; left: -8px; width: 72px; height: 72px;
+      border-radius: 50%; background: #fff; border: 2px solid #cfcfd8;
+      display: grid; place-items: center; font-size: 10px; font-weight: 800; letter-spacing: .08em;
+      box-shadow: var(--shadow-sm); z-index: 2;
+    }
+    .pb-pro span { font-size: 18px; display: block; text-align: center; }
+    .pb-story {
+      position: absolute; right: -18px; bottom: -28px; width: 148px; height: 220px;
+      border-radius: 22px; overflow: hidden; background: #1c1c24; box-shadow: var(--shadow-float);
+      border: 3px solid #fff;
+    }
+    .pb-story-fill {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #6b5a70, #d4b0a8 55%, #2a2430);
+    }
+    .pb-story .spk { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.9); display: grid; place-items: center; font-size: 12px; }
+    .pb-story .cta { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 34px; border-radius: 999px; background: #111; color: #fff; font-size: 11px; font-weight: 600; }
+    @media (max-width: 720px) {
+      .pb { grid-template-columns: 1fr; }
+      .pb-story { position: relative; right: auto; bottom: auto; margin: 16px auto 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lavender">
+    <div class="widget widget-wide" id="profile-banner" data-widget-id="profile-banner" data-ref-set="widgets-set-1">
+
+      <div class="pb">
+        <div class="pb-copy">
+          <div class="pb-name mw-a"><span class="avatar sm" aria-hidden="true"></span> Kirk! Wallace</div>
+          <h1 class="pb-headline mw-b">Constantly Commissioned Independent Commercial Art Studio. 🌙</h1>
+          <div class="pb-stats mw-c">
+            <span>71,073 followers</span><span>378 following</span><span>3,511 likes</span>
+          </div>
+          <div class="pb-actions mw-d">
+            <button class="pill pill-primary">Get in touch</button>
+            <button class="pill pill-ghost">Follow</button>
+            <button class="pb-more" aria-label="More">•••</button>
+          </div>
+        </div>
+        <div class="pb-media mw-e">
+          <div class="pb-pro"><span>🏀</span>PRO</div>
+          <div class="pb-media-art" aria-hidden="true"></div>
+          <div class="pb-story mw-f">
+            <div class="pb-story-fill"></div>
+            <div class="spk">🔊</div>
+            <button class="cta">Get in touch</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("profile-banner"), (gsap, tl, root) => {
+      tl.from(root.querySelectorAll(".mw-a, .mw-b, .mw-c, .mw-d"), { y: 28, opacity: 0, duration: 0.55, stagger: 0.1, ease: "power3.out" }, 0)
+        .from(root.querySelector(".mw-e"), { x: 40, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.15)
+        .from(root.querySelector(".mw-f"), { y: 60, scale: 0.88, opacity: 0, duration: 0.65, ease: "back.out(1.6)" }, 0.45)
+        .from(root.querySelector(".pb-pro"), { scale: 0, rotation: -25, duration: 0.5, ease: "back.out(2)" }, 0.55)
+        .to({}, { duration: 1.8 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

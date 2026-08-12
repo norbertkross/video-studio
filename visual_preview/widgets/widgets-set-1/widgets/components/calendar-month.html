@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calendar Month · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .cal { width: min(280px, 90vw); background: #fff; border-radius: 24px; padding: 20px; box-shadow: var(--shadow); }
+    .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700; }
+    .nav { color: var(--muted); }
+    .dow, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .dow { color: var(--muted); font-size: 11px; margin-bottom: 8px; }
+    .days span {
+      aspect-ratio: 1; display: grid; place-items: center; font-size: 13px; border-radius: 50%;
+    }
+    .days .sel { background: #12121a; color: #fff; font-weight: 700; }
+    .days .mute { color: var(--muted-2); }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lavender">
+    <div class="widget" id="calendar-month" data-widget-id="calendar-month" data-ref-set="widgets-set-1">
+
+      <div class="cal">
+        <div class="cal-head mw-a"><span class="nav">‹</span><span>June 2020</span><span class="nav">›</span></div>
+        <div class="dow mw-b"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="days mw-c">
+          <span class="mute">31</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+          <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+          <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="sel">19</span><span>20</span>
+          <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+          <span>28</span><span>29</span><span>30</span><span class="mute">1</span><span class="mute">2</span><span class="mute">3</span><span class="mute">4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("calendar-month"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".cal"), { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .from(root.querySelector(".mw-a"), { opacity: 0, duration: 0.3 }, 0.1)
+        .from(root.querySelectorAll(".days span"), { scale: 0.6, opacity: 0, stagger: 0.012, duration: 0.25, ease: "power2.out" }, 0.2)
+        .from(root.querySelector(".sel"), { scale: 0.5, duration: 0.35, ease: "back.out(2)" }, 0.55)
+        .to({}, { duration: 1.3 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* widgets-set-2 — design tokens
+   Fitness / collab / AppSec / housing / glass music boards */
+
+:root {
+  --ink: #12121a;
+  --ink-soft: #2a2a38;
+  --muted: #6b6b7b;
+  --muted-2: #9a9aad;
+  --line: rgba(18, 18, 26, 0.1);
+  --line-strong: rgba(18, 18, 26, 0.16);
+
+  --surface: #ffffff;
+  --surface-2: #f6f6fb;
+  --bg: #eef0f5;
+  --bg-soft: #f3f4f9;
+  --bg-lavender: linear-gradient(160deg, #e8e6fa, #d8e5ff);
+
+  --hr: #e85a5e;
+  --steps: #5dc877;
+  --water: #3a6fe2;
+  --run: #6f36c9;
+  --accent: #3b82f6;
+  --accent-pink: #ff5a7a;
+  --orange: #ed9e45;
+  --crit: #b55d54;
+  --high: #de6e73;
+  --med: #ed9e45;
+  --green-1: #689f38;
+  --green-2: #8bc34a;
+  --green-3: #c5e1a5;
+  --housing: #7c7ae0;
+  --housing-green: #b8e39e;
+  --magenta: #e91e8c;
+
+  --shadow-sm: 0 8px 24px rgba(24, 20, 40, 0.08);
+  --shadow: 0 18px 48px rgba(24, 20, 40, 0.12);
+  --shadow-float: 0 22px 50px rgba(24, 20, 40, 0.16), 0 4px 12px rgba(24, 20, 40, 0.06);
+
+  --radius-xs: 10px;
+  --radius-sm: 16px;
+  --radius: 24px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  --font-sans: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+button { font: inherit; border: none; cursor: pointer; background: none; color: inherit; }
+
+.stage {
+  min-height: 100%;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(255, 255, 255, 0.85), transparent 70%),
+    var(--bg);
+}
+
+.stage[data-theme="dark"] { background: #121212; }
+.stage[data-theme="lavender"] { background: var(--bg-lavender); }
+.stage[data-theme="field"] {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 80%, rgba(90, 140, 70, 0.35), transparent 60%),
+    linear-gradient(180deg, #c8d8b8, #7a9a62);
+}
+.stage[data-theme="music"] {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 90, 160, 0.25), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(120, 60, 180, 0.3), transparent 45%),
+    #2a1824;
+}
+
+.widget { position: relative; transform-origin: center center; }
+.widget[data-ready="false"] .mw-enter { opacity: 0; }

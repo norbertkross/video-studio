@@ -1,0 +1,9 @@
+{
+  "name": "video-studio",
+  "private": true,
+  "type": "module",
+  "description": "Design videos as HTML, preview in the browser, render with HyperFrames.",
+  "scripts": {
+    "preview": "node scripts/preview.mjs"
+  }
+}

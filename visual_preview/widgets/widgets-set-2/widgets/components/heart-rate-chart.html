@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heart Rate Chart · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .hr { width: min(420px, 94vw); background: #fff; border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+    .hr-head { display: flex; gap: 8px; align-items: center; color: var(--hr); font-weight: 700; margin-bottom: 2px; }
+    .hr-sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .hr-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+    .hr-bpm { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; }
+    .hr-bpm span { font-size: 16px; font-weight: 600; color: var(--muted); }
+    .hr-status { color: var(--muted); font-size: 13px; }
+    .hr-chart { height: 120px; margin: 8px 0 14px; }
+    .hr-chart svg { width: 100%; height: 100%; }
+    .hr-axis { display: flex; justify-content: space-between; color: var(--muted-2); font-size: 10px; margin-top: -8px; margin-bottom: 14px; }
+    .hr-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .hr-foot div { font-size: 12px; color: var(--muted); }
+    .hr-foot strong { display: block; color: var(--ink); font-size: 15px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="heart-rate-chart" data-widget-id="heart-rate-chart" data-ref-set="widgets-set-2">
+
+      <div class="hr">
+        <div class="hr-head mw-a">♥ Heart Rate</div>
+        <div class="hr-sub mw-a">Keeping the rhythm together!</div>
+        <div class="hr-row mw-b"><div class="hr-bpm"><span id="bpm">0</span> <span>BPM</span></div><div class="hr-status">Current pulse is normal</div></div>
+        <div class="hr-chart mw-c">
+          <svg viewBox="0 0 360 120" fill="none">
+            <path id="line" d="M8 78 C40 74, 55 50, 80 55 S120 90, 150 40 200 30, 230 55 280 85, 320 35 350 50, 352 48" stroke="var(--hr)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M8 78 C40 74, 55 50, 80 55 S120 90, 150 40 200 30, 230 55 280 85, 320 35 350 50, 352 48 V120 H8Z" fill="url(#hrg)" opacity=".35"/>
+            <defs><linearGradient id="hrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e85a5e"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="hr-axis"><span>7 AM</span><span>11 AM</span><span>3 PM</span><span>7 PM</span><span>11 PM</span></div>
+        <div class="hr-foot mw-d"><div>Max<strong>126 BPM</strong></div><div>Average<strong>92 BPM</strong></div><div>Min<strong>58 BPM</strong></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("heart-rate-chart"), (gsap, tl, root, { countUp }) => {
+      const path = root.querySelector("#line");
+      const len = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+      const bpm = countUp(root.querySelector("#bpm"), 78);
+      tl.from(root.querySelector(".hr"), { y: 22, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .to(bpm.proxy, { v: 78, duration: 0.9, ease: "power2.out", onUpdate: bpm.apply }, 0.15)
+        .to(path, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, 0.2)
+        .from(root.querySelector(".mw-d"), { y: 10, opacity: 0, duration: 0.35 }, 0.7)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

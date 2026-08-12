@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Accident Gauge · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .ag { width: min(320px, 92vw); background: #fff; border-radius: 28px; padding: 28px 22px 30px; box-shadow: var(--shadow); text-align: center; }
+    .ag h2 { font-size: 20px; margin-bottom: 4px; }
+    .ag .alert { color: var(--red); font-size: 13px; margin-bottom: 12px; font-weight: 500; }
+    .ag-gauge { position: relative; width: 220px; height: 130px; margin: 0 auto; }
+    .ag-gauge svg { width: 100%; height: 100%; overflow: visible; }
+    .ag-val { font-size: 36px; font-weight: 700; margin-top: 4px; }
+    .ag-val span { font-size: 22px; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lavender">
+    <div class="widget" id="accident-gauge" data-widget-id="accident-gauge" data-ref-set="widgets-set-1">
+
+      <div class="ag">
+        <h2 class="mw-a">Accident Frequency</h2>
+        <div class="alert mw-b">High accident frequency detected</div>
+        <div class="ag-gauge mw-c">
+          <svg viewBox="0 0 220 130">
+            <path d="M24 114 A86 86 0 0 1 196 114" fill="none" stroke="#ececf2" stroke-width="18" stroke-linecap="round"/>
+            <path id="arc" d="M24 114 A86 86 0 0 1 196 114" fill="none" stroke="url(#rg)" stroke-width="18" stroke-linecap="round"/>
+            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff8a80"/><stop offset="100%" stop-color="#ff3b30"/></linearGradient></defs>
+            <polygon id="needle" points="110,114 106,48 114,48" fill="#ff3b30"/>
+            <circle cx="110" cy="114" r="7" fill="#d8d8e0"/>
+          </svg>
+        </div>
+        <div class="ag-val mw-d"><span id="pct">0</span><span>%</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("accident-gauge"), (gsap, tl, root, { countUp }) => {
+      const arc = root.querySelector("#arc");
+      const len = arc.getTotalLength();
+      gsap.set(arc, { strokeDasharray: len, strokeDashoffset: len });
+      gsap.set("#needle", { transformOrigin: "110px 114px", rotate: -90 });
+      const pct = countUp(root.querySelector("#pct"), 60);
+      tl.from(root.querySelector(".ag"), { y: 22, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelector(".mw-b"), { opacity: 0, duration: 0.35 }, 0.15)
+        .to(arc, { strokeDashoffset: len * 0.4, duration: 1, ease: "power2.out" }, 0.2)
+        .to("#needle", { rotate: 18, duration: 1, ease: "power2.out" }, 0.2)
+        .to(pct.proxy, { v: 60, duration: 1, ease: "power2.out", onUpdate: pct.apply }, 0.2)
+        .to(root.querySelector(".mw-b"), { opacity: 0.45, yoyo: true, repeat: 3, duration: 0.35 }, 1.1)
+        .to({}, { duration: 1 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

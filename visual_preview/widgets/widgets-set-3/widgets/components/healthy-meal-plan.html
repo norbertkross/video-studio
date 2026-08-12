@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Healthy Meal Plan · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .hm { width: min(300px, 90vw); background: #4a9a5a; color: #fff; border-radius: 24px; padding: 28px 22px 20px; box-shadow: var(--shadow); position: relative; }
+    .pet { position: absolute; top: -12px; left: 18px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--green-deep); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .title { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 10px 0 28px; max-width: 10ch; }
+    .foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .foot span { height: 28px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.7); font-size: 12px; font-weight: 600; display: grid; place-items: center; }
+    .go { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; background: var(--green-deep); display: grid; place-items: center; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lime">
+    <div class="widget" id="healthy-meal-plan" data-widget-id="healthy-meal-plan" data-ref-set="widgets-set-3">
+
+      <div class="hm">
+        <div class="pet mw-a">🐾 Pet-friendly</div>
+        <div class="title mw-b">Healthy eating meal plan</div>
+        <div class="foot mw-c"><span>Meatless</span><span>Vegan</span><span>Sugar-free</span><button class="go" aria-label="Open">→</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("healthy-meal-plan"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".hm"), { y: 22, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelector(".mw-a"), { y: -12, opacity: 0, duration: 0.4, ease: "back.out(1.5)" }, 0.15)
+        .from(root.querySelector(".mw-b"), { y: 12, opacity: 0, duration: 0.4 }, 0.25)
+        .from(root.querySelectorAll(".foot span, .go"), { y: 10, opacity: 0, stagger: 0.06, duration: 0.35 }, 0.4)
+        .to({}, { duration: 1.3 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

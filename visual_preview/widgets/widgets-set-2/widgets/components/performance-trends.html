@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Performance Trends · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .pt { width: min(260px, 88vw); background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm); text-align: center; }
+    .chart { height: 140px; display: flex; align-items: flex-end; justify-content: center; gap: 18px; margin: 10px 0 16px; background: repeating-linear-gradient(to top, #eee 0 1px, transparent 1px 28px); border-radius: 8px; padding: 8px 12px 0; }
+    .g { display: flex; align-items: flex-end; gap: 6px; height: 100%; }
+    .g i { width: 18px; border-radius: 4px 4px 2px 2px; display: block; transform-origin: bottom; }
+    .g .blue { background: #5b7bd5; height: 35%; }
+    .g .red { background: #de6e73; height: 70%; }
+    .g .green { background: #5dc877; height: 90%; }
+    .cap { font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="performance-trends" data-widget-id="performance-trends" data-ref-set="widgets-set-2">
+
+      <div class="pt">
+        <div class="chart mw-a">
+          <div class="g"><i class="blue" style="height:30%"></i><i class="red" style="height:55%"></i></div>
+          <div class="g"><i class="blue" style="height:35%"></i><i class="red" style="height:75%"></i></div>
+          <div class="g"><i class="blue" style="height:40%"></i><i class="green" style="height:92%"></i></div>
+        </div>
+        <div class="cap mw-b">Performance Trends</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("performance-trends"), (gsap, tl, root) => {
+      gsap.set(root.querySelectorAll(".g i"), { scaleY: 0 });
+      tl.from(root.querySelector(".pt"), { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .to(root.querySelectorAll(".g i"), { scaleY: 1, stagger: 0.07, duration: 0.5, ease: "power2.out" }, 0.15)
+        .from(root.querySelector(".mw-b"), { opacity: 0, duration: 0.3 }, 0.5)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

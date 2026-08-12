@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8" /><title>19-payoff-statement</title></head>
+<body>
+  <template>
+    <style>
+    .wrap {
+      display: grid; grid-template-columns: 520px 400px; gap: 72px;
+      align-items: center; justify-content: center; margin: 0 auto;
+    }
+    .display { font-size: 3.1rem; color: var(--accent-deep); line-height: 1.1; }
+    .flow { display: flex; flex-direction: column; gap: 0.55rem; width: 400px; }
+    .step {
+      display: flex; align-items: center; gap: 0.85rem;
+      background: var(--surface); border-radius: 16px; padding: 0.85rem 1rem;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--line);
+      font-weight: 700; font-size: 0.95rem;
+    }
+    .n {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent-deep);
+      display: grid; place-items: center; font-size: 0.75rem; font-weight: 700;
+    }
+    .step.on { background: #fce8de; border-color: rgba(196,92,44,0.3); }
+    .step.on .n { background: var(--accent); color: #fffaf4; }
+  </style>
+    <div class="stage" id="frame-19-payoff-statement" data-composition-id="19-payoff-statement" data-start="85" data-duration="4" data-width="1920" data-height="1080">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="payoff-statement">
+        <div>
+          <p class="eyebrow">The point</p>
+          <h1 class="display">AI shouldn’t just answer questions.<br /><em>It should get work done.</em></h1>
+        </div>
+        <div class="flow">
+          <div class="step" data-s><span class="n">01</span> Discover where AI creates leverage</div>
+          <div class="step" data-s><span class="n">02</span> Design &amp; build the systems</div>
+          <div class="step on" data-s><span class="n">03</span> Integrate · launch · maintain</div>
+          <div class="step" data-s><span class="n">04</span> Keep finding new opportunities</div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">1:25 — 1:29</div>
+  </div>
+    <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 18 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll("[data-s]"), { type: "slide", x: 28, stagger: 0.12, duration: 0.9 }), 0.25)
+        .add(api.pulse(gsap, root.querySelector(".step.on"), { scale: 1.03, repeat: 1, duration: 0.85 }), 1.2)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  </template>
+</body>
+</html>

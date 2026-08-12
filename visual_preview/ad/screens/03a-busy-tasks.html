@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>03a — Busy Tasks · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <style>
+    .stage-inner {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 1.25rem; max-width: 1100px; margin: 0 auto;
+    }
+    .display { font-size: 2.9rem; color: var(--accent-deep); max-width: 20ch; }
+    .board { position: relative; width: 1100px; height: 440px; }
+    .card {
+      position: absolute; background: var(--surface); border-radius: 20px;
+      box-shadow: var(--shadow-float); border: 1px solid var(--line); padding: 1rem 1.1rem;
+      width: 340px;
+    }
+    .c1 { left: 40px; top: 28px; transform: rotate(-3deg); }
+    .c2 { right: 60px; top: 16px; transform: rotate(2deg); }
+    .c3 { left: 300px; bottom: 20px; transform: rotate(1.5deg); }
+    h4 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+    .task { display: flex; gap: 0.5rem; align-items: center; font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+    .task:last-child { border: 0; }
+    .box { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--line-strong); flex-shrink: 0; }
+    .done { opacity: 0.45; text-decoration: line-through; }
+    .done .box { background: var(--accent); border-color: var(--accent); }
+    .progress { height: 8px; background: var(--paper-2); border-radius: 99px; overflow: hidden; margin-top: 0.6rem; }
+    .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #e07840); border-radius: inherit; }
+    .note { position: absolute; right: 160px; bottom: 140px; z-index: 3; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="stage-inner" id="root" data-widget-id="busy-tasks">
+        <div>
+          <p class="eyebrow">Invisible work</p>
+          <h1 class="display">Open loops stacking before lunch.</h1>
+        </div>
+        <div class="board">
+          <div class="card c1" data-w>
+            <h4>Open loops</h4>
+            <div class="task"><span class="box"></span> Follow up 12 cold leads</div>
+            <div class="task"><span class="box"></span> Reschedule 3 demos</div>
+            <div class="task done"><span class="box"></span> Update CRM fields</div>
+            <div class="task"><span class="box"></span> Summarize yesterday’s call</div>
+          </div>
+          <div class="card c2" data-w>
+            <h4>Uploading · handoff pack</h4>
+            <div style="font-size:0.85rem;font-weight:700;">Q3 onboarding docs</div>
+            <div class="progress"><i id="bar"></i></div>
+            <div style="font-size:0.68rem;color:var(--muted);margin-top:0.45rem;font-weight:600;">Moving files between systems…</div>
+          </div>
+          <div class="card c3" data-w>
+            <h4>Waiting on humans</h4>
+            <div class="task"><span class="box"></span> Approve SOW — legal</div>
+            <div class="task"><span class="box"></span> Answer “do you integrate with X?”</div>
+            <div class="task"><span class="box"></span> Check calendar conflicts</div>
+          </div>
+          <div class="note hand-note" data-w>still taking their day →</div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:26 — 0:30</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=2"></script>
+  <script src="../shared/motion.js"></script>
+  <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 18, duration: 0.85 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll("[data-w]"), { y: 36, scale: 0.97, stagger: 0.14, duration: 0.95 }), 0.12)
+        .to("#bar", { width: "78%", duration: 1.5, ease: "power2.inOut" }, 0.45)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+</body>
+</html>

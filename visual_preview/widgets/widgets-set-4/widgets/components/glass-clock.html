@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glass Clock · widgets-set-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .gc { width: min(240px, 86vw); aspect-ratio: 1; border-radius: 32px; padding: 20px; position: relative;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.9), rgba(160,200,255,.45)); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+    .dig { position: absolute; top: 18px; right: 22px; text-align: right; font-weight: 800; line-height: 1; }
+    .dig .h { font-size: 36px; } .dig .m { font-size: 28px; font-weight: 500; color: #3a5a8a; }
+    .face { width: 140px; height: 140px; margin: 36px auto 10px; border-radius: 50%; position: relative; }
+    .face::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 2deg, #9ab 2deg 3deg, transparent 3deg); opacity: .35; }
+    .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: bottom center; border-radius: 999px; background: #3a6fd4; }
+    .hour { width: 4px; height: 40px; margin-left: -2px; }
+    .min { width: 3px; height: 55px; margin-left: -1.5px; background: #6aa0ff; }
+    .day { text-align: center; font-size: 11px; letter-spacing: .12em; font-weight: 700; color: #3a5a8a; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="glass">
+    <div class="widget" id="glass-clock" data-widget-id="glass-clock" data-ref-set="widgets-set-4">
+
+      <div class="gc">
+        <div class="dig mw-a"><div class="h">08</div><div class="m">54</div></div>
+        <div class="face mw-b"><div class="hand hour" id="h"></div><div class="hand min" id="m"></div></div>
+        <div class="day mw-c">WEDNESDAY</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("glass-clock"), (gsap, tl, root) => {
+      gsap.set("#h", { rotate: -90 }); gsap.set("#m", { rotate: -90 });
+      tl.from(root.querySelector(".gc"), { scale: 0.9, opacity: 0, duration: 0.5, ease: "back.out(1.5)" })
+        .to("#h", { rotate: 150, duration: 1, ease: "power2.out" }, 0.2)
+        .to("#m", { rotate: 234, duration: 1.1, ease: "power2.out" }, 0.2)
+        .from(root.querySelector(".mw-c"), { opacity: 0, duration: 0.3 }, 0.5)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

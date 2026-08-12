@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Food Item · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .fi { width: min(260px, 88vw); display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+    .fi strong { display: block; font-size: 16px; }
+    .fi span { color: var(--muted); font-size: 13px; }
+    .ban { width: 56px; height: 40px; border-radius: 12px; background: linear-gradient(145deg, #ffe566, #f5c542); position: relative; }
+    .ban::before, .ban::after { content: ""; position: absolute; width: 18px; height: 28px; border-radius: 40% 40% 45% 45%; background: #f5d76e; top: 6px; box-shadow: inset -2px 0 #e6b800; }
+    .ban::before { left: 10px; transform: rotate(-12deg); }
+    .ban::after { right: 10px; transform: rotate(12deg); }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lime">
+    <div class="widget" id="food-item" data-widget-id="food-item" data-ref-set="widgets-set-3">
+
+      <div class="fi">
+        <div class="mw-a"><strong>½ Banana</strong><span>Fruits</span></div>
+        <div class="ban mw-b" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("food-item"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".fi"), { x: -16, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .from(root.querySelector(".mw-b"), { scale: 0.7, rotate: -10, duration: 0.45, ease: "back.out(1.6)" }, 0.1)
+        .to({}, { duration: 1.4 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sales Chart · widgets-set-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .sc { width: min(480px, 96vw); background: #fff; border-radius: 18px; padding: 20px; box-shadow: var(--shadow); }
+    .top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .badge { height: 22px; padding: 0 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+    .tabs { margin-left: auto; display: flex; background: #f3f4f6; border-radius: 999px; padding: 3px; }
+    .tabs button { height: 28px; padding: 0 12px; border-radius: 999px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .tabs .on { background: #fff; color: var(--ink); box-shadow: var(--shadow-sm); }
+    .vals { display: flex; gap: 28px; margin-bottom: 12px; }
+    .vals strong { display: block; font-size: 26px; }
+    .vals .g { color: var(--green); }
+    .vals span { font-size: 12px; color: var(--muted); }
+    .chart { height: 140px; }
+    .chart svg { width: 100%; height: 100%; }
+    .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="sales-chart" data-widget-id="sales-chart" data-ref-set="widgets-set-4">
+
+      <div class="sc">
+        <div class="top mw-a"><strong>Sales</strong><span class="badge">+ 19.6%</span>
+          <div class="tabs"><button class="on">Weekly</button><button>Monthly</button><button>Quaterly</button></div>
+        </div>
+        <div class="vals mw-b">
+          <div><strong class="g" id="a">$0</strong><span>Sep 5 – Sep 12, 2020</span></div>
+          <div><strong id="b">$0</strong><span>Aug 28 – Sep 4, 2020 ▾</span></div>
+        </div>
+        <div class="chart mw-c">
+          <svg viewBox="0 0 420 140" fill="none">
+            <path id="cmp" d="M10 90 C50 80, 80 100, 120 70 S180 40, 220 60 280 100, 320 50 380 40, 410 55" stroke="#9fd9d0" stroke-width="2"/>
+            <path id="cur" d="M10 100 C45 95, 75 60, 115 75 S175 110, 215 45 275 30, 315 70 370 90, 410 35" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="axis"><span>SEP 5</span><span>SEP 12</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("sales-chart"), (gsap, tl, root, { countUp }) => {
+      ["#cmp","#cur"].forEach((sel) => { const p = root.querySelector(sel); const len = p.getTotalLength(); gsap.set(p, { strokeDasharray: len, strokeDashoffset: len }); });
+      const a = countUp(root.querySelector("#a"), 24542, { prefix: "$", decimals: 0 });
+      const b = countUp(root.querySelector("#b"), 20121.5, { prefix: "$", decimals: 2 });
+      // format with comma via custom
+      const fmt = (n, d=0) => "$" + n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+      a.apply = () => { root.querySelector("#a").textContent = fmt(a.proxy.v, 2); };
+      b.apply = () => { root.querySelector("#b").textContent = fmt(b.proxy.v, 2); };
+      tl.from(root.querySelector(".sc"), { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .to(a.proxy, { v: 24542, duration: 1, ease: "power2.out", onUpdate: a.apply }, 0.15)
+        .to(b.proxy, { v: 20121.5, duration: 1, ease: "power2.out", onUpdate: b.apply }, 0.2)
+        .to("#cmp", { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0.25)
+        .to("#cur", { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, 0.35)
+        .to({}, { duration: 1.1 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

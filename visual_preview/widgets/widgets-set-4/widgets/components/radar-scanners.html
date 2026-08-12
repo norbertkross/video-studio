@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Radar Scanners · widgets-set-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .rd { width: min(520px, 96vw); background: #fff; border-radius: 20px; padding: 28px; box-shadow: var(--shadow); position: relative; }
+    h2 { font-size: 22px; margin-bottom: 8px; }
+    .desc { color: var(--muted); font-size: 14px; line-height: 1.45; max-width: 46ch; margin-bottom: 18px; }
+    .chart { position: relative; height: 280px; }
+    .chart svg { width: 100%; height: 100%; }
+    .tip { position: absolute; right: 8%; top: 12%; width: 200px; background: #fff; border-radius: 14px; padding: 14px; box-shadow: var(--shadow); font-size: 12px; }
+    .tip h4 { font-size: 11px; letter-spacing: .06em; margin-bottom: 10px; color: var(--muted); }
+    .tip .row { margin-bottom: 10px; }
+    .tip .row strong { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px; }
+    .pbar { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; display: flex; gap: 2px; }
+    .pbar i { flex: 1; background: #ddd; border-radius: 2px; }
+    .pbar i.on { background: #4ade80; }
+    .pbar.purple i.on { background: var(--purple); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="radar-scanners" data-widget-id="radar-scanners" data-ref-set="widgets-set-4">
+
+      <div class="rd">
+        <h2 class="mw-a">Cross-Scanners Analysis</h2>
+        <p class="desc mw-a">Automatically gather data from all your security scanners, providing a comprehensive, unified view of coverage, threats and security gaps.</p>
+        <div class="chart mw-b">
+          <svg viewBox="0 0 320 280" fill="none">
+            <polygon points="160,40 250,95 230,200 90,200 70,95" stroke="#c5d8f5" stroke-width="1.5" stroke-dasharray="4 4" fill="rgba(197,216,245,.15)"/>
+            <polygon id="poly" points="160,70 220,110 200,180 110,175 95,115" stroke="#8b5cf6" stroke-width="2.5" fill="rgba(139,92,246,.18)"/>
+            <circle cx="160" cy="140" r="6" fill="#3b6fd4"/>
+            <circle class="node" cx="160" cy="70" r="5" fill="#8b5cf6"/>
+            <circle class="node" cx="220" cy="110" r="5" fill="#8b5cf6"/>
+            <text x="150" y="28" font-size="10" fill="#666">SAST</text>
+            <text x="252" y="100" font-size="10" fill="#666">SCA</text>
+            <text x="220" y="220" font-size="9" fill="#666">CONTAINER</text>
+            <text x="40" y="220" font-size="10" fill="#666">SECRETS</text>
+            <text x="20" y="100" font-size="10" fill="#666">IAC</text>
+            <text x="70" y="40" font-size="10" fill="#666">LEAKS</text>
+          </svg>
+          <div class="tip mw-c">
+            <h4>CYCODE COVERAGE</h4>
+            <div class="row"><strong><span>Scanned Repositories</span><span>120 / 120</span></strong><div class="pbar" id="p1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="row"><strong><span>Pull Request Checks</span><span>80 / 120</span></strong><div class="pbar" id="p2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="row"><strong><span>Checkmarx</span><span>42 / 120</span></strong><div class="pbar purple" id="p3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("radar-scanners"), (gsap, tl, root) => {
+      gsap.set(root.querySelector(".tip"), { opacity: 0, y: 10, scale: 0.96 });
+      gsap.set(root.querySelectorAll(".pbar i"), { background: "#eee" });
+      const fill = (id, n) => root.querySelectorAll("#"+id+" i").forEach((el, i) => { if (i < n) el.classList.add("on"); });
+      tl.from(root.querySelector(".rd"), { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .from("#poly", { scale: 0.2, transformOrigin: "160px 140px", opacity: 0, duration: 0.8, ease: "power2.out" }, 0.2)
+        .from(root.querySelectorAll(".node"), { scale: 0, stagger: 0.08, duration: 0.3, ease: "back.out(2)" }, 0.5)
+        .to(root.querySelector(".tip"), { opacity: 1, y: 0, scale: 1, duration: 0.4 }, 0.7)
+        .add(() => { fill("p1", 10); fill("p2", 7); fill("p3", 4); })
+        .from(root.querySelectorAll(".pbar i.on"), { scaleY: 0, stagger: 0.02, duration: 0.25, transformOrigin: "bottom" }, 0.85)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

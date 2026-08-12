@@ -1,0 +1,22 @@
+[
+  { "id": "01", "start": 0,  "duration": 5, "text": "Your business has work AI can do." },
+  { "id": "02", "start": 5,  "duration": 4, "text": "Every day, your team spends hours that don't need a person." },
+  { "id": "03", "start": 9,  "duration": 5, "text": "Customers, employees, emails, documents, meetings — and the invisible work between them.", "speed": 1.15 },
+  { "id": "04", "start": 14, "duration": 4, "text": "A company already runs on conversations and calendars." },
+  { "id": "05", "start": 18, "duration": 4, "text": "Half-finished work lives in every thread — CRM, ops, support.", "speed": 1.1 },
+  { "id": "06", "start": 22, "duration": 4, "text": "The operating system's already there — just held together by people.", "speed": 1.1 },
+  { "id": "07", "start": 26, "duration": 4, "text": "Open loops stacking before lunch — follow-ups, handoffs, waiting on humans.", "speed": 1.15 },
+  { "id": "08", "start": 30, "duration": 5, "text": "Following up. Searching. Sorting. Writing. Scheduling. Checking. Updating.", "speed": 1.15 },
+  { "id": "09", "start": 35, "duration": 5, "text": "Every one of those tasks takes time away from the work that moves your business forward." },
+  { "id": "10", "start": 40, "duration": 5, "text": "What if you could change that?" },
+  { "id": "11", "start": 45, "duration": 4, "text": "Sailnex helps you discover where AI creates real leverage." },
+  { "id": "12", "start": 49, "duration": 4, "text": "Not a chatbot. Not another dashboard. Not a flashy demo." },
+  { "id": "13", "start": 53, "duration": 5, "text": "A layer of AI workers built around how your company already operates." },
+  { "id": "14", "start": 58, "duration": 5, "text": "We turn your workflows into an AI layer that understands, decides, and creates.", "speed": 1.08 },
+  { "id": "15", "start": 63, "duration": 7, "text": "Understand. Decide. Create. Communicate. Coordinate. Execute. Monitor. Escalate." },
+  { "id": "16", "start": 70, "duration": 6, "text": "No need to rebuild around AI. We build AI around your company — CRM, email, calendar.", "speed": 1.15 },
+  { "id": "17", "start": 76, "duration": 4, "text": "And we don't disappear after the demo." },
+  { "id": "18", "start": 80, "duration": 5, "text": "We monitor it. Improve it. Keep it running. And keep finding new leverage." },
+  { "id": "19", "start": 85, "duration": 4, "text": "AI shouldn't just answer questions. It should get work done." },
+  { "id": "20", "start": 89, "duration": 5, "text": "Sailnex. AI automation that actually ships. Book your free AI Process Map.", "speed": 1.15 }
+]

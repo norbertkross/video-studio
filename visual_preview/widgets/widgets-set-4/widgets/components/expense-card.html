@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expense Card · widgets-set-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .ex { width: min(300px, 90vw); background: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow); }
+    .card { border-radius: 18px; padding: 18px; margin-bottom: 14px; background: #f7f7fb;
+      box-shadow: inset 0 0 0 1px rgba(139,92,246,.15), 0 0 24px rgba(249,115,22,.15); }
+    .card .logo { font-weight: 800; font-size: 18px; margin-bottom: 18px; }
+    .card label { font-size: 12px; color: var(--muted); }
+    .card strong { display: block; font-size: 28px; letter-spacing: -0.02em; margin: 2px 0 14px; }
+    .mc { width: 36px; height: 22px; margin-left: auto; position: relative; }
+    .mc::before, .mc::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; top: 2px; }
+    .mc::before { left: 0; background: #eb001b; } .mc::after { right: 0; background: #f79e1b; opacity: .9; }
+    .row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; }
+    .ico { width: 32px; height: 32px; border-radius: 50%; background: #f0f0f4; display: grid; place-items: center; font-size: 14px; }
+    .row strong { display: block; } .row span { color: var(--muted); font-size: 11px; }
+    .neg { margin-left: auto; color: #e11; font-weight: 700; }
+    .pos { margin-left: auto; color: var(--green); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="expense-card" data-widget-id="expense-card" data-ref-set="widgets-set-4">
+
+      <div class="ex">
+        <div class="card mw-a">
+          <div class="logo">M</div>
+          <label>Expense</label>
+          <strong id="bal">$0</strong>
+          <div class="mc"></div>
+        </div>
+        <div class="row mw-b"><div class="ico">♫</div><div><strong>Spotify</strong><span>Today</span></div><div class="neg">- $12.00</div></div>
+        <div class="row mw-c"><div class="ico">a</div><div><strong>Amazon 27</strong><span>Yesterday</span></div><div class="pos">+ $152.00</div></div>
+        <div class="row mw-d"><div class="ico">𝕏</div><div><strong>X Premium</strong><span>29 Jun</span></div><div class="neg">- $15.00</div></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("expense-card"), (gsap, tl, root, { countUp }) => {
+      const bal = countUp(root.querySelector("#bal"), 11.92, { prefix: "$", decimals: 3 });
+      // display as 11.920 style
+      bal.apply = () => { root.querySelector("#bal").textContent = "$" + bal.proxy.v.toFixed(3).replace(".", "."); };
+      tl.from(root.querySelector(".ex"), { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .to(bal.proxy, { v: 11.92, duration: 1, ease: "power2.out", onUpdate: bal.apply }, 0.15)
+        .from(root.querySelectorAll(".row"), { x: -12, opacity: 0, stagger: 0.1, duration: 0.35 }, 0.3)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

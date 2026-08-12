@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Birthday Simple · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .bs { width: min(260px, 88vw); background: #fff; border-radius: 28px; padding: 22px; box-shadow: var(--shadow); }
+    .bs-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+    .av-wrap { position: relative; }
+    .av-wrap .avatar { width: 56px; height: 56px; background: linear-gradient(145deg, #c4b5e0, #8b7bb8); }
+    .pop { position: absolute; top: -8px; right: -14px; font-size: 18px; }
+    .heart { width: 48px; height: 48px; border-radius: 50%; background: #fff0f0; color: var(--hr); display: grid; place-items: center; font-size: 20px; }
+    .title { text-align: center; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .name { text-align: center; color: var(--muted); margin-bottom: 18px; }
+    .dots { display: flex; justify-content: center; gap: 6px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: #d0d0d8; display: block; }
+    .dots i.on { width: 18px; border-radius: 999px; background: #555; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lavender">
+    <div class="widget" id="birthday-simple" data-widget-id="birthday-simple" data-ref-set="widgets-set-2">
+
+      <div class="bs">
+        <div class="bs-top mw-a"><div class="av-wrap"><div class="avatar"></div><span class="pop">🎉</span></div><div class="heart">♡</div></div>
+        <div class="title mw-b">Happy Birthday!</div>
+        <div class="name mw-c">Mary Kim</div>
+        <div class="dots mw-d"><i></i><i class="on"></i><i></i></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("birthday-simple"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".bs"), { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelector(".pop"), { scale: 0, duration: 0.4, ease: "back.out(2)" }, 0.2)
+        .from(root.querySelectorAll(".mw-b, .mw-c, .mw-d"), { y: 10, opacity: 0, stagger: 0.08, duration: 0.35 }, 0.25)
+        .to({}, { duration: 1.4 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

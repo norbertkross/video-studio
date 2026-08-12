@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glass Music Player · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .wrap { position: relative; width: min(420px, 94vw); }
+    .float {
+      position: absolute; right: 18px; top: -36px; width: 72px; height: 72px; border-radius: 18px;
+      background: radial-gradient(circle at 30% 30%, #ff8ec8, #c0267a 60%, #6b1a4a); transform: rotate(8deg);
+      box-shadow: var(--shadow-float); border: 2px solid rgba(255,255,255,.35);
+    }
+    .gp {
+      display: flex; align-items: center; gap: 14px; padding: 14px 18px 14px 14px; border-radius: 28px;
+      background: linear-gradient(110deg, rgba(255,220,230,.72), rgba(255,240,235,.55));
+      backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.45); box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+    .art { width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(145deg, #3a6a9a, #e8a0c0 50%, #2a4060); position: relative; flex-shrink: 0; }
+    .play { position: absolute; right: -6px; bottom: -6px; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--magenta); display: grid; place-items: center; font-size: 11px; box-shadow: var(--shadow-sm); }
+    .meta { flex: 1; min-width: 0; }
+    .genre { font-size: 11px; letter-spacing: .08em; color: #5a3a4a; margin-bottom: 2px; }
+    .title { font-size: 18px; font-weight: 800; letter-spacing: .04em; }
+    .artist { font-size: 13px; color: #3a2a32; margin-bottom: 10px; }
+    .scrub { position: relative; height: 4px; background: rgba(0,0,0,.12); border-radius: 999px; }
+    .scrub i { display: block; height: 100%; width: 0; background: var(--magenta); border-radius: inherit; }
+    .time { position: absolute; top: -22px; right: 0; background: #fff; border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 600; box-shadow: var(--shadow-sm); }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="music">
+    <div class="widget" id="glass-music-player" data-widget-id="glass-music-player" data-ref-set="widgets-set-2">
+
+      <div class="wrap">
+        <div class="float mw-f"></div>
+        <div class="gp">
+          <div class="art mw-a"><button class="play">▶</button></div>
+          <div class="meta">
+            <div class="genre mw-b">◆ HIPHOP</div>
+            <div class="title mw-b">PARANOYA</div>
+            <div class="artist mw-b">Koorosh</div>
+            <div class="scrub mw-c"><i id="fill"></i><span class="time" id="t">0:00 / 3:20</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("glass-music-player"), (gsap, tl, root) => {
+      const t = { s: 0 };
+      tl.from(root.querySelector(".gp"), { y: 24, opacity: 0, duration: 0.55, ease: "power3.out" })
+        .from(root.querySelector(".mw-f"), { y: 40, rotate: 20, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.15)
+        .from(root.querySelectorAll(".mw-b"), { y: 10, opacity: 0, stagger: 0.06, duration: 0.35 }, 0.25)
+        .to(root.querySelector("#fill"), { width: "68%", duration: 1.4, ease: "none" }, 0.3)
+        .to(t, { s: 135, duration: 1.4, ease: "none", onUpdate: () => {
+          const s = Math.round(t.s); const m = Math.floor(s/60); const r = s % 60;
+          root.querySelector("#t").textContent = m + ":" + String(r).padStart(2,"0") + " / 3:20";
+        }}, 0.3)
+        .to({}, { duration: 0.9 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

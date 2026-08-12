@@ -1,0 +1,147 @@
+/* Portrait composition overrides — active when html[data-aspect="9-16"] */
+
+html[data-aspect="9-16"] {
+  --stage-w: 1080px;
+  --stage-h: 1920px;
+}
+
+html[data-aspect="9-16"] .brand-mark {
+  top: 72px;
+  left: 56px;
+}
+
+html[data-aspect="9-16"] .timecode {
+  bottom: 56px;
+  right: 56px;
+}
+
+html[data-aspect="9-16"] .frame-pad {
+  padding: 140px 56px 120px;
+  justify-content: center;
+}
+
+html[data-aspect="9-16"] .frame-pad > * {
+  max-width: 968px;
+}
+
+html[data-aspect="9-16"] .display {
+  font-size: clamp(2.6rem, 6.2vw, 3.4rem);
+  max-width: 14ch;
+}
+
+html[data-aspect="9-16"] .lede {
+  font-size: 1.1rem;
+  max-width: 28rem;
+}
+
+/* Stack common two-column compositions
+   NOTE: the upstream source targets `#root` here because each screen previews
+   in its own iframe (id="root" is unambiguous per-iframe there). In this
+   HyperFrames build all 20 screens are compiled into one merged document, so
+   `#root` would also match the top-level canvas wrapper (which is legitimately
+   id="root") and incorrectly clip the whole 1080-wide stage. We target the
+   per-screen wrapper classes directly instead (including the few screens that
+   don't use one of the common names below). */
+html[data-aspect="9-16"] .wrap,
+html[data-aspect="9-16"] .layout,
+html[data-aspect="9-16"] .desk,
+html[data-aspect="9-16"] .split,
+html[data-aspect="9-16"] .hero,
+html[data-aspect="9-16"] .pair,
+html[data-aspect="9-16"] .cols,
+html[data-aspect="9-16"] .scene,
+html[data-aspect="9-16"] .stage-inner {
+  grid-template-columns: 1fr !important;
+  flex-direction: column !important;
+  gap: 40px !important;
+  width: 100% !important;
+  max-width: 968px !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+}
+
+/* .center (e.g. 10-possibility) is already a self-centering single-column
+   flex layout narrower than the portrait-safe width — it doesn't need
+   reflowing, and forcing width:100% here would shift its percentage-
+   positioned decorative elements (float-icons, orbit-ring) off-center. */
+html[data-aspect="9-16"] .center {
+  max-width: 900px;
+}
+
+html[data-aspect="9-16"] .orbit {
+  width: min(560px, 100%) !important;
+  height: auto !important;
+  min-height: 480px;
+  margin-inline: auto;
+}
+
+html[data-aspect="9-16"] .meters,
+html[data-aspect="9-16"] .grid,
+html[data-aspect="9-16"] .timeline,
+html[data-aspect="9-16"] .rail,
+html[data-aspect="9-16"] .preview,
+html[data-aspect="9-16"] .cards,
+html[data-aspect="9-16"] .steps,
+html[data-aspect="9-16"] .stack-row {
+  grid-template-columns: 1fr !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  max-width: 968px !important;
+}
+
+html[data-aspect="9-16"] .timeline {
+  grid-template-columns: 1fr 1fr !important;
+}
+
+html[data-aspect="9-16"] .grid {
+  grid-template-columns: 1fr !important;
+}
+
+html[data-aspect="9-16"] .meters {
+  grid-template-columns: 1fr !important;
+  gap: 0.9rem !important;
+}
+
+html[data-aspect="9-16"] .meters > *,
+html[data-aspect="9-16"] .grid > *,
+html[data-aspect="9-16"] .rail > * {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+html[data-aspect="9-16"] .rail {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  width: 100% !important;
+}
+
+html[data-aspect="9-16"] .preview {
+  grid-template-columns: 1fr !important;
+}
+
+html[data-aspect="9-16"] .ring-row,
+html[data-aspect="9-16"] .actions {
+  flex-wrap: wrap !important;
+}
+
+/* Multi-card rows that are fixed pixel grids */
+html[data-aspect="9-16"] .grid[style],
+html[data-aspect="9-16"] [class*="grid"] {
+  justify-content: center;
+}
+
+/* Fixed-width panels → fluid */
+html[data-aspect="9-16"] .card,
+html[data-aspect="9-16"] .panel,
+html[data-aspect="9-16"] .widget,
+html[data-aspect="9-16"] .cutout,
+html[data-aspect="9-16"] .glass,
+html[data-aspect="9-16"] .sheet,
+html[data-aspect="9-16"] .phone,
+html[data-aspect="9-16"] .board {
+  max-width: 100%;
+}
+
+html[data-aspect="9-16"] .paint-banner {
+  max-width: 100%;
+}

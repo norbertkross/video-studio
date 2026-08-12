@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8" /><title>13-workforce-layer</title></head>
+<body>
+  <template>
+    <style>
+    .scene {
+      display: grid;
+      grid-template-rows: auto 520px;
+      gap: 1rem;
+      max-width: 920px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .scene-label {
+      opacity: 0;
+      max-width: 32rem;
+    }
+
+    .scene-label .display {
+      font-size: 2.35rem;
+      color: var(--accent-deep);
+    }
+
+    .stack {
+      position: relative;
+      width: 920px;
+      height: 520px;
+      margin: 0 auto;
+    }
+
+    .layer {
+      position: absolute;
+      border-radius: 18px;
+      padding: 1.5rem 1.6rem;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .layer.base {
+      inset: 26% 12% 2%;
+      background: #e8ddd0;
+      box-shadow: var(--shadow-sm);
+      clip-path: polygon(0 6%, 3% 0, 12% 4%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .layer.ops {
+      inset: 14% 6% 18%;
+      background: var(--surface);
+      box-shadow: var(--shadow-float);
+      border: 1px solid var(--line);
+    }
+
+    .layer.ai {
+      inset: 0 0 32%;
+      background: linear-gradient(145deg, #fce8de 0%, #fffaf4 40%, #eef6f4 100%);
+      border: 1.5px solid rgba(196, 92, 44, 0.28);
+      box-shadow: 0 30px 70px rgba(196, 92, 44, 0.16);
+    }
+
+    .layer h3 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .layer.ai h3 { color: var(--accent-deep); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chips span {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255,250,244,0.85);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      box-shadow: 0 4px 10px rgba(40,28,16,0.05);
+    }
+
+    .layer.ai .chips span {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent-deep);
+    }
+
+    .flow {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.55rem;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow em {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .paint-tag {
+      position: absolute;
+      top: -1%;
+      right: 2%;
+      z-index: 5;
+      opacity: 0;
+    }
+  </style>
+    <div class="stage" id="frame-13-workforce-layer" data-composition-id="13-workforce-layer" data-start="53" data-duration="5" data-width="1920" data-height="1080">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="scene" id="root">
+        <div class="scene-label">
+          <p class="eyebrow">How it sits on the business</p>
+          <h2 class="display">A Sailnex layer over the way you already operate.</h2>
+        </div>
+        <div class="stack" aria-hidden="true" data-layout-allow-overlap data-layout-allow-occlusion>
+          <div class="paint-tag"><span class="paint-banner" style="font-size:0.75rem;">Sailnex layer</span></div>
+          <div class="layer base">
+            <h3>Business foundation</h3>
+            <div class="chips">
+              <span>People</span><span>Customers</span><span>Processes</span><span>Data</span>
+            </div>
+          </div>
+          <div class="layer ops">
+            <h3>Existing stack</h3>
+            <div class="chips">
+              <span>CRM</span><span>Email</span><span>Calendar</span><span>Docs</span><span>Support</span>
+            </div>
+          </div>
+          <div class="layer ai">
+            <h3>Intelligent workforce</h3>
+            <div class="chips">
+              <span>Discover</span><span>Design</span><span>Build</span><span>Integrate</span><span>Launch</span><span>Maintain</span>
+            </div>
+            <div class="flow">
+              Understand <em>→</em> Act <em>→</em> Connect <em>→</em> Monitor <em>→</em> Escalate
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:53 — 0:58</div>
+  </div>
+    <script>
+      MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+        tl.add(api.enter(gsap, root.querySelector(".scene-label"), { y: 18, duration: 1.05 }), 0.15)
+          .add(api.enter(gsap, root.querySelector(".layer.base"), { type: "scale", scale: 0.94, y: 32, duration: 1.15 }), 0.35)
+          .add(api.enter(gsap, root.querySelector(".layer.ops"), { type: "scale", scale: 0.94, y: 32, duration: 1.15 }), 0.7)
+          .add(api.enter(gsap, root.querySelector(".layer.ai"), { type: "scale", scale: 0.94, y: 32, duration: 1.15 }), 1.1)
+          .add(api.enter(gsap, root.querySelector(".paint-tag"), { type: "pop", scale: 0.92, y: 0, duration: 1.05 }), 1.45)
+          .to({}, { duration: 1.5 });
+      });
+    </script>
+  </template>
+</body>
+</html>

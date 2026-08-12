@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8" /><title>08-busy-verbs</title></head>
+<body>
+  <template>
+    <style>
+    .wrap {
+      display: flex; flex-direction: column; justify-content: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .display { font-size: 3rem; color: var(--accent-deep); max-width: 22ch; margin-bottom: 1.4rem; }
+    .storm {
+      position: relative; width: 1100px; height: 400px; border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255,250,244,0.55), rgba(232,221,208,0.8));
+      box-shadow: inset 0 0 0 1px var(--line); overflow: hidden;
+    }
+    .verb {
+      position: absolute; font-family: var(--font-display);
+      font-size: 1.55rem; padding: 0.45rem 0.85rem;
+      background: var(--surface); box-shadow: var(--shadow-float); border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .hot { background: #fce8de; color: var(--accent-deep); }
+    .dim { color: var(--muted); font-size: 1.2rem; background: #f0e8dc; }
+    .v1 { top: 10%; left: 8%; transform: rotate(-6deg); }
+    .v2 { top: 14%; left: 38%; transform: rotate(4deg); }
+    .v3 { top: 28%; left: 16%; transform: rotate(-2deg); }
+    .v4 { top: 34%; left: 48%; transform: rotate(6deg); }
+    .v5 { top: 48%; left: 10%; transform: rotate(-8deg); }
+    .v6 { top: 52%; left: 42%; transform: rotate(2deg); }
+    .v7 { top: 66%; left: 20%; transform: rotate(-4deg); }
+    .v8 { top: 70%; left: 52%; transform: rotate(5deg); }
+    .v9 { top: 82%; left: 12%; transform: rotate(-2deg); }
+    .v10 { top: 12%; left: 68%; transform: rotate(3deg); }
+    .v11 { top: 40%; left: 72%; transform: rotate(-5deg); }
+    .v12 { top: 78%; left: 70%; transform: rotate(4deg); }
+    .stamp { position: absolute; bottom: 18%; left: 36%; z-index: 2; }
+  </style>
+    <div class="stage" id="frame-08-busy-verbs" data-composition-id="08-busy-verbs" data-start="30" data-duration="5" data-width="1920" data-height="1080">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="busy-verbs">
+        <h1 class="display">Work that doesn’t need a person — but still takes theirs.</h1>
+        <div class="storm">
+          <span class="verb v1 hot">Following up</span>
+          <span class="verb v2 dim">Searching</span>
+          <span class="verb v3 hot">Sorting</span>
+          <span class="verb v4">Writing</span>
+          <span class="verb v5 dim">Summarizing</span>
+          <span class="verb v6">Scheduling</span>
+          <span class="verb v7 hot">Checking</span>
+          <span class="verb v8 dim">Updating</span>
+          <span class="verb v9">Moving data</span>
+          <span class="verb v10 dim">Same questions</span>
+          <span class="verb v11">Watching</span>
+          <span class="verb v12 hot">Approving</span>
+          <div class="stamp hand-note"><span class="strike">needs a person?</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:30 — 0:35</div>
+  </div>
+    <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16, duration: 0.9 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll(".verb"), { y: 16, scale: 0.97, stagger: 0.09, duration: 0.85, type: "pop" }), 0.25)
+        .add(api.enter(gsap, root.querySelector(".stamp"), { type: "pop", scale: 0.92, duration: 0.9 }), 1.35)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  </template>
+</body>
+</html>

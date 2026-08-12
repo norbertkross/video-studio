@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Battery Range · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .br { width: min(300px, 90vw); background: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .stat label { display: block; color: var(--blue); font-size: 12px; font-weight: 600; }
+    .stat strong { font-size: 26px; letter-spacing: -0.02em; }
+    .ring-wrap { grid-column: 2; grid-row: 1 / span 2; width: 110px; height: 110px; justify-self: end; position: relative; }
+    .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-wrap span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 22px; }
+    .modes { display: flex; gap: 6px; background: #f0f2f6; border-radius: 999px; padding: 4px; }
+    .modes button { flex: 1; height: 34px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .modes button.on { background: #2a2a32; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="sky">
+    <div class="widget" id="battery-range" data-widget-id="battery-range" data-ref-set="widgets-set-3">
+
+      <div class="br">
+        <div class="row mw-a">
+          <div class="stat"><label>Available Range</label><strong id="km">0</strong></div>
+          <div class="stat" style="grid-column:1"><label>Time Remaining</label><strong id="hr">0</strong></div>
+          <div class="ring-wrap mw-b">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#e8eefc" stroke-width="10"/><circle id="prog" cx="50" cy="50" r="40" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round"/></svg>
+            <span id="pct">0%</span>
+          </div>
+        </div>
+        <div class="modes mw-c"><button>R</button><button class="on">● Parked</button><button>D</button><button>N</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("battery-range"), (gsap, tl, root, { countUp }) => {
+      const circ = 2 * Math.PI * 40;
+      gsap.set("#prog", { strokeDasharray: circ, strokeDashoffset: circ });
+      const km = countUp(root.querySelector("#km"), 102, { suffix: " Km" });
+      const hr = countUp(root.querySelector("#hr"), 5.3, { decimals: 1, suffix: " h" });
+      const pct = countUp(root.querySelector("#pct"), 80, { suffix: "%" });
+      tl.from(root.querySelector(".br"), { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .to("#prog", { strokeDashoffset: circ * 0.2, duration: 1.1, ease: "power2.out" }, 0.15)
+        .to(km.proxy, { v: 102, duration: 1, ease: "power2.out", onUpdate: km.apply }, 0.15)
+        .to(hr.proxy, { v: 5.3, duration: 1, ease: "power2.out", onUpdate: hr.apply }, 0.2)
+        .to(pct.proxy, { v: 80, duration: 1.1, ease: "power2.out", onUpdate: pct.apply }, 0.15)
+        .from(root.querySelector(".modes"), { y: 10, opacity: 0, duration: 0.35 }, 0.5)
+        .to({}, { duration: 1.1 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

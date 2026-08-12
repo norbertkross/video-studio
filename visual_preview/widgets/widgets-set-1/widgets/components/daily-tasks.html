@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Tasks · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .dt {
+      width: min(280px, 88vw); height: 300px; border-radius: 32px; overflow: hidden; position: relative;
+      box-shadow: var(--shadow); background: linear-gradient(160deg, #ff9d4d, #f2668b 55%, #c44dff);
+    }
+    .dt-time { position: absolute; top: 36px; left: 0; right: 0; text-align: center; color: #fff; font-size: 42px; font-weight: 600; letter-spacing: -0.02em; text-shadow: 0 8px 24px rgba(0,0,0,.15); }
+    .dt-glass {
+      position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 18px 16px;
+      border-radius: 22px; background: rgba(255,255,255,.82); backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    .dt-hi { color: var(--muted); font-size: 11px; letter-spacing: .08em; margin-bottom: 8px; }
+    .dt-body { font-size: 15px; line-height: 1.35; color: var(--ink-soft); }
+    .dt-body strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="daily-tasks" data-widget-id="daily-tasks" data-ref-set="widgets-set-1">
+
+      <div class="dt">
+        <div class="dt-time mw-a">9:41 AM</div>
+        <div class="dt-glass mw-b">
+          <div class="dt-hi">☀ MORNING JOHN</div>
+          <div class="dt-body">You have to start <strong>doing tasks</strong>, now go <strong>carpe diem</strong> :)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("daily-tasks"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".dt"), { scale: 0.9, opacity: 0, duration: 0.55, ease: "power3.out" })
+        .from(root.querySelector(".mw-a"), { y: -16, opacity: 0, duration: 0.45 }, 0.15)
+        .from(root.querySelector(".mw-b"), { y: 40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

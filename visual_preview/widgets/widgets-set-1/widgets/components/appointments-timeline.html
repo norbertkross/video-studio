@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appointments Timeline · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .ap { width: min(720px, 96vw); background: #fff; border-radius: 24px; padding: 28px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; }
+    .ap h2 { font-size: 22px; margin-bottom: 18px; }
+    .row { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; padding-left: 10px; border-left: 3px solid #a8d4ff; }
+    .row.pink { border-color: #f5b8c8; }
+    .row .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .more { font-weight: 700; font-size: 14px; margin-top: 8px; }
+    .tl-head { display: grid; grid-template-columns: 1fr 1fr 1fr; color: var(--muted); font-size: 11px; letter-spacing: .06em; margin-bottom: 10px; }
+    .tl-body { position: relative; height: 120px; border-top: 1px solid var(--line); }
+    .tl-body::before, .tl-body::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+    .tl-body::before { left: 33.33%; }
+    .tl-body::after { left: 66.66%; }
+    .now { position: absolute; top: -6px; left: 0; width: 2px; height: calc(100% + 6px); background: var(--red); }
+    .now::before { content: ""; position: absolute; top: 0; left: -5px; width: 12px; height: 12px; border: 2px solid var(--red); border-radius: 50%; background: #fff; }
+    .bar { position: absolute; height: 28px; border-radius: 8px; left: 0; }
+    .bar.blue { top: 28px; width: 30%; background: #c7e4ff; }
+    .bar.pink { top: 68px; left: 33%; width: 30%; background: #f8cdd8; }
+    @media (max-width: 640px) { .ap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget widget-wide" id="appointments-timeline" data-widget-id="appointments-timeline" data-ref-set="widgets-set-1">
+
+      <div class="ap">
+        <div>
+          <h2 class="mw-a">Appointments</h2>
+          <div class="row mw-b"><div class="avatar sm"></div><div><strong>Toni Pepperoni</strong><div class="meta">12:00 – 12:55 PM</div></div></div>
+          <div class="row pink mw-c"><div class="avatar sm"></div><div><strong>Emily Kimchi</strong><div class="meta">1:00 – 1:55 PM</div></div></div>
+          <div class="more mw-d">see 5 more</div>
+        </div>
+        <div class="mw-e">
+          <div class="tl-head"><span>NOW</span><span>1 PM</span><span>2 PM</span></div>
+          <div class="tl-body">
+            <div class="now"></div>
+            <div class="bar blue" id="b1"></div>
+            <div class="bar pink" id="b2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("appointments-timeline"), (gsap, tl, root) => {
+      gsap.set("#b1, #b2", { scaleX: 0, transformOrigin: "left center" });
+      tl.from(root.querySelector(".ap"), { y: 20, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .from(root.querySelectorAll(".mw-a, .mw-b, .mw-c, .mw-d"), { x: -16, opacity: 0, stagger: 0.1, duration: 0.4 }, 0.1)
+        .from(root.querySelector(".mw-e"), { opacity: 0, duration: 0.35 }, 0.25)
+        .to("#b1", { scaleX: 1, duration: 0.55, ease: "power2.out" }, 0.35)
+        .to("#b2", { scaleX: 1, duration: 0.55, ease: "power2.out" }, 0.5)
+        .from(root.querySelector(".now"), { scaleY: 0, transformOrigin: "top", duration: 0.4 }, 0.3)
+        .to({}, { duration: 1.4 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

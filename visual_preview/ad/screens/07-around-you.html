@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>07 — Around You · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <style>
+    .layout {
+      display: grid;
+      grid-template-columns: 480px 560px;
+      gap: 64px;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      max-width: 1120px;
+    }
+
+    .copy {
+      opacity: 0;
+      animation: fadeUp 1.1s var(--ease) 0.2s forwards;
+    }
+
+    .copy .display {
+      font-size: 3rem;
+      color: var(--accent-deep);
+    }
+
+    .promise {
+      margin-top: 1.5rem;
+      display: inline-block;
+      padding: 0.95rem 1.2rem;
+      background: var(--accent);
+      color: #fffaf4;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      max-width: 26rem;
+      clip-path: polygon(
+        1% 10%, 4% 2%, 14% 7%, 28% 1%, 45% 6%, 60% 0%, 78% 5%, 92% 1%,
+        99% 12%, 100% 85%, 96% 98%, 80% 92%, 62% 100%, 40% 93%, 22% 99%, 6% 90%, 0% 70%
+      );
+      box-shadow: 0 12px 28px rgba(158, 63, 24, 0.28);
+      transform: rotate(-1deg);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 560px;
+      height: 520px;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      animation: scaleIn 1.2s var(--ease) 0.4s forwards;
+    }
+
+    .svg-links {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .svg-links line {
+      stroke: rgba(196, 92, 44, 0.35);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 5;
+      animation: dashMove 12s linear infinite;
+    }
+
+    @keyframes dashMove {
+      to { stroke-dashoffset: -80; }
+    }
+
+    .core {
+      width: 180px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid transparent;
+      background-image:
+        linear-gradient(var(--surface), var(--surface)),
+        linear-gradient(135deg, #e8c76a, #c45c2c, #d4a017);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: var(--shadow-float);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1rem;
+      z-index: 3;
+      animation: floatY 5s ease-in-out infinite;
+    }
+
+    .core strong {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      line-height: 1.15;
+      color: var(--accent-deep);
+    }
+
+    .core span {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tool {
+      position: absolute;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      z-index: 4;
+      opacity: 0;
+      --rot: 0deg;
+      animation: paperIn 1.05s var(--ease) forwards, floatTilt 5s ease-in-out infinite;
+    }
+
+    .tool .ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      margin-bottom: 0.4rem;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+    }
+
+    .tool .ico svg { width: 16px; height: 16px; }
+
+    .tool small {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .tool.t1 { top: 2%; left: 36%; --rot: -4deg; animation-delay: 0.6s, 0s; }
+    .tool.t2 { top: 20%; right: 2%; --rot: 5deg; animation-delay: 0.75s, 0.4s; }
+    .tool.t3 { bottom: 26%; right: 0; --rot: -3deg; animation-delay: 0.9s, 0.8s; }
+    .tool.t4 { bottom: 4%; left: 34%; --rot: 6deg; animation-delay: 1.05s, 0.2s; }
+    .tool.t5 { bottom: 28%; left: 0; --rot: -7deg; animation-delay: 1.2s, 1s; }
+    .tool.t6 { top: 22%; left: 0; --rot: 3deg; animation-delay: 1.35s, 0.6s; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="layout">
+        <div class="copy">
+          <p class="eyebrow">Integration</p>
+          <h1 class="display">No need to rebuild your company around AI.</h1>
+          <p class="lede">We build AI around your company — inside the CRM, email, calendar, documents, knowledge, and systems you already run.</p>
+          <div class="promise">We work inside your stack. You keep your system of record.</div>
+        </div>
+        <div class="ring-wrap" aria-hidden="true">
+          <svg class="svg-links" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line x1="50" y1="50" x2="50" y2="8" />
+            <line x1="50" y1="50" x2="88" y2="28" />
+            <line x1="50" y1="50" x2="90" y2="68" />
+            <line x1="50" y1="50" x2="50" y2="92" />
+            <line x1="50" y1="50" x2="10" y2="68" />
+            <line x1="50" y1="50" x2="12" y2="28" />
+          </svg>
+          <div class="tool t1">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#c45c2c" stroke-width="2"/><path d="M3 9h18" stroke="#c45c2c" stroke-width="2"/></svg></div>
+            CRM<small>Pipeline &amp; accounts</small>
+          </div>
+          <div class="tool t2">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7h18v12H3V7z" stroke="#c45c2c" stroke-width="2"/><path d="M3 8l9 7 9-7" stroke="#c45c2c" stroke-width="2"/></svg></div>
+            Email<small>Inbox &amp; outreach</small>
+          </div>
+          <div class="tool t3">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="#c45c2c" stroke-width="2"/><path d="M8 3v4M16 3v4M4 10h16" stroke="#c45c2c" stroke-width="2"/></svg></div>
+            Calendar<small>Meetings &amp; capacity</small>
+          </div>
+          <div class="tool t4">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h8l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z" stroke="#c45c2c" stroke-width="2"/></svg></div>
+            Documents<small>Contracts &amp; SOPs</small>
+          </div>
+          <div class="tool t5">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="#c45c2c" stroke-width="2"/><path d="M16 16l4 4" stroke="#c45c2c" stroke-width="2"/></svg></div>
+            Knowledge<small>Internal answers</small>
+          </div>
+          <div class="tool t6">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6l8-3 8 3v12l-8 3-8-3z" stroke="#c45c2c" stroke-width="2"/><path d="M12 9v12" stroke="#c45c2c" stroke-width="2"/></svg></div>
+            Systems<small>Ops &amp; reporting</small>
+          </div>
+          <div class="core">
+            <div>
+              <strong>Built around<br />you</strong>
+              <span>not the other way around</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">1:10 — 1:16</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=2"></script>
+</body>
+</html>

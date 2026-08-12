@@ -1,0 +1,173 @@
+{
+  "set": "widgets-set-3",
+  "widgets": [
+    {
+      "id": "todays-activity",
+      "title": "Today's Activity",
+      "blurb": "Views / clicks / CTR / subs metrics row",
+      "ref": "10.19.43",
+      "file": "components/todays-activity.html"
+    },
+    {
+      "id": "weather-temp",
+      "title": "Weather Temp",
+      "blurb": "°F/°C toggle + big temperature",
+      "ref": "10.22.46",
+      "file": "components/weather-temp.html"
+    },
+    {
+      "id": "expenses-gauge",
+      "title": "Expenses Gauge",
+      "blurb": "Spent gauge + meal tags",
+      "ref": "10.24.39",
+      "file": "components/expenses-gauge.html"
+    },
+    {
+      "id": "healthy-meal-plan",
+      "title": "Healthy Meal Plan",
+      "blurb": "Green meal plan card with diet tags",
+      "ref": "10.24.39",
+      "file": "components/healthy-meal-plan.html"
+    },
+    {
+      "id": "progress-calories",
+      "title": "Progress Calories",
+      "blurb": "Calorie line chart with tooltip",
+      "ref": "10.24.39",
+      "file": "components/progress-calories.html"
+    },
+    {
+      "id": "recipes-stats",
+      "title": "Recipes Stats",
+      "blurb": "Dark slate views + likes card",
+      "ref": "10.24.39",
+      "file": "components/recipes-stats.html"
+    },
+    {
+      "id": "calories-summary",
+      "title": "Calories Summary",
+      "blurb": "Consumed vs goal with deltas",
+      "ref": "10.24.39",
+      "file": "components/calories-summary.html"
+    },
+    {
+      "id": "food-item",
+      "title": "Food Item",
+      "blurb": "½ Banana fruit chip",
+      "ref": "10.24.39",
+      "file": "components/food-item.html"
+    },
+    {
+      "id": "recipe-video",
+      "title": "Recipe Video",
+      "blurb": "Video player overlay for recipe",
+      "ref": "10.24.39",
+      "file": "components/recipe-video.html"
+    },
+    {
+      "id": "notes-folder",
+      "title": "Notes Folder",
+      "blurb": "Glass folder with memo sheets",
+      "ref": "2841a8…",
+      "file": "components/notes-folder.html"
+    },
+    {
+      "id": "profile-available",
+      "title": "Profile Available",
+      "blurb": "Hire-me profile with creativity bar",
+      "ref": "3828d5…",
+      "file": "components/profile-available.html"
+    },
+    {
+      "id": "task-manager-card",
+      "title": "Task Manager Card",
+      "blurb": "Notched daily notes file count",
+      "ref": "b269c8…",
+      "file": "components/task-manager-card.html"
+    },
+    {
+      "id": "candidate-insights",
+      "title": "Candidate Insights",
+      "blurb": "Recruiting sheet with fit tags",
+      "ref": "e520ed…",
+      "file": "components/candidate-insights.html"
+    },
+    {
+      "id": "summarize-cta",
+      "title": "Summarize CTA",
+      "blurb": "AI interview summary action card",
+      "ref": "ai-recruit",
+      "file": "components/summarize-cta.html"
+    },
+    {
+      "id": "privacy-first",
+      "title": "Privacy First",
+      "blurb": "Create-account modal feature card",
+      "ref": "c00746…",
+      "file": "components/privacy-first.html"
+    },
+    {
+      "id": "encryption-connect",
+      "title": "Encryption Connect",
+      "blurb": "Floating shapes + Connect CTA",
+      "ref": "c00746…",
+      "file": "components/encryption-connect.html"
+    },
+    {
+      "id": "no-ai-training",
+      "title": "No AI Training",
+      "blurb": "Dashboard lines feature card",
+      "ref": "c00746…",
+      "file": "components/no-ai-training.html"
+    },
+    {
+      "id": "scooter-status",
+      "title": "Scooter Status",
+      "blurb": "Nitro Ultra charging hero card",
+      "ref": "ed69cb…",
+      "file": "components/scooter-status.html"
+    },
+    {
+      "id": "parked-map",
+      "title": "Parked Map",
+      "blurb": "Location card with map pin",
+      "ref": "ed69cb…",
+      "file": "components/parked-map.html"
+    },
+    {
+      "id": "battery-range",
+      "title": "Battery Range",
+      "blurb": "Range + battery ring + drive modes",
+      "ref": "ed69cb…",
+      "file": "components/battery-range.html"
+    },
+    {
+      "id": "motor-boot-toggles",
+      "title": "Motor Boot Toggles",
+      "blurb": "On / Open status twin cards",
+      "ref": "ed69cb…",
+      "file": "components/motor-boot-toggles.html"
+    },
+    {
+      "id": "sales-bars-orange",
+      "title": "Sales Bars Orange",
+      "blurb": "Orange glass daily sales bars",
+      "ref": "30646e…",
+      "file": "components/sales-bars-orange.html"
+    },
+    {
+      "id": "travel-story-grid",
+      "title": "Travel Story Grid",
+      "blurb": "Staggered vertical photo tiles",
+      "ref": "gif1",
+      "file": "components/travel-story-grid.html"
+    },
+    {
+      "id": "new-release-hero",
+      "title": "New Release Hero",
+      "blurb": "Executive dashboard title lockup",
+      "ref": "cycode",
+      "file": "components/new-release-hero.html"
+    }
+  ]
+}

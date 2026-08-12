@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8" /><title>18-trust</title></head>
+<body>
+  <template>
+    <style>
+    .wrap {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 1.1rem; max-width: 1080px; margin: 0 auto;
+    }
+    .display { font-size: 2.6rem; color: var(--accent-deep); max-width: 28ch; }
+    .panel {
+      width: 1080px; background: var(--surface); border-radius: 24px; padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-float); border: 1px solid var(--line);
+    }
+    .panel h2 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+    .panel .desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.85rem; max-width: 52ch; }
+    .chart { position: relative; height: 260px; width: 100%; }
+    .chart svg { width: 640px; height: 240px; }
+    .tip {
+      position: absolute; right: 24px; top: 12px; width: 280px;
+      background: var(--surface); border-radius: 14px; padding: 0.8rem;
+      box-shadow: var(--shadow); border: 1px solid var(--line); font-size: 0.72rem;
+    }
+    .tip h4 { font-size: 0.62rem; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.55rem; font-weight: 700; }
+    .tip .row { margin-bottom: 0.55rem; }
+    .tip .row strong { display: flex; justify-content: space-between; margin-bottom: 0.2rem; font-size: 0.72rem; }
+    .pbar { height: 7px; background: var(--paper-2); border-radius: 4px; overflow: hidden; display: flex; gap: 2px; }
+    .pbar i { flex: 1; background: #e0d6c8; border-radius: 2px; }
+    .pbar i.on { background: var(--accent); }
+    .pbar.teal i.on { background: var(--teal); }
+  </style>
+    <div class="stage" id="frame-18-trust" data-composition-id="18-trust" data-start="80" data-duration="5" data-width="1920" data-height="1080">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="trust-monitor">
+        <div>
+          <p class="eyebrow">Live coverage</p>
+          <h1 class="display">Production watched. Exceptions caught. Leverage found.</h1>
+        </div>
+        <div class="panel" data-p>
+          <h2>Sailnex monitor</h2>
+          <p class="desc">Coverage across launched workflows — quiet risk before it becomes an outage.</p>
+          <div class="chart">
+            <svg viewBox="0 0 320 240" fill="none">
+              <polygon points="160,28 250,85 230,185 90,185 70,85" stroke="#e0d6c8" stroke-width="1.5" stroke-dasharray="4 4" fill="rgba(232,221,208,.25)"/>
+              <polygon id="poly" points="160,55 215,100 195,165 105,160 95,105" stroke="#c45c2c" stroke-width="2.5" fill="rgba(196,92,44,.14)"/>
+              <circle cx="160" cy="120" r="5" fill="#2a6b63"/>
+              <circle class="node" cx="160" cy="55" r="4.5" fill="#c45c2c"/>
+              <circle class="node" cx="215" cy="100" r="4.5" fill="#c45c2c"/>
+              <circle class="node" cx="195" cy="165" r="4.5" fill="#c45c2c"/>
+              <circle class="node" cx="105" cy="160" r="4.5" fill="#c45c2c"/>
+              <circle class="node" cx="95" cy="105" r="4.5" fill="#c45c2c"/>
+              <text x="142" y="20" font-size="9" fill="#6b5e52" font-weight="700">MONITOR</text>
+              <text x="248" y="90" font-size="9" fill="#6b5e52" font-weight="700">IMPROVE</text>
+              <text x="210" y="205" font-size="9" fill="#6b5e52" font-weight="700">RUNNING</text>
+              <text x="40" y="205" font-size="9" fill="#6b5e52" font-weight="700">HANDOFF</text>
+              <text x="18" y="90" font-size="9" fill="#6b5e52" font-weight="700">SECURE</text>
+            </svg>
+            <div class="tip" data-t>
+              <h4>COVERAGE</h4>
+              <div class="row"><strong><span>Workflows healthy</span><span>24 / 24</span></strong><div class="pbar" id="p1"></div></div>
+              <div class="row"><strong><span>Escalations cleared</span><span>18 / 20</span></strong><div class="pbar teal" id="p2"></div></div>
+              <div class="row"><strong><span>New leverage found</span><span>7</span></strong><div class="pbar" id="p3"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">1:20 — 1:25</div>
+  </div>
+    <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      [[8, 8], [8, 7], [8, 5]].forEach(([, on], idx) => {
+        const el = root.querySelector("#p" + (idx + 1));
+        el.innerHTML = "";
+        for (let i = 0; i < 8; i++) {
+          const s = document.createElement("i");
+          if (i < on) s.classList.add("on");
+          el.appendChild(s);
+        }
+      });
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 14 }), 0)
+        .add(api.enter(gsap, root.querySelector("[data-p]"), { y: 22, scale: 0.98, duration: 1.0 }), 0.15)
+        .add(api.enter(gsap, root.querySelector("#poly"), { type: "scale", scale: 0.9, y: 0, duration: 1.05 }), 0.4)
+        .add(api.enter(gsap, root.querySelectorAll(".node"), { type: "pop", scale: 0.4, y: 0, stagger: 0.08, duration: 0.8 }), 0.65)
+        .add(api.enter(gsap, root.querySelector("[data-t]"), { type: "slide", x: 20, duration: 0.9 }), 0.85)
+        .from("#p1 i.on, #p2 i.on, #p3 i.on", { scaleY: 0, stagger: 0.05, duration: 0.55, ease: "power2.out", transformOrigin: "bottom" }, 1.05)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  </template>
+</body>
+</html>

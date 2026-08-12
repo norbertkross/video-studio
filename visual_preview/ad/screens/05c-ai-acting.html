@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>05c — AI Acting · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <style>
+    .wrap {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 1.25rem; max-width: 1120px; margin: 0 auto;
+    }
+    .display { font-size: 2.9rem; color: var(--accent-deep); max-width: 24ch; }
+    .board { position: relative; width: 1120px; height: 440px; }
+    .card {
+      position: absolute; background: var(--surface); border-radius: 22px;
+      box-shadow: var(--shadow-float); border: 1px solid var(--line); overflow: hidden;
+    }
+    .ai { width: 300px; left: 24px; top: 28px; padding: 1.25rem 1.15rem; text-align: center; transform: rotate(-2deg); }
+    .ai-icon {
+      width: 64px; height: 64px; margin: 0 auto 0.85rem; border-radius: 16px; background: #fff;
+      box-shadow: 0 0 0 8px var(--accent-soft), var(--shadow-sm); display: grid; place-items: center; position: relative;
+    }
+    .spark { position: absolute; color: var(--gold); font-size: 0.85rem; }
+    .spark.l { left: -8px; top: 10px; } .spark.r { right: -6px; bottom: 8px; }
+    .ai h3 { font-size: 0.95rem; margin-bottom: 0.85rem; line-height: 1.3; }
+    .btn { height: 42px; border-radius: 999px; background: var(--ink); color: #fffaf4; font-weight: 700; font-size: 0.82rem; display: grid; place-items: center; }
+    .sched { width: 320px; right: 40px; top: 12px; padding: 1.1rem; transform: rotate(2deg); }
+    .badge { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.55rem; }
+    .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); }
+    .sched h3 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .sched p { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+    .chip { margin-top: 0.8rem; display: inline-flex; padding: 0.4rem 0.7rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-size: 0.72rem; font-weight: 700; }
+    .draft { width: 420px; left: 340px; bottom: 12px; padding: 1rem 1.1rem; transform: rotate(-1deg); }
+    .from { font-size: 0.68rem; color: var(--muted); font-weight: 600; margin-bottom: 0.4rem; }
+    .body { font-size: 0.82rem; line-height: 1.45; color: var(--ink-soft); }
+    .body strong { color: var(--ink); }
+    .actions { display: flex; gap: 0.45rem; margin-top: 0.8rem; }
+    .actions span { flex: 1; height: 34px; border-radius: 999px; display: grid; place-items: center; font-size: 0.72rem; font-weight: 700; }
+    .send { background: var(--accent); color: #fffaf4; }
+    .edit { background: var(--paper-2); color: var(--ink-soft); }
+    .flow {
+      position: absolute; top: 42%; left: 38%; z-index: 2; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-deep);
+      background: var(--surface); padding: 0.4rem 0.7rem; border-radius: 999px; box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="ai-acting">
+        <div>
+          <p class="eyebrow">AI that acts</p>
+          <h1 class="display">Understand. Decide. Create. Communicate.</h1>
+        </div>
+        <div class="board">
+          <div class="card ai" data-c>
+            <div class="ai-icon">
+              <span class="spark l">✦</span>
+              <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+                <rect x="12" y="16" width="22" height="4" rx="2" fill="#d9cbb8"/>
+                <rect x="12" y="24" width="16" height="4" rx="2" fill="#d9cbb8"/>
+                <path id="graph" d="M10 40 C18 34, 26 48, 34 40 S50 34, 56 44" stroke="#c45c2c" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+              <span class="spark r">✦</span>
+            </div>
+            <h3>Summarize yesterday’s customer calls</h3>
+            <div class="btn">✦ Summarize</div>
+          </div>
+          <div class="card sched" data-c>
+            <div class="badge"><i></i> Scheduled by Sailnex</div>
+            <h3>Demo · Thu 2:00</h3>
+            <p>Calendar checked. Conflicts cleared. Invite drafted to Maya + ops.</p>
+            <div class="chip">Coordinate → Execute</div>
+          </div>
+          <div class="card draft" data-c>
+            <div class="from">Draft reply · CRM lead #4821</div>
+            <div class="body">Hi Maya — thanks for the note. <strong>We can move the demo to Thursday at 2.</strong> I’ve attached the one-pager and flagged legal on the SOW.</div>
+            <div class="actions"><span class="edit">Edit</span><span class="send">Send</span></div>
+          </div>
+          <div class="flow" data-c>Humans decide →</div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:58 — 1:03</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=2"></script>
+  <script src="../shared/motion.js"></script>
+  <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const path = root.querySelector("#graph");
+      const len = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll("[data-c]"), { y: 28, scale: 0.97, stagger: 0.16, duration: 0.95, type: "rise" }), 0.15)
+        .add(api.enter(gsap, root.querySelectorAll(".spark"), { type: "pop", scale: 0.5, y: 0, stagger: 0.1, duration: 0.85 }), 0.55)
+        .to(path, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0.55)
+        .add(api.pulse(gsap, root.querySelectorAll(".spark"), { scale: 1.08, repeat: 1, duration: 0.85, stagger: 0.08 }), 1.4)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+{
+  "set": "widgets-set-1",
+  "widgets": [
+    {
+      "id": "profile-banner",
+      "title": "Profile Banner",
+      "blurb": "Creator profile + media + floating story card",
+      "ref": "08ad76…",
+      "file": "components/profile-banner.html"
+    },
+    {
+      "id": "freelancer-row",
+      "title": "Freelancer Row",
+      "blurb": "Avatar + PRO badge + message action",
+      "ref": "0d081d…",
+      "file": "components/freelancer-row.html"
+    },
+    {
+      "id": "payout-summary",
+      "title": "Payout Summary",
+      "blurb": "Fee strike-through + total payout count-up",
+      "ref": "22a9b9…",
+      "file": "components/payout-summary.html"
+    },
+    {
+      "id": "search-pill",
+      "title": "Search Pill",
+      "blurb": "Pill search bar + pink magnifier",
+      "ref": "4f39e7…",
+      "file": "components/search-pill.html"
+    },
+    {
+      "id": "ai-summarize-card",
+      "title": "AI Summarize Card",
+      "blurb": "Sparkle icon + summarize CTA",
+      "ref": "28ea21…",
+      "file": "components/ai-summarize-card.html"
+    },
+    {
+      "id": "credit-gauge",
+      "title": "Credit Gauge",
+      "blurb": "Semi-circle score gauge with count-up",
+      "ref": "30d852…",
+      "file": "components/credit-gauge.html"
+    },
+    {
+      "id": "accident-gauge",
+      "title": "Accident Gauge",
+      "blurb": "Alert semi-gauge with needle + %",
+      "ref": "9d87c6…",
+      "file": "components/accident-gauge.html"
+    },
+    {
+      "id": "appointments-timeline",
+      "title": "Appointments Timeline",
+      "blurb": "List + NOW timeline bars",
+      "ref": "6d38f3…",
+      "file": "components/appointments-timeline.html"
+    },
+    {
+      "id": "book-call-pill",
+      "title": "Book Call Pill",
+      "blurb": "Duration + gradient Book a Call",
+      "ref": "2acbc5…",
+      "file": "components/book-call-pill.html"
+    },
+    {
+      "id": "daily-tasks",
+      "title": "Daily Tasks",
+      "blurb": "Gradient clock + glass morning card",
+      "ref": "2acbc5…",
+      "file": "components/daily-tasks.html"
+    },
+    {
+      "id": "daily-files",
+      "title": "Daily Files",
+      "blurb": "Folder card with media counts",
+      "ref": "2acbc5…",
+      "file": "components/daily-files.html"
+    },
+    {
+      "id": "morning-toast",
+      "title": "Morning Toast",
+      "blurb": "Horizontal morning notification pill",
+      "ref": "2acbc5…",
+      "file": "components/morning-toast.html"
+    },
+    {
+      "id": "add-tile",
+      "title": "Add Tile",
+      "blurb": "Gradient plus action tile",
+      "ref": "2acbc5…",
+      "file": "components/add-tile.html"
+    },
+    {
+      "id": "sales-stack",
+      "title": "Sales Stack",
+      "blurb": "Dark glass chart over cyan % card",
+      "ref": "46d0e0…",
+      "file": "components/sales-stack.html"
+    },
+    {
+      "id": "sales-bars",
+      "title": "Sales Bars",
+      "blurb": "Green glass bar chart card",
+      "ref": "46d0e0…",
+      "file": "components/sales-bars.html"
+    },
+    {
+      "id": "concentric-rings",
+      "title": "Concentric Rings",
+      "blurb": "Multi-ring progress on gradient card",
+      "ref": "46d0e0…",
+      "file": "components/concentric-rings.html"
+    },
+    {
+      "id": "raised-metric",
+      "title": "Raised Metric",
+      "blurb": "Glass fundraising metric + avatars",
+      "ref": "4f4e16…",
+      "file": "components/raised-metric.html"
+    },
+    {
+      "id": "appointment-pill",
+      "title": "Appointment Pill",
+      "blurb": "Toast-style appointment chip",
+      "ref": "4f4e16…",
+      "file": "components/appointment-pill.html"
+    },
+    {
+      "id": "book-appointment-cta",
+      "title": "Book Appointment CTA",
+      "blurb": "Wide pill CTA with arrow",
+      "ref": "4f4e16…",
+      "file": "components/book-appointment-cta.html"
+    },
+    {
+      "id": "stat-percent",
+      "title": "Stat Percent",
+      "blurb": "Hero % with caption",
+      "ref": "6c56dd…",
+      "file": "components/stat-percent.html"
+    },
+    {
+      "id": "schedule-day",
+      "title": "Schedule Day",
+      "blurb": "Day card with clinic meetup chip",
+      "ref": "6c56dd…",
+      "file": "components/schedule-day.html"
+    },
+    {
+      "id": "health-heart-rate",
+      "title": "Heart Rate",
+      "blurb": "Health card with ECG line",
+      "ref": "60b571…",
+      "file": "components/health-heart-rate.html"
+    },
+    {
+      "id": "health-hydration",
+      "title": "Hydration",
+      "blurb": "Liquid circle fill meter",
+      "ref": "60b571…",
+      "file": "components/health-hydration.html"
+    },
+    {
+      "id": "upload-progress",
+      "title": "Upload Progress",
+      "blurb": "Dark uploading status bar",
+      "ref": "9c41fc…",
+      "file": "components/upload-progress.html"
+    },
+    {
+      "id": "earnings-chart",
+      "title": "Earnings Chart",
+      "blurb": "Weekly earnings with line draw",
+      "ref": "9c41fc…",
+      "file": "components/earnings-chart.html"
+    },
+    {
+      "id": "metric-pill",
+      "title": "Metric Pill",
+      "blurb": "Glass ring metric toast",
+      "ref": "46d0e0…",
+      "file": "components/metric-pill.html"
+    },
+    {
+      "id": "calendar-month",
+      "title": "Calendar Month",
+      "blurb": "Month grid with selected day",
+      "ref": "9c41fc…",
+      "file": "components/calendar-month.html"
+    }
+  ]
+}

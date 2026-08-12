@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schedule Day · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .sd { width: min(320px, 92vw); background: #fff; border-radius: 24px; padding: 20px 22px; box-shadow: var(--shadow); }
+    .sd-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .sd-top span { font-size: 12px; color: var(--muted); }
+    .chip { background: #1a1228; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 8px 12px; border-radius: 999px; }
+    .day { font-family: var(--font-display); font-size: 40px; margin-bottom: 6px; }
+    .time { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lavender">
+    <div class="widget" id="schedule-day" data-widget-id="schedule-day" data-ref-set="widgets-set-1">
+
+      <div class="sd">
+        <div class="sd-top mw-a"><span>A Days In A Week</span><span class="chip">Clinic Meetup</span></div>
+        <div class="day mw-b">Sunday</div>
+        <div class="time mw-c">From 3:00 Pm–3:50 Pm</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("schedule-day"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".sd"), { x: 30, opacity: 0, duration: 0.55, ease: "power3.out" })
+        .from(root.querySelectorAll(".mw-a, .mw-b, .mw-c"), { y: 12, opacity: 0, stagger: 0.1, duration: 0.4 }, 0.12)
+        .to({}, { duration: 1.5 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

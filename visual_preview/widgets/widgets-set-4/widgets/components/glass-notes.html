@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glass Notes · widgets-set-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .gn { width: min(360px, 94vw); border-radius: 28px; padding: 18px 20px; box-shadow: var(--shadow);
+      background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,210,140,.5)); }
+    .top { display: flex; gap: 10px; align-items: baseline; margin-bottom: 14px; }
+    .top strong { font-size: 16px; letter-spacing: .06em; }
+    .top span { font-size: 12px; color: var(--muted); }
+    .board { display: flex; gap: 10px; min-height: 120px; }
+    .note { flex: 1; background: #fffef5; border-radius: 8px; padding: 14px 12px 12px; box-shadow: var(--shadow-sm); font-size: 13px; position: relative; transform: rotate(var(--r)); }
+    .note::before { content: "📎"; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); font-size: 12px; }
+    .note small { display: block; color: var(--muted); margin-top: 8px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="glass">
+    <div class="widget" id="glass-notes" data-widget-id="glass-notes" data-ref-set="widgets-set-4">
+
+      <div class="gn">
+        <div class="top mw-a"><strong>NOTES</strong><span>4 ITEMS</span></div>
+        <div class="board">
+          <div class="note mw-b" style="--r:-2deg">Go grocery shopping<small>Tomorrow</small></div>
+          <div class="note mw-c" style="--r:1.5deg">Find a movie to watch<small>Today</small></div>
+          <div class="note mw-d" style="--r:-1deg">Clean the house & car<small>Tomorrow</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("glass-notes"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".gn"), { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .from(root.querySelectorAll(".note"), { y: 24, rotate: 8, opacity: 0, stagger: 0.1, duration: 0.45, ease: "back.out(1.4)" }, 0.15)
+        .to({}, { duration: 1.3 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

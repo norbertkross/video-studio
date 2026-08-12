@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raised Metric · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .rm {
+      width: min(260px, 88vw); aspect-ratio: 1; border-radius: 32px; padding: 28px 22px;
+      background: rgba(255,255,255,.72); backdrop-filter: blur(14px);
+      box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.65);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .rm::after {
+      content: ""; position: absolute; left: 10%; right: 10%; bottom: -20%; height: 45%;
+      background: radial-gradient(ellipse, rgba(163,230,53,.55), transparent 70%); pointer-events: none;
+    }
+    .rm-label { font-size: 11px; letter-spacing: .12em; color: var(--muted); font-weight: 600; position: relative; z-index: 1; }
+    .rm-val { font-family: var(--font-display); font-size: 42px; position: relative; z-index: 1; }
+    .rm-avs { display: flex; align-items: flex-end; gap: 0; position: relative; z-index: 1; }
+    .rm-avs .avatar { border: 3px solid #fff; margin-left: -8px; }
+    .rm-avs .avatar:first-child { margin-left: 0; }
+    .rm-avs .mid { width: 48px; height: 48px; position: relative; }
+    .plus {
+      position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+      width: 18px; height: 18px; border-radius: 50%; background: #84cc16; color: #fff;
+      font-size: 12px; display: grid; place-items: center; border: 2px solid #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="paper">
+    <div class="widget" id="raised-metric" data-widget-id="raised-metric" data-ref-set="widgets-set-1">
+
+      <div class="rm">
+        <div class="rm-label mw-a">RAISED THIS YEAR</div>
+        <div class="rm-val mw-b" id="val">$0</div>
+        <div class="rm-avs mw-c">
+          <div class="avatar"></div>
+          <div class="avatar mid"><span class="plus">+</span></div>
+          <div class="avatar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("raised-metric"), (gsap, tl, root, { countUp }) => {
+      const val = countUp(root.querySelector("#val"), 50000, { prefix: "$" });
+      tl.from(root.querySelector(".rm"), { y: 28, opacity: 0, duration: 0.55, ease: "power3.out" })
+        .from(root.querySelector(".mw-a"), { opacity: 0, duration: 0.3 }, 0.15)
+        .to(val.proxy, { v: 50000, duration: 1.1, ease: "power2.out", onUpdate: val.apply }, 0.2)
+        .from(root.querySelectorAll(".rm-avs .avatar"), { y: 16, opacity: 0, stagger: 0.08, duration: 0.4, ease: "back.out(1.4)" }, 0.55)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

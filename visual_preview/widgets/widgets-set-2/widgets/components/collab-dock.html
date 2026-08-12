@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collab Dock · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .cd {
+      width: min(520px, 94vw); display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 999px;
+      background: rgba(40,40,48,.55); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.1); color: #fff;
+    }
+    .pill { flex: 1; display: flex; align-items: center; gap: 10px; background: #fff; color: #111; border-radius: 999px; padding: 8px 14px 8px 8px; }
+    .pill .avatar { width: 36px; height: 36px; }
+    .pill strong { display: block; font-size: 13px; }
+    .pill span { font-size: 11px; color: var(--muted); }
+    .avs { display: flex; }
+    .avs .avatar { width: 28px; height: 28px; border: 2px solid #2a2a32; margin-left: -8px; }
+    .avs .avatar:first-child { margin-left: 0; }
+    .share { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+    .count { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="dark">
+    <div class="widget" id="collab-dock" data-widget-id="collab-dock" data-ref-set="widgets-set-2">
+
+      <div class="cd">
+        <div class="pill mw-a"><div class="avatar"></div><div><strong>Discuss new design</strong><span>3:26 🔒</span></div></div>
+        <div class="avs mw-b"><div class="avatar"></div><div class="avatar"></div><div class="avatar"></div><div class="avatar"></div></div>
+        <button class="share mw-c">↗</button>
+        <div class="count mw-d">23</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("collab-dock"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".cd"), { y: 30, opacity: 0, duration: 0.55, ease: "power3.out" })
+        .from(root.querySelectorAll(".mw-b .avatar, .mw-c, .mw-d"), { scale: 0, stagger: 0.06, duration: 0.35, ease: "back.out(1.8)" }, 0.2)
+        .to({}, { duration: 1.4 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

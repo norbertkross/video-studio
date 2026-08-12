@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upload Progress · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .up {
+      width: min(360px, 92vw); background: #111114; color: #fff; border-radius: 22px; padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .up-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .cloud { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; }
+    .up-main { flex: 1; }
+    .up-label { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .bar { height: 4px; background: rgba(255,255,255,.12); border-radius: 999px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 0; background: var(--green); border-radius: inherit; }
+    .pause { opacity: .7; }
+    .hint { color: rgba(255,255,255,.55); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lavender">
+    <div class="widget" id="upload-progress" data-widget-id="upload-progress" data-ref-set="widgets-set-1">
+
+      <div class="up">
+        <div class="up-row mw-a">
+          <div class="cloud">☁</div>
+          <div class="up-main">
+            <div class="up-label"><span id="pct">0</span>% Uploading...</div>
+            <div class="bar"><i id="fill"></i></div>
+          </div>
+          <div class="pause">⏸</div>
+        </div>
+        <div class="hint mw-b">Your file is almost finished</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("upload-progress"), (gsap, tl, root, { countUp }) => {
+      const pct = countUp(root.querySelector("#pct"), 75);
+      tl.from(root.querySelector(".up"), { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .to(root.querySelector("#fill"), { width: "75%", duration: 1.1, ease: "power2.out" }, 0.15)
+        .to(pct.proxy, { v: 75, duration: 1.1, ease: "power2.out", onUpdate: pct.apply }, 0.15)
+        .from(root.querySelector(".mw-b"), { opacity: 0, duration: 0.3 }, 0.5)
+        .to({}, { duration: 1.3 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

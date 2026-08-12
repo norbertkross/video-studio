@@ -1,0 +1,152 @@
+{
+  "set": "widgets-set-4",
+  "widgets": [
+    {
+      "id": "sales-chart",
+      "title": "Sales Chart",
+      "blurb": "Weekly sales dual-line comparison",
+      "ref": "06eab3…",
+      "file": "components/sales-chart.html"
+    },
+    {
+      "id": "refunds-bar",
+      "title": "Refunds Bar",
+      "blurb": "Stacked refund status bar + legend",
+      "ref": "06eab3…",
+      "file": "components/refunds-bar.html"
+    },
+    {
+      "id": "recent-sales",
+      "title": "Recent Sales",
+      "blurb": "Online/Store sales list",
+      "ref": "06eab3…",
+      "file": "components/recent-sales.html"
+    },
+    {
+      "id": "agenda-card",
+      "title": "Agenda Card",
+      "blurb": "May 20 day agenda with event bars",
+      "ref": "0f6b90…",
+      "file": "components/agenda-card.html"
+    },
+    {
+      "id": "comparison-progress",
+      "title": "Comparison Progress",
+      "blurb": "Actual vs ideal glowing line chart",
+      "ref": "1ac9e3…",
+      "file": "components/comparison-progress.html"
+    },
+    {
+      "id": "glass-clock",
+      "title": "Glass Clock",
+      "blurb": "Analog + digital Wednesday clock",
+      "ref": "212ca6…",
+      "file": "components/glass-clock.html"
+    },
+    {
+      "id": "glass-stock",
+      "title": "Glass Stock",
+      "blurb": "Tesla up / Apple down twin cards",
+      "ref": "212ca6…",
+      "file": "components/glass-stock.html"
+    },
+    {
+      "id": "glass-weather",
+      "title": "Glass Weather",
+      "blurb": "Vancouver big temperature",
+      "ref": "212ca6…",
+      "file": "components/glass-weather.html"
+    },
+    {
+      "id": "glass-notes",
+      "title": "Glass Notes",
+      "blurb": "Sticky notes corkboard card",
+      "ref": "212ca6…",
+      "file": "components/glass-notes.html"
+    },
+    {
+      "id": "glass-music",
+      "title": "Glass Music",
+      "blurb": "Paranoya player with scrubber",
+      "ref": "a543d3…",
+      "file": "components/glass-music.html"
+    },
+    {
+      "id": "radar-scanners",
+      "title": "Radar Scanners",
+      "blurb": "Cross-scanners spider chart + tooltip",
+      "ref": "2af86f…",
+      "file": "components/radar-scanners.html"
+    },
+    {
+      "id": "fitness-tracker",
+      "title": "Fitness Tracker",
+      "blurb": "30-day steps progress + BPM",
+      "ref": "2d7d20…",
+      "file": "components/fitness-tracker.html"
+    },
+    {
+      "id": "quote-stack",
+      "title": "Quote Stack",
+      "blurb": "Stacked Steve Jobs quote card",
+      "ref": "388916…",
+      "file": "components/quote-stack.html"
+    },
+    {
+      "id": "battery-level",
+      "title": "Battery Level",
+      "blurb": "Green glass battery status tile",
+      "ref": "4c592f…",
+      "file": "components/battery-level.html"
+    },
+    {
+      "id": "invest-autopilot",
+      "title": "Invest Autopilot",
+      "blurb": "Percent slider + Connect now CTA",
+      "ref": "939445…",
+      "file": "components/invest-autopilot.html"
+    },
+    {
+      "id": "expense-card",
+      "title": "Expense Card",
+      "blurb": "Virtual card + transaction list",
+      "ref": "939445…",
+      "file": "components/expense-card.html"
+    },
+    {
+      "id": "chats-inbox",
+      "title": "Chats Inbox",
+      "blurb": "DM list with tab pills",
+      "ref": "c38497…",
+      "file": "components/chats-inbox.html"
+    },
+    {
+      "id": "ca-art-cards",
+      "title": "CA Art Cards",
+      "blurb": "Staggered C / A / S story cards",
+      "ref": "98e3cd…",
+      "file": "components/ca-art-cards.html"
+    },
+    {
+      "id": "digital-boom",
+      "title": "Digital Boom",
+      "blurb": "Agency hero lockup with CTA",
+      "ref": "gif-01",
+      "file": "components/digital-boom.html"
+    },
+    {
+      "id": "prevented-prs",
+      "title": "Prevented PRs",
+      "blurb": "Security prevented violations card",
+      "ref": "security",
+      "file": "components/prevented-prs.html"
+    },
+    {
+      "id": "detected-severity",
+      "title": "Detected Severity",
+      "blurb": "Critical / high / medium breakdown",
+      "ref": "security",
+      "file": "components/detected-severity.html"
+    }
+  ]
+}

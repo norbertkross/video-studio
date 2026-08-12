@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8" /><title>04-desk-agenda</title></head>
+<body>
+  <template>
+    <style>
+    .wrap {
+      display: grid; grid-template-columns: 480px 360px; gap: 72px;
+      align-items: center; justify-content: center; margin: 0 auto;
+    }
+    .display { font-size: 3rem; color: var(--accent-deep); }
+    .lede { max-width: 28rem; }
+    .card {
+      width: 360px; background: var(--surface); border-radius: 28px; padding: 1.4rem 1.3rem;
+      box-shadow: var(--shadow-float); border: 1px solid var(--line); transform: rotate(-2deg);
+    }
+    .mon { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); }
+    .day { font-family: var(--font-display); font-size: 3.6rem; line-height: 1; margin: 0.2rem 0 1rem; }
+    .ev {
+      border-radius: 14px; padding: 0.8rem 0.95rem; color: #fffaf4;
+      font-size: 0.92rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .ev small { display: block; font-weight: 500; opacity: 0.85; margin-top: 0.2rem; font-size: 0.75rem; }
+    .e1 { background: #2a6b63; } .e2 { background: #3d342c; } .e3 { background: var(--accent); }
+    .note { margin-top: 1rem; }
+  </style>
+    <div class="stage" id="frame-04-desk-agenda" data-composition-id="04-desk-agenda" data-start="14" data-duration="4" data-width="1920" data-height="1080">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="desk-agenda">
+        <div>
+          <p class="eyebrow">Calendars</p>
+          <h1 class="display">A day already full of conversations.</h1>
+          <p class="lede">Standups. Pipeline reviews. Client follow-ups. The calendar is the company’s heartbeat.</p>
+        </div>
+        <div>
+          <div class="card" data-w>
+            <div class="mon">TODAY</div>
+            <div class="day">08</div>
+            <div class="ev e1" data-e>Standup<small>9:30–9:45 · whole team</small></div>
+            <div class="ev e2" data-e>Pipeline review<small>11:00 · sales + ops</small></div>
+            <div class="ev e3" data-e>Client follow-ups<small>12 open · still waiting</small></div>
+          </div>
+          <div class="note hand-note" data-w>held together by people →</div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:14 — 0:18</div>
+  </div>
+    <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
+        .add(api.enter(gsap, root.querySelector(".lede"), { y: 12, duration: 0.75 }), 0.1)
+        .add(api.enter(gsap, root.querySelectorAll("[data-w]"), { y: 32, scale: 0.97, stagger: 0.12, duration: 0.95 }), 0.15)
+        .add(api.enter(gsap, root.querySelectorAll("[data-e]"), { x: -14, y: 0, stagger: 0.1, duration: 0.75 }), 0.4)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  </template>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Morning Toast · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .mt {
+      width: min(560px, 94vw); display: flex; align-items: center; gap: 14px;
+      padding: 16px 22px; background: #fff; border-radius: 999px; box-shadow: var(--shadow-sm);
+    }
+    .mt-hi { color: var(--muted); font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+    .mt-msg { font-size: 14px; color: var(--ink-soft); line-height: 1.35; }
+    .mt-msg strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="morning-toast" data-widget-id="morning-toast" data-ref-set="widgets-set-1">
+
+      <div class="mt">
+        <div class="mt-hi mw-a">☀ MORNING JOHN</div>
+        <div class="mt-msg mw-b">You should <strong>finish your portfolio</strong> today, what do you think? Can you do it <strong>today</strong>?</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("morning-toast"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".mt"), { x: 40, opacity: 0, duration: 0.55, ease: "power3.out" })
+        .from(root.querySelectorAll(".mw-a, .mw-b"), { opacity: 0, stagger: 0.1, duration: 0.35 }, 0.15)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

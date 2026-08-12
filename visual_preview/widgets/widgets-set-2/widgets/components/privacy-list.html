@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy List · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .pr { width: min(300px, 90vw); background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-radius: 28px; padding: 18px; box-shadow: var(--shadow); }
+    .pr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .chip { height: 28px; padding: 0 12px; border-radius: 999px; background: #eef2ff; color: var(--accent); font-size: 12px; font-weight: 600; display: grid; place-items: center; }
+    .row { display: flex; align-items: center; gap: 10px; padding: 12px; background: #fff; border-radius: 16px; margin-bottom: 8px; box-shadow: var(--shadow-sm); }
+    .row .avatar { width: 36px; height: 36px; }
+    .row strong { display: block; font-size: 13px; }
+    .row span { font-size: 11px; color: var(--muted); }
+    .lock { margin-left: auto; color: var(--muted-2); }
+    .tog { margin-left: auto; width: 40px; height: 24px; border-radius: 999px; background: var(--accent); position: relative; }
+    .tog::after { content: ""; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="field">
+    <div class="widget" id="privacy-list" data-widget-id="privacy-list" data-ref-set="widgets-set-2">
+
+      <div class="pr">
+        <div class="pr-top mw-a"><strong>Privacy</strong><span class="chip">All 16</span></div>
+        <div class="row mw-b"><div class="avatar"></div><div><strong>Alex Green</strong><span>Stakeholder Report</span></div><span class="lock">🔒</span></div>
+        <div class="row mw-c"><div class="avatar" style="background:linear-gradient(145deg,#9bd,#48a)"></div><div><strong>Caleb May</strong><span>Sprint Planning</span></div><span class="tog" aria-label="On"></span></div>
+        <div class="row mw-d"><div class="avatar" style="background:linear-gradient(145deg,#f0c,#a68)"></div><div><strong>Frankie Davies</strong><span>Daily Standup</span></div><span class="lock">🔒</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("privacy-list"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".pr"), { y: 24, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelectorAll(".row"), { x: -16, opacity: 0, stagger: 0.1, duration: 0.4 }, 0.15)
+        .to({}, { duration: 1.4 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

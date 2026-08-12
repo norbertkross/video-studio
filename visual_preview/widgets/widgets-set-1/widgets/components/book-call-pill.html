@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Call Pill · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .bc {
+      display: flex; align-items: center; gap: 18px; padding: 10px 10px 10px 22px;
+      background: #fff; border-radius: 999px; box-shadow: var(--shadow); width: min(420px, 94vw);
+    }
+    .bc-time { font-size: 16px; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; }
+    .bc-time strong { font-size: 20px; color: var(--ink); }
+    .bc-cta {
+      margin-left: auto; height: 48px; padding: 0 22px; border-radius: 999px; color: #fff; font-weight: 700;
+      background: var(--gradient-book); box-shadow: 0 10px 24px rgba(142,92,246,.3);
+      position: relative; overflow: hidden;
+    }
+    .bc-cta::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.35), transparent 70%);
+      transform: translateX(-120%);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="book-call-pill" data-widget-id="book-call-pill" data-ref-set="widgets-set-1">
+
+      <div class="bc">
+        <div class="bc-time mw-a">1 hour <strong>30</strong> mins <span aria-hidden="true">▴▾</span></div>
+        <button class="bc-cta mw-b">Book a Call</button>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("book-call-pill"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".bc"), { y: 20, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelector(".mw-a"), { x: -12, opacity: 0, duration: 0.4 }, 0.1)
+        .from(root.querySelector(".mw-b"), { scale: 0.85, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.2)
+        .to(root.querySelector(".bc-cta::after") || root.querySelector(".mw-b"), { x: 0, duration: 0.01 })
+        .fromTo(root.querySelector(".mw-b"), { "--x": 0 }, { duration: 0.01 })
+        .to({}, { duration: 0.2 })
+        .add(() => {
+          const el = root.querySelector(".mw-b");
+          el.style.setProperty("background-size", "200% 100%");
+        })
+        .to({}, { duration: 1.6 });
+      // shimmer via pseudo isn't tweenable easily — pulse scale instead
+      tl.to(root.querySelector(".mw-b"), { scale: 1.04, yoyo: true, repeat: 1, duration: 0.35, ease: "sine.inOut" }, 0.9);
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sales Bars Orange · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .sb { width: min(240px, 86vw); aspect-ratio: 1; border-radius: 26px; padding: 22px; color: #fff;
+      background: linear-gradient(160deg, #ff9a3d, #f5c542); box-shadow: 0 0 40px rgba(255,154,61,.4); display: flex; flex-direction: column; }
+    .amt { font-size: 28px; font-weight: 700; }
+    .bars { flex: 1; display: flex; align-items: flex-end; gap: 5px; padding: 18px 0 12px; }
+    .bars i { flex: 1; display: block; border-radius: 4px; background: rgba(255,255,255,.75); height: var(--h); transform-origin: bottom; }
+    .lbl { font-size: 12px; opacity: .9; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="dark">
+    <div class="widget" id="sales-bars-orange" data-widget-id="sales-bars-orange" data-ref-set="widgets-set-3">
+
+      <div class="sb">
+        <div class="amt mw-a" id="amt">$ 0</div>
+        <div class="bars mw-b"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:48%"></i><i style="--h:82%"></i><i style="--h:60%"></i><i style="--h:90%"></i><i style="--h:52%"></i><i style="--h:75%"></i><i style="--h:45%"></i><i style="--h:68%"></i></div>
+        <div class="lbl mw-c">Sales by Day</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("sales-bars-orange"), (gsap, tl, root, { countUp }) => {
+      const amt = countUp(root.querySelector("#amt"), 1587, { prefix: "$ " });
+      gsap.set(root.querySelectorAll(".bars i"), { scaleY: 0 });
+      tl.from(root.querySelector(".sb"), { scale: 0.9, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .to(amt.proxy, { v: 1587, duration: 0.9, ease: "power2.out", onUpdate: amt.apply }, 0.1)
+        .to(root.querySelectorAll(".bars i"), { scaleY: 1, stagger: 0.04, duration: 0.45, ease: "power2.out" }, 0.2)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

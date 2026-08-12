@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Freelancer Row · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .fr {
+      width: min(520px, 94vw);
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 18px; background: #fff; border-radius: 22px; box-shadow: var(--shadow-sm);
+    }
+    .fr-info { flex: 1; min-width: 0; }
+    .fr-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .fr-name { font-weight: 700; font-size: 16px; }
+    .fr-meta { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+    .fr .icon-btn { background: #7b7aa1; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="freelancer-row" data-widget-id="freelancer-row" data-ref-set="widgets-set-1">
+
+      <div class="fr">
+        <div class="avatar lg mw-a" aria-hidden="true"></div>
+        <div class="fr-info">
+          <div class="fr-top mw-b"><span class="fr-name">Breno Bitencourt</span><span class="badge-pro">PRO</span></div>
+          <div class="fr-meta mw-c"><span>✓</span> 16 projects completed</div>
+        </div>
+        <button class="icon-btn mw-d" aria-label="Message">✉</button>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("freelancer-row"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".fr"), { y: 24, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .from(root.querySelectorAll(".mw-a, .mw-b, .mw-c, .mw-d"), { y: 12, opacity: 0, stagger: 0.08, duration: 0.4, ease: "power2.out" }, 0.1)
+        .to({}, { duration: 1.6 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

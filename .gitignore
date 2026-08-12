@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+
+# misc
+.DS_Store
+*.pem
+*.tsbuildinfo
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+
+# local / generated (not for GitHub)
+/data
+.fallow/
+**/.fallow/
+**/.preview/
+**/renders/
+**/snapshots/
+**/capture/
+**/.hyperframes/
+**/bgm_status.json
+*.log

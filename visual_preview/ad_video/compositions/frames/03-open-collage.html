@@ -1,0 +1,224 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8" /><title>03-open-collage</title></head>
+<body>
+  <template>
+    <style>
+    .scene {
+      display: grid;
+      grid-template-rows: auto 520px;
+      gap: 1.25rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .scene-label {
+      opacity: 0;
+      max-width: 28rem;
+    }
+
+    .scene-label .display {
+      font-size: 2.3rem;
+      color: var(--accent-deep);
+    }
+
+    .collage {
+      position: relative;
+      width: 1280px;
+      height: 520px;
+      opacity: 0;
+    }
+
+    .collage-base {
+      position: absolute;
+      inset: 24px 80px 32px;
+      background:
+        linear-gradient(160deg, #4a5568 0%, #2d3748 40%, #1a202c 100%);
+      clip-path: url(#wave-soft-top);
+      -webkit-clip-path: url(#wave-soft-top);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-radius: 0 0 18px 18px;
+    }
+
+    .collage-base::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 30%, rgba(232, 199, 106, 0.35), transparent 40%),
+        radial-gradient(circle at 30% 70%, rgba(196, 92, 44, 0.25), transparent 45%),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 41px);
+      opacity: 0.9;
+    }
+
+    .mono {
+      position: absolute;
+      width: 16%;
+      height: 52%;
+      top: 14%;
+      left: 40%;
+      background: linear-gradient(180deg, #3d342c, #1a1612);
+      border-radius: 40% / 12%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      z-index: 3;
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    .mono.tall {
+      width: 9%;
+      height: 40%;
+      left: 58%;
+      top: 24%;
+      opacity: 0.85;
+      animation-delay: 0.8s;
+    }
+
+    .sun {
+      position: absolute;
+      width: 12%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f0c14b, var(--accent) 70%);
+      right: 16%;
+      top: 22%;
+      z-index: 2;
+      box-shadow: 0 0 40px rgba(196, 92, 44, 0.45);
+      animation: pulseSoft 4s ease-in-out infinite;
+    }
+
+    .ground {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 30%;
+      background: linear-gradient(180deg, #8b6914, #5c4010);
+      clip-path: url(#wave-soft-ground);
+      -webkit-clip-path: url(#wave-soft-ground);
+      z-index: 4;
+    }
+
+    .hub-card {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: min(28%, 220px);
+      aspect-ratio: 1.05;
+      background: var(--surface);
+      border-radius: 22px;
+      box-shadow: var(--shadow-float);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1rem;
+      --rot: -2deg;
+      animation: floatTilt 5.5s ease-in-out infinite;
+    }
+
+    .hub-card strong {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .hub-card span {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .scrap {
+      z-index: 7;
+      border-radius: 4px 10px 6px 8px;
+      opacity: 0;
+      font-size: 0.85rem;
+    }
+
+    .scrap.s1 { top: 2%; left: 14%; --rot: -8deg; background: #fff3e6; }
+    .scrap.s2 { top: 10%; right: 10%; --rot: 5deg; background: #eef6f4; color: var(--teal); }
+    .scrap.s3 { bottom: 18%; right: 8%; --rot: -4deg; }
+    .scrap.s4 { bottom: 6%; left: 18%; --rot: 7deg; background: #fce8de; color: var(--accent-deep); }
+    .scrap.s5 { top: 36%; left: 6%; --rot: -11deg; }
+
+    .mini-w {
+      position: absolute;
+      z-index: 8;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: var(--shadow-float);
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0;
+    }
+    .mini-w small { display: block; font-weight: 500; color: var(--muted); margin-top: 0.15rem; }
+    .mini-w.m1 { top: 52%; right: 6%; --rot: 5deg; width: 28%; }
+    .mini-w.m2 { bottom: 14%; left: 48%; --rot: -4deg; width: 26%; background: #fce8de; color: var(--accent-deep); }
+
+    .note {
+      position: absolute;
+      z-index: 8;
+      bottom: 28%;
+      left: 12%;
+      opacity: 0;
+      font-size: 2rem;
+    }
+  </style>
+    <div class="stage" id="frame-03-open-collage" data-composition-id="03-open-collage" data-start="9" data-duration="5" data-width="1920" data-height="1080">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="scene" id="root">
+        <div class="scene-label">
+          <p class="eyebrow">As it already runs</p>
+          <h2 class="display">Your business — customers, tools, and the work in between.</h2>
+        </div>
+        <div class="collage" aria-hidden="true">
+          <div class="collage-base">
+            <div class="sun"></div>
+            <div class="mono"></div>
+            <div class="mono tall"></div>
+            <div class="ground"></div>
+          </div>
+          <div class="hub-card">
+            <div>
+              <strong>Your<br />business</strong>
+              <span>as it already runs</span>
+            </div>
+          </div>
+          <div class="scrap s1">Customers</div>
+          <div class="scrap s2">Follow-ups</div>
+          <div class="scrap s3">Documents</div>
+          <div class="scrap s4">Approvals</div>
+          <div class="scrap s5">CRM</div>
+          <div class="mini-w m1">Inbox · 12 waiting<small>Follow-ups overdue</small></div>
+          <div class="mini-w m2">Calendar · 4 gaps<small>Approvals pending</small></div>
+          <div class="note hand-note">the real work →</div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:09 — 0:14</div>
+  </div>
+    <script>
+      MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+        tl.add(api.enter(gsap, root.querySelector(".scene-label"), { y: 18, duration: 1.05 }), 0.2)
+          .add(api.enter(gsap, root.querySelector(".collage"), { type: "scale", scale: 0.96, y: 0, duration: 1.2 }), 0.35)
+          .add(api.enter(gsap, root.querySelector(".scrap.s1"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 0.55)
+          .add(api.enter(gsap, root.querySelector(".scrap.s2"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 0.7)
+          .add(api.enter(gsap, root.querySelector(".scrap.s3"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 0.85)
+          .add(api.enter(gsap, root.querySelector(".scrap.s4"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 1.0)
+          .add(api.enter(gsap, root.querySelector(".scrap.s5"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 1.15)
+          .add(api.enter(gsap, root.querySelector(".note"), { y: 10, duration: 0.6 }), 1.35)
+          .add(api.enter(gsap, root.querySelector(".mini-w.m1"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 1.4)
+          .add(api.enter(gsap, root.querySelector(".mini-w.m2"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 1.55)
+          .to({}, { duration: 1.0 });
+      });
+    </script>
+  </template>
+</body>
+</html>

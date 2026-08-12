@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>01b — Open Collage · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <style>
+    .scene {
+      display: grid;
+      grid-template-rows: auto 520px;
+      gap: 1.25rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .scene-label {
+      opacity: 0;
+      animation: fadeUp 1.05s var(--ease) 0.2s forwards;
+      max-width: 28rem;
+    }
+
+    .scene-label .display {
+      font-size: 2.3rem;
+      color: var(--accent-deep);
+    }
+
+    .collage {
+      position: relative;
+      width: 1280px;
+      height: 520px;
+      opacity: 0;
+      animation: scaleIn 1.2s var(--ease) 0.35s forwards;
+    }
+
+    .collage-base {
+      position: absolute;
+      inset: 24px 80px 32px;
+      background:
+        linear-gradient(160deg, #4a5568 0%, #2d3748 40%, #1a202c 100%);
+      clip-path: url(#wave-soft-top);
+      -webkit-clip-path: url(#wave-soft-top);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-radius: 0 0 18px 18px;
+    }
+
+    .collage-base::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 30%, rgba(232, 199, 106, 0.35), transparent 40%),
+        radial-gradient(circle at 30% 70%, rgba(196, 92, 44, 0.25), transparent 45%),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 41px);
+      opacity: 0.9;
+    }
+
+    .mono {
+      position: absolute;
+      width: 16%;
+      height: 52%;
+      top: 14%;
+      left: 40%;
+      background: linear-gradient(180deg, #3d342c, #1a1612);
+      border-radius: 40% / 12%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      z-index: 3;
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    .mono.tall {
+      width: 9%;
+      height: 40%;
+      left: 58%;
+      top: 24%;
+      opacity: 0.85;
+      animation-delay: 0.8s;
+    }
+
+    .sun {
+      position: absolute;
+      width: 12%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f0c14b, var(--accent) 70%);
+      right: 16%;
+      top: 22%;
+      z-index: 2;
+      box-shadow: 0 0 40px rgba(196, 92, 44, 0.45);
+      animation: pulseSoft 4s ease-in-out infinite;
+    }
+
+    .ground {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 30%;
+      background: linear-gradient(180deg, #8b6914, #5c4010);
+      clip-path: url(#wave-soft-ground);
+      -webkit-clip-path: url(#wave-soft-ground);
+      z-index: 4;
+    }
+
+    .hub-card {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: min(28%, 220px);
+      aspect-ratio: 1.05;
+      background: var(--surface);
+      border-radius: 22px;
+      box-shadow: var(--shadow-float);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1rem;
+      --rot: -2deg;
+      animation: floatTilt 5.5s ease-in-out infinite;
+    }
+
+    .hub-card strong {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .hub-card span {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .scrap {
+      z-index: 7;
+      border-radius: 4px 10px 6px 8px;
+      opacity: 0;
+      animation: paperIn 1.05s var(--ease) forwards, floatTilt 5s ease-in-out infinite;
+      font-size: 0.85rem;
+    }
+
+    .scrap.s1 { top: 2%; left: 14%; --rot: -8deg; animation-delay: 0.55s, 0s; background: #fff3e6; }
+    .scrap.s2 { top: 10%; right: 10%; --rot: 5deg; animation-delay: 0.7s, 0.4s; background: #eef6f4; color: var(--teal); }
+    .scrap.s3 { bottom: 18%; right: 8%; --rot: -4deg; animation-delay: 0.85s, 0.8s; }
+    .scrap.s4 { bottom: 6%; left: 18%; --rot: 7deg; animation-delay: 1s, 0.2s; background: #fce8de; color: var(--accent-deep); }
+    .scrap.s5 { top: 36%; left: 6%; --rot: -11deg; animation-delay: 1.15s, 1s; }
+
+    .mini-w {
+      position: absolute;
+      z-index: 8;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: var(--shadow-float);
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0;
+      animation: paperIn 1.05s var(--ease) forwards, floatTilt 5.5s ease-in-out infinite;
+    }
+    .mini-w small { display: block; font-weight: 500; color: var(--muted); margin-top: 0.15rem; }
+    .mini-w.m1 { top: 52%; right: 6%; --rot: 5deg; animation-delay: 1.4s, 0.3s; width: 28%; }
+    .mini-w.m2 { bottom: 14%; left: 48%; --rot: -4deg; animation-delay: 1.55s, 0.8s; width: 26%; background: #fce8de; color: var(--accent-deep); }
+
+    .note {
+      position: absolute;
+      z-index: 8;
+      bottom: 28%;
+      left: 12%;
+      opacity: 0;
+      animation: fadeUp 0.6s var(--ease) 1.35s forwards;
+      font-size: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <clipPath id="wave-soft-top" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.1
+          C0.08,0.02 0.16,0.14 0.25,0.06
+          C0.34,0 0.42,0.12 0.5,0.05
+          C0.58,0 0.66,0.11 0.75,0.04
+          C0.84,0 0.92,0.1 1,0.05
+          L1,1 L0,1 Z" />
+      </clipPath>
+      <clipPath id="wave-soft-ground" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.42
+          C0.1,0.22 0.2,0.48 0.32,0.28
+          C0.44,0.1 0.56,0.4 0.68,0.22
+          C0.8,0.08 0.9,0.36 1,0.2
+          L1,1 L0,1 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="scene">
+        <div class="scene-label">
+          <p class="eyebrow">As it already runs</p>
+          <h2 class="display">Your business — customers, tools, and the work in between.</h2>
+        </div>
+        <div class="collage" aria-hidden="true">
+          <div class="collage-base">
+            <div class="sun"></div>
+            <div class="mono"></div>
+            <div class="mono tall"></div>
+            <div class="ground"></div>
+          </div>
+          <div class="hub-card">
+            <div>
+              <strong>Your<br />business</strong>
+              <span>as it already runs</span>
+            </div>
+          </div>
+          <div class="scrap s1">Customers</div>
+          <div class="scrap s2">Follow-ups</div>
+          <div class="scrap s3">Documents</div>
+          <div class="scrap s4">Approvals</div>
+          <div class="scrap s5">CRM</div>
+          <div class="mini-w m1">Inbox · 12 waiting<small>Follow-ups overdue</small></div>
+          <div class="mini-w m2">Calendar · 4 gaps<small>Approvals pending</small></div>
+          <div class="note hand-note">the real work →</div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">0:09 — 0:14</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=2"></script>
+</body>
+</html>

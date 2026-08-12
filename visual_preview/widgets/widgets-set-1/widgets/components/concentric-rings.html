@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Concentric Rings · widgets-set-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .cr {
+      width: min(220px, 80vw); height: 300px; border-radius: 28px; padding: 24px;
+      background: var(--gradient-sales-purple); color: #fff; box-shadow: 0 0 48px rgba(168,85,247,.4);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    }
+    .cr-wrap { position: relative; width: 160px; height: 160px; }
+    .cr-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .cr-val { position: absolute; inset: 0; display: grid; place-items: center; font-size: 28px; font-weight: 700; transform: rotate(0); }
+    .cr-label { font-size: 12px; opacity: .9; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="dark">
+    <div class="widget" id="concentric-rings" data-widget-id="concentric-rings" data-ref-set="widgets-set-1">
+
+      <div class="cr">
+        <div class="cr-wrap mw-a">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/>
+            <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/>
+            <circle cx="60" cy="60" r="30" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/>
+            <circle cx="60" cy="60" r="18" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/>
+            <circle class="ring" data-r="54" cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <circle class="ring" data-r="42" cx="60" cy="60" r="42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <circle class="ring" data-r="30" cx="60" cy="60" r="30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <circle class="ring" data-r="18" cx="60" cy="60" r="18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <div class="cr-val" id="val">0%</div>
+        </div>
+        <div class="cr-label mw-b">Sales by Day</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("concentric-rings"), (gsap, tl, root, { countUp }) => {
+      const rings = [...root.querySelectorAll(".ring")];
+      const fills = [0.76, 0.55, 0.4, 0.85];
+      rings.forEach((c, i) => {
+        const r = +c.getAttribute("r");
+        const circ = 2 * Math.PI * r;
+        gsap.set(c, { strokeDasharray: circ, strokeDashoffset: circ });
+        c._circ = circ; c._target = circ * (1 - fills[i]);
+      });
+      const val = countUp(root.querySelector("#val"), 76, { suffix: "%" });
+      tl.from(root.querySelector(".cr"), { y: 24, opacity: 0, duration: 0.5, ease: "power3.out" })
+        .to(rings.map((c) => c), {
+          strokeDashoffset: (i, t) => t._target, duration: 1, stagger: 0.08, ease: "power2.out"
+        }, 0.15)
+        .to(val.proxy, { v: 76, duration: 1, ease: "power2.out", onUpdate: val.apply }, 0.15)
+        .to({}, { duration: 1.3 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

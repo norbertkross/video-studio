@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roommate List · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .rl { width: min(280px, 90vw); background: #fff; border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+    .rl h3 { font-size: 14px; margin-bottom: 12px; color: var(--muted); font-weight: 600; }
+    .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .row:last-child { border-bottom: 0; }
+    .row .avatar { width: 40px; height: 40px; }
+    .row strong { display: block; font-size: 14px; }
+    .row span { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="roommate-list" data-widget-id="roommate-list" data-ref-set="widgets-set-2">
+
+      <div class="rl">
+        <h3 class="mw-a">Roommate discovery</h3>
+        <div class="row mw-b"><div class="avatar"></div><div><strong>Jordan Lee</strong><span>Early riser · Quiet</span></div></div>
+        <div class="row mw-c"><div class="avatar" style="background:linear-gradient(145deg,#9bd,#48a)"></div><div><strong>Sam Rivera</strong><span>Night owl · Music</span></div></div>
+        <div class="row mw-d"><div class="avatar" style="background:linear-gradient(145deg,#f0c,#a68)"></div><div><strong>Casey Ng</strong><span>Studious · Tidy</span></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("roommate-list"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".rl"), { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .from(root.querySelectorAll(".row"), { x: -14, opacity: 0, stagger: 0.1, duration: 0.4 }, 0.15)
+        .to({}, { duration: 1.3 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

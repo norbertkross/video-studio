@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Release Hero · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .nr { width: min(480px, 94vw); text-align: center; padding: 40px 24px 0; }
+    .badge { display: inline-block; height: 28px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #4a90e2; color: #4a90e2; font-size: 11px; font-weight: 700; letter-spacing: .08em; line-height: 25px; margin-bottom: 18px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 6px; }
+    h1 span { display: block; font-weight: 400; font-size: 0.7em; }
+    .bar { height: 8px; background: #4a90e2; margin-top: 48px; border-radius: 999px 999px 0 0; transform-origin: left center; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="new-release-hero" data-widget-id="new-release-hero" data-ref-set="widgets-set-3">
+
+      <div class="nr">
+        <div class="badge mw-a">NEW RELEASE</div>
+        <h1 class="mw-b">Executive Dashboard<span>for Enhanced AppSec Visibility</span></h1>
+        <div class="bar mw-c"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("new-release-hero"), (gsap, tl, root) => {
+      gsap.set(root.querySelector(".bar"), { scaleX: 0 });
+      tl.from(root.querySelector(".mw-a"), { y: 12, opacity: 0, duration: 0.4, ease: "power3.out" })
+        .from(root.querySelector(".mw-b"), { y: 16, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.15)
+        .to(root.querySelector(".bar"), { scaleX: 1, duration: 0.7, ease: "power2.out" }, 0.4)
+        .to({}, { duration: 1.3 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

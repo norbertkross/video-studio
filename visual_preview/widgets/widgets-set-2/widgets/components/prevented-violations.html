@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prevented Violations · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+      .sc { width: min(360px, 94vw); background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 22px 24px; box-shadow: var(--shadow-sm); }
+      .head { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; letter-spacing: .08em; margin-bottom: 14px; }
+      .row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+      .row .ico { font-size: 20px; }
+      .row .num { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; }
+      .row .lab { color: var(--muted); font-size: 14px; }
+      .bar { display: flex; gap: 4px; height: 12px; margin-bottom: 16px; }
+      .bar i { display: block; height: 100%; border-radius: 8px; transform-origin: left center; }
+      .leg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .leg div { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+      .leg b { display: block; width: 10px; height: 18px; border-radius: 6px; margin-bottom: 6px; }
+      .leg strong { display: block; color: var(--ink); font-size: 18px; margin-top: 4px; letter-spacing: 0; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="prevented-violations" data-widget-id="prevented-violations" data-ref-set="widgets-set-2">
+
+      <div class="sc">
+        <div class="head mw-a">PREVENTED <span>○</span></div>
+        <div class="row mw-b"><span class="ico">⎇</span><span class="num" id="main">0</span><span class="lab">Violations Found In PRs</span></div>
+        <div class="bar mw-c"><i style="width:78%;background:#5b7bd5"></i><i style="width:22%;background:#8ba4f1"></i></div>
+        <div class="leg mw-d"><div><b style="background:#5b7bd5"></b><span>GITHUB 78%</span><strong id="g1">0</strong></div><div><b style="background:#8ba4f1"></b><span>GITLAB 22%</span><strong id="g2">0</strong></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("prevented-violations"), (gsap, tl, root, { countUp }) => {
+      gsap.set(root.querySelectorAll(".bar i"), { scaleX: 0 });
+      const main = countUp(root.querySelector("#main"), 846);
+      const legs = [countUp(root.querySelector("#g1"), 78), countUp(root.querySelector("#g2"), 22)];
+      tl.from(root.querySelector(".sc"), { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .to(main.proxy, { v: 846, duration: 1, ease: "power2.out", onUpdate: main.apply }, 0.1)
+        .to(root.querySelectorAll(".bar i"), { scaleX: 1, stagger: 0.1, duration: 0.5, ease: "power2.out" }, 0.25)
+        .add(() => {})
+        .to(legs[0].proxy, { v: 78, duration: 0.8, ease: "power2.out", onUpdate: legs[0].apply }, 0.35)
+        .to(legs[1].proxy, { v: 22, duration: 0.8, ease: "power2.out", onUpdate: legs[1].apply }, 0.35)
+        .to({}, { duration: 1.1 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

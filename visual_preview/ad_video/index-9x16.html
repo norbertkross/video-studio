@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-aspect="9-16">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>Sailnex — Your Business. With an AI Workforce. (9:16)</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="shared/motion.js"></script>
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <link rel="stylesheet" href="shared/aspect-9-16.css" />
+  <style>
+    body { margin: 0; background: #000; }
+    /* Scoped to [data-composition-id="root"], not #root: every screen's own
+       inner wrapper also carries id="root" (see shared/aspect-9-16.css notes),
+       and a literal #root ID-selector rule would out-specificity those
+       per-screen class overrides, forcing each screen's content to stretch
+       to the full canvas height. */
+    div[data-composition-id="root"] {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    [data-composition-id="root"] > div[data-composition-src] {
+      position: absolute;
+      inset: 0;
+    }
+    /* Dev-only timecode label from the source screens — not wanted in the final video */
+    .timecode {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="root"
+    data-start="0"
+    data-width="1080"
+    data-height="1920"
+    data-duration="94.5"
+  >
+    <div id="el-01" data-composition-id="01-open-hook" data-composition-src="compositions/frames/01-open-hook.html" data-start="0" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-02" data-composition-id="02-hours-cost" data-composition-src="compositions/frames/02-hours-cost.html" data-start="5" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-03" data-composition-id="03-open-collage" data-composition-src="compositions/frames/03-open-collage.html" data-start="9" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-04" data-composition-id="04-desk-agenda" data-composition-src="compositions/frames/04-desk-agenda.html" data-start="14" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-05" data-composition-id="05-desk-inbox" data-composition-src="compositions/frames/05-desk-inbox.html" data-start="18" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-06" data-composition-id="06-business-os" data-composition-src="compositions/frames/06-business-os.html" data-start="22" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-07" data-composition-id="07-busy-tasks" data-composition-src="compositions/frames/07-busy-tasks.html" data-start="26" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-08" data-composition-id="08-busy-verbs" data-composition-src="compositions/frames/08-busy-verbs.html" data-start="30" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-09" data-composition-id="09-hours-drain" data-composition-src="compositions/frames/09-hours-drain.html" data-start="35" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-10" data-composition-id="10-possibility" data-composition-src="compositions/frames/10-possibility.html" data-start="40" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-11" data-composition-id="11-workforce-hook" data-composition-src="compositions/frames/11-workforce-hook.html" data-start="45" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-12" data-composition-id="12-not-this" data-composition-src="compositions/frames/12-not-this.html" data-start="49" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-13" data-composition-id="13-workforce-layer" data-composition-src="compositions/frames/13-workforce-layer.html" data-start="53" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-14" data-composition-id="14-ai-acting" data-composition-src="compositions/frames/14-ai-acting.html" data-start="58" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-15" data-composition-id="15-capabilities" data-composition-src="compositions/frames/15-capabilities.html" data-start="63" data-duration="7" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-16" data-composition-id="16-around-you" data-composition-src="compositions/frames/16-around-you.html" data-start="70" data-duration="6" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-17" data-composition-id="17-trust-promise" data-composition-src="compositions/frames/17-trust-promise.html" data-start="76" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-18" data-composition-id="18-trust" data-composition-src="compositions/frames/18-trust.html" data-start="80" data-duration="5" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-19" data-composition-id="19-payoff-statement" data-composition-src="compositions/frames/19-payoff-statement.html" data-start="85" data-duration="4" data-track-index="1" data-width="1080" data-height="1920"></div>
+    <div id="el-20" data-composition-id="20-payoff" data-composition-src="compositions/frames/20-payoff.html" data-start="89" data-duration="5.5" data-track-index="1" data-width="1080" data-height="1920"></div>
+
+    <audio id="bgm" src="assets/bgm/track.wav" data-start="0" data-duration="94.5" data-track-index="20" data-volume="0.12"></audio>
+
+    <audio id="vo-01" src="assets/audio/voice/01.wav" data-start="0" data-duration="2.28" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-02" src="assets/audio/voice/02.wav" data-start="5" data-duration="3.54" data-track-index="11" data-volume="1"></audio>
+    <audio id="vo-03" src="assets/audio/voice/03.wav" data-start="9" data-duration="5.40" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-04" src="assets/audio/voice/04.wav" data-start="14" data-duration="3.71" data-track-index="11" data-volume="1"></audio>
+    <audio id="vo-05" src="assets/audio/voice/05.wav" data-start="18" data-duration="4.35" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-06" src="assets/audio/voice/06.wav" data-start="22" data-duration="4.14" data-track-index="11" data-volume="1"></audio>
+    <audio id="vo-07" src="assets/audio/voice/07.wav" data-start="26" data-duration="4.31" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-08" src="assets/audio/voice/08.wav" data-start="30" data-duration="4.01" data-track-index="11" data-volume="1"></audio>
+    <audio id="vo-09" src="assets/audio/voice/09.wav" data-start="35" data-duration="5.08" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-10" src="assets/audio/voice/10.wav" data-start="40" data-duration="1.62" data-track-index="11" data-volume="1"></audio>
+    <audio id="vo-11" src="assets/audio/voice/11.wav" data-start="45" data-duration="3.80" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-12" src="assets/audio/voice/12.wav" data-start="49" data-duration="3.90" data-track-index="11" data-volume="1"></audio>
+    <audio id="vo-13" src="assets/audio/voice/13.wav" data-start="53" data-duration="4.89" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-14" src="assets/audio/voice/14.wav" data-start="58" data-duration="5.08" data-track-index="11" data-volume="1"></audio>
+    <audio id="vo-15" src="assets/audio/voice/15.wav" data-start="63" data-duration="5.74" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-16" src="assets/audio/voice/16.wav" data-start="70" data-duration="6.29" data-track-index="11" data-volume="1"></audio>
+    <audio id="vo-17" src="assets/audio/voice/17.wav" data-start="76" data-duration="2.15" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-18" src="assets/audio/voice/18.wav" data-start="80" data-duration="4.65" data-track-index="11" data-volume="1"></audio>
+    <audio id="vo-19" src="assets/audio/voice/19.wav" data-start="85" data-duration="3.99" data-track-index="10" data-volume="1"></audio>
+    <audio id="vo-20" src="assets/audio/voice/20.wav" data-start="89" data-duration="5.29" data-track-index="11" data-volume="1"></audio>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["root"] = gsap.timeline({ paused: true });
+
+    // Portrait safety net: mirrors the source workspace's stage-fit.js
+    // fitContent() behaviour. Most screens reflow to single-column via
+    // shared/aspect-9-16.css; a few widgets keep fixed pixel widths wider
+    // than the 1080px canvas (e.g. the open-collage graphic), so uniformly
+    // scale each screen's .frame-pad down when its content overflows the
+    // portrait-safe area. Deterministic: fixed 1080x1920 canvas, no
+    // randomness, pure synchronous DOM measurement of fixed-px layout.
+    (function fitPortraitFrames() {
+      var AVAIL_W = 1080 - 112; // matches stage-fit.js portrait padX
+      var AVAIL_H = 1920 - 220; // matches stage-fit.js portrait padY
+      document.querySelectorAll(".stage").forEach(function (stage) {
+        var pad = stage.querySelector(".frame-pad");
+        if (!pad) return;
+        pad.style.transform = "";
+        pad.style.transformOrigin = "center center";
+        var w = Math.max(pad.scrollWidth, pad.offsetWidth);
+        var h = Math.max(pad.scrollHeight, pad.offsetHeight);
+        if (!w || !h) return;
+        var scale = Math.min(1, AVAIL_W / w, AVAIL_H / h);
+        if (scale < 0.999) {
+          pad.style.transform = "scale(" + scale + ")";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

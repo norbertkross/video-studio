@@ -1,0 +1,187 @@
+{
+  "set": "widgets-set-2",
+  "widgets": [
+    {
+      "id": "heart-rate-chart",
+      "title": "Heart Rate Chart",
+      "blurb": "BPM area chart + max/avg/min",
+      "ref": "10.07.43",
+      "file": "components/heart-rate-chart.html"
+    },
+    {
+      "id": "steps-ring",
+      "title": "Steps Ring",
+      "blurb": "Circular progress toward step goal",
+      "ref": "10.07.43",
+      "file": "components/steps-ring.html"
+    },
+    {
+      "id": "water-bars",
+      "title": "Water Bars",
+      "blurb": "Weekly water intake bar chart",
+      "ref": "10.07.43",
+      "file": "components/water-bars.html"
+    },
+    {
+      "id": "running-map",
+      "title": "Running Map",
+      "blurb": "Route path + live stats bar",
+      "ref": "10.07.43",
+      "file": "components/running-map.html"
+    },
+    {
+      "id": "birthday-card",
+      "title": "Birthday Card",
+      "blurb": "Colleague birthday with send gift CTA",
+      "ref": "10.09.42",
+      "file": "components/birthday-card.html"
+    },
+    {
+      "id": "birthday-simple",
+      "title": "Birthday Simple",
+      "blurb": "Compact happy birthday card + dots",
+      "ref": "10.09.53",
+      "file": "components/birthday-simple.html"
+    },
+    {
+      "id": "data-usage",
+      "title": "Data Usage",
+      "blurb": "Segmented time bar with legend",
+      "ref": "10.10.04",
+      "file": "components/data-usage.html"
+    },
+    {
+      "id": "sprint-review",
+      "title": "Sprint Review",
+      "blurb": "Screen share session with cursors",
+      "ref": "10.10.04",
+      "file": "components/sprint-review.html"
+    },
+    {
+      "id": "privacy-list",
+      "title": "Privacy List",
+      "blurb": "Stakeholder privacy toggles",
+      "ref": "10.10.15",
+      "file": "components/privacy-list.html"
+    },
+    {
+      "id": "schedule-slot",
+      "title": "Schedule Slot",
+      "blurb": "Date + meeting window card",
+      "ref": "10.10.15",
+      "file": "components/schedule-slot.html"
+    },
+    {
+      "id": "create-room",
+      "title": "Create Room",
+      "blurb": "Glass plus tile for new room",
+      "ref": "10.10.15",
+      "file": "components/create-room.html"
+    },
+    {
+      "id": "call-controls",
+      "title": "Call Controls",
+      "blurb": "Bookmark / raise hand / camera buttons",
+      "ref": "10.12.44",
+      "file": "components/call-controls.html"
+    },
+    {
+      "id": "media-story-card",
+      "title": "Media Story Card",
+      "blurb": "Dark story tile with progress",
+      "ref": "10.11.33",
+      "file": "components/media-story-card.html"
+    },
+    {
+      "id": "audio-waveform",
+      "title": "Audio Waveform",
+      "blurb": "Dark audio clip with play control",
+      "ref": "10.11.33",
+      "file": "components/audio-waveform.html"
+    },
+    {
+      "id": "collab-dock",
+      "title": "Collab Dock",
+      "blurb": "Frosted bottom discussion bar",
+      "ref": "10.11.33",
+      "file": "components/collab-dock.html"
+    },
+    {
+      "id": "current-risk",
+      "title": "Current Risk",
+      "blurb": "Open violations + severity bar",
+      "ref": "10.13.15",
+      "file": "components/current-risk.html"
+    },
+    {
+      "id": "performance-trends",
+      "title": "Performance Trends",
+      "blurb": "Grouped comparison bars",
+      "ref": "10.13.15",
+      "file": "components/performance-trends.html"
+    },
+    {
+      "id": "mttr-gauge",
+      "title": "MTTR Gauge",
+      "blurb": "Semi-gauge for mean time to remediate",
+      "ref": "10.13.15",
+      "file": "components/mttr-gauge.html"
+    },
+    {
+      "id": "prevented-violations",
+      "title": "Prevented Violations",
+      "blurb": "PR violations by GitHub / GitLab",
+      "ref": "10.14.36",
+      "file": "components/prevented-violations.html"
+    },
+    {
+      "id": "detected-violations",
+      "title": "Detected Violations",
+      "blurb": "Severity breakdown segmented bar",
+      "ref": "10.14.50",
+      "file": "components/detected-violations.html"
+    },
+    {
+      "id": "remediated-violations",
+      "title": "Remediated Violations",
+      "blurb": "Resolved by age buckets",
+      "ref": "10.15.06",
+      "file": "components/remediated-violations.html"
+    },
+    {
+      "id": "room-detail",
+      "title": "Room Detail",
+      "blurb": "Dorm room card with select CTA",
+      "ref": "10.17.55",
+      "file": "components/room-detail.html"
+    },
+    {
+      "id": "property-card",
+      "title": "Property Card",
+      "blurb": "Baker House rating hero card",
+      "ref": "e88f06…",
+      "file": "components/property-card.html"
+    },
+    {
+      "id": "roommate-list",
+      "title": "Roommate List",
+      "blurb": "Discovery list of potential roommates",
+      "ref": "10.17.55",
+      "file": "components/roommate-list.html"
+    },
+    {
+      "id": "multi-select-pills",
+      "title": "Multi-select Pills",
+      "blurb": "Pastel answer chips grid",
+      "ref": "10.17.55",
+      "file": "components/multi-select-pills.html"
+    },
+    {
+      "id": "glass-music-player",
+      "title": "Glass Music Player",
+      "blurb": "Frosted player with scrubber",
+      "ref": "ef1cfc…",
+      "file": "components/glass-music-player.html"
+    }
+  ]
+}

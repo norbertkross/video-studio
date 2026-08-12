@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Candidate Insights · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .ci { width: min(300px, 90vw); position: relative; padding-top: 48px; }
+    .stack { position: absolute; top: 0; left: 16px; right: 16px; }
+    .stack .a, .stack .b { height: 36px; border-radius: 14px; color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+    .stack .a { background: var(--purple); position: relative; z-index: 3; }
+    .stack .b { background: var(--plum); margin-top: -10px; position: relative; z-index: 2; }
+    .card { position: relative; z-index: 4; background: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow); margin-top: 8px; }
+    .handle { width: 40px; height: 4px; background: #d8d8e0; border-radius: 999px; margin: 0 auto 12px; }
+    .title { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .who { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .who .avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(145deg,#c4b,#789); }
+    .who strong { display: block; }
+    .who span { font-size: 13px; color: var(--muted); }
+    .edit { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: #f0f0f4; display: grid; place-items: center; color: var(--muted); }
+    .row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+    .ico { width: 28px; height: 28px; border-radius: 50%; background: #eee8ff; color: var(--purple); display: grid; place-items: center; font-size: 12px; }
+    .row em { margin-left: auto; font-style: normal; color: var(--muted); }
+    .tags { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .tags span { height: 34px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+    .ok { background: #e6f7ea; color: #2a7a3a; }
+    .warn { background: #f0f0f4; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="widget" id="candidate-insights" data-widget-id="candidate-insights" data-ref-set="widgets-set-3">
+
+      <div class="ci">
+        <div class="stack mw-a"><div class="a">Branded Resume</div><div class="b">ATC synced</div></div>
+        <div class="card mw-b">
+          <div class="handle"></div>
+          <div class="title">Candidate insights</div>
+          <div class="who"><div class="avatar"></div><div><strong>Jake Harrison</strong><span>Software engineer</span></div><button class="edit">✎</button></div>
+          <div class="row"><span class="ico">€</span>Salary expectation<em>€75k - €95k</em></div>
+          <div class="row"><span class="ico">⏱</span>Notice period<em>2 weeks</em></div>
+          <div class="row"><span class="ico">💬</span>Communication<em>Clear</em></div>
+          <div class="tags"><span class="ok">✓ High fit</span><span class="warn">? 2 concerns</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("candidate-insights"), (gsap, tl, root) => {
+      tl.from(root.querySelectorAll(".stack .a, .stack .b"), { y: -16, opacity: 0, stagger: 0.1, duration: 0.4, ease: "power3.out" })
+        .from(root.querySelector(".mw-b"), { y: 30, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.15)
+        .from(root.querySelectorAll(".row, .tags span"), { y: 10, opacity: 0, stagger: 0.06, duration: 0.35 }, 0.4)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

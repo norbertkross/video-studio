@@ -1,0 +1,120 @@
+/* widgets-set-1 — design tokens
+   Soft UI / glass boards from set-1 refs + Sailnex-friendly neutrals */
+
+:root {
+  --ink: #12121a;
+  --ink-soft: #2a2a38;
+  --muted: #6b6b7b;
+  --muted-2: #9a9aad;
+  --line: rgba(18, 18, 26, 0.1);
+  --line-strong: rgba(18, 18, 26, 0.16);
+
+  --surface: #ffffff;
+  --surface-2: #f6f6fb;
+  --bg: #ececf6;
+  --bg-soft: #f3f4f9;
+
+  --accent: #e94e89;
+  --accent-2: #8a5cf5;
+  --accent-3: #4c83ff;
+  --accent-warm: #ff9d4d;
+  --teal: #2bbbad;
+  --green: #34d399;
+  --green-deep: #15803d;
+  --red: #ff3b30;
+  --gold: #c9a227;
+
+  --gradient-book: linear-gradient(110deg, #ff9d4d 0%, #f2668b 35%, #8e5cf6 70%, #4c83ff 100%);
+  --gradient-folder: linear-gradient(135deg, #ff9d4d, #8e5cf6);
+  --gradient-plus: linear-gradient(135deg, #8e5cf6, #4c83ff);
+  --gradient-sales-cyan: linear-gradient(160deg, #2de2e6, #4c83ff);
+  --gradient-sales-green: linear-gradient(160deg, #34d399, #0f766e);
+  --gradient-sales-purple: linear-gradient(160deg, #a855f7, #f97316);
+
+  --shadow-sm: 0 8px 24px rgba(24, 20, 40, 0.08);
+  --shadow: 0 18px 48px rgba(24, 20, 40, 0.12);
+  --shadow-float: 0 22px 50px rgba(24, 20, 40, 0.16), 0 4px 12px rgba(24, 20, 40, 0.06);
+  --glow-purple: 0 0 40px rgba(138, 92, 245, 0.35);
+  --glow-green: 0 0 36px rgba(52, 211, 153, 0.4);
+
+  --radius-xs: 10px;
+  --radius-sm: 16px;
+  --radius: 24px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  --font-sans: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --widget-duration: 4.5s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+}
+
+.stage {
+  min-height: 100%;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(255, 255, 255, 0.85), transparent 70%),
+    var(--bg);
+}
+
+.stage[data-theme="dark"] {
+  background: #050508;
+}
+
+.stage[data-theme="lavender"] {
+  background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+}
+
+.stage[data-theme="paper"] {
+  background: #f3ebe2;
+}
+
+/* Widget root contract — compose into HyperFrames later */
+.widget {
+  position: relative;
+  --w-scale: 1;
+  transform-origin: center center;
+}
+
+.widget[data-ready="false"] .mw-enter {
+  opacity: 0;
+}

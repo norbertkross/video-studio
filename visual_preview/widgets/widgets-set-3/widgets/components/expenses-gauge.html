@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expenses Gauge · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .ex { width: min(280px, 90vw); background: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow); position: relative; }
+    .top { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 700; }
+    .top a { color: var(--green-mid); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .gauge { position: relative; width: 200px; height: 120px; margin: 0 auto 12px; }
+    .gauge svg { width: 100%; height: 100%; overflow: visible; }
+    .val { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; }
+    .val small { display: block; font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+    .val strong { font-size: 26px; }
+    .tags { display: flex; gap: 8px; justify-content: center; }
+    .tags span { height: 28px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; display: grid; place-items: center; }
+    .tags .a { background: var(--green-deep); color: #fff; }
+    .tags .b { background: #c8efb8; color: var(--green-deep); }
+    .plus { position: absolute; left: 18px; bottom: -14px; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="lime">
+    <div class="widget" id="expenses-gauge" data-widget-id="expenses-gauge" data-ref-set="widgets-set-3">
+
+      <div class="ex">
+        <div class="top mw-a"><span>Expenses</span><a href="#">See all ›</a></div>
+        <div class="gauge mw-b">
+          <svg viewBox="0 0 200 120">
+            <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#e8f5e0" stroke-width="16" stroke-linecap="round"/>
+            <path id="arc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#eg)" stroke-width="16" stroke-linecap="round"/>
+            <defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#86efac"/><stop offset="55%" stop-color="#f5d76e"/><stop offset="100%" stop-color="#f5a623"/></linearGradient></defs>
+            <line id="needle" x1="100" y1="100" x2="100" y2="40" stroke="#1a2a1a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="val"><small>SPENT</small><strong>$<span id="amt">0</span></strong></div>
+        </div>
+        <div class="tags mw-c"><span class="a">Lunch</span><span class="b">Breakfast</span></div>
+        <div class="plus mw-d">+4</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("expenses-gauge"), (gsap, tl, root, { countUp }) => {
+      const arc = root.querySelector("#arc");
+      const len = arc.getTotalLength();
+      gsap.set(arc, { strokeDasharray: len, strokeDashoffset: len });
+      gsap.set("#needle", { transformOrigin: "100px 100px", rotate: -90 });
+      const amt = countUp(root.querySelector("#amt"), 387.54, { decimals: 2 });
+      tl.from(root.querySelector(".ex"), { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .to(arc, { strokeDashoffset: len * 0.35, duration: 1.1, ease: "power2.out" }, 0.15)
+        .to("#needle", { rotate: 28, duration: 1.1, ease: "power2.out" }, 0.15)
+        .to(amt.proxy, { v: 387.54, duration: 1.1, ease: "power2.out", onUpdate: amt.apply }, 0.15)
+        .from(root.querySelector(".mw-d"), { scale: 0, duration: 0.35, ease: "back.out(2)" }, 0.7)
+        .to({}, { duration: 1.1 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile Available · widgets-set-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .pa { width: min(320px, 92vw); position: relative; padding-bottom: 42px; }
+    .card { position: relative; z-index: 2; background: #1a1a1a; border-radius: 28px; padding: 20px; color: #fff; box-shadow: var(--shadow-float); }
+    .status { display: flex; justify-content: space-between; color: #888; font-size: 12px; margin-bottom: 16px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4caf50; margin-right: 6px; }
+    .who { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .who .avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(145deg,#8a7,#456); }
+    .who strong { display: block; font-size: 18px; }
+    .who span { color: #888; font-size: 13px; }
+    .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .acts button { height: 42px; border-radius: 999px; background: #2a2a2a; color: #ddd; font-size: 13px; font-weight: 600; }
+    .bar { position: absolute; left: 10px; right: 10px; bottom: 0; height: 70px; border-radius: 22px; background: var(--orange); z-index: 1;
+      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; color: #111; font-size: 13px; font-weight: 700; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="dark">
+    <div class="widget" id="profile-available" data-widget-id="profile-available" data-ref-set="widgets-set-3">
+
+      <div class="pa">
+        <div class="card mw-a">
+          <div class="status"><span><i class="dot"></i>Available for work</span><span>🕐 09:35 PM</span></div>
+          <div class="who"><div class="avatar"></div><div><strong>Laurence Watkins</strong><span>Salesforce Developer</span></div></div>
+          <div class="acts"><button>+ Hire me</button><button>⧉ Copy Email</button></div>
+        </div>
+        <div class="bar mw-b">⚡ Currently high on Creativity</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("profile-available"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".mw-b"), { y: -20, opacity: 0, duration: 0.4, ease: "power3.out" })
+        .from(root.querySelector(".mw-a"), { y: 24, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.1)
+        .to(root.querySelector(".dot"), { scale: 1.4, opacity: 0.5, yoyo: true, repeat: 3, duration: 0.35 }, 0.5)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>

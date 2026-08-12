@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schedule Slot · widgets-set-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/aspect.css" />
+  <style>
+
+    .ss { width: min(260px, 88vw); background: rgba(255,255,255,.78); backdrop-filter: blur(12px); border-radius: 28px; padding: 20px; box-shadow: var(--shadow); }
+    .ss-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; color: var(--muted); font-size: 13px; }
+    .ss-top .avatar { width: 32px; height: 32px; }
+    .when { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .what { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="stage" data-theme="field">
+    <div class="widget" id="schedule-slot" data-widget-id="schedule-slot" data-ref-set="widgets-set-2">
+
+      <div class="ss">
+        <div class="ss-top mw-a"><span>27 April</span><div class="avatar"></div></div>
+        <div class="when mw-b">Monday 15:20–16:20</div>
+        <div class="what mw-c">Backlog grooming</div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/motion.js"></script>
+  <script>
+
+    MotionWidget.mount(document.getElementById("schedule-slot"), (gsap, tl, root) => {
+      tl.from(root.querySelector(".ss"), { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" })
+        .from(root.querySelectorAll(".mw-b, .mw-c"), { y: 10, opacity: 0, stagger: 0.1, duration: 0.35 }, 0.15)
+        .to({}, { duration: 1.4 });
+    });
+  </script>
+  <script src="../shared/aspect-switcher.js"></script>
+</body>
+</html>
