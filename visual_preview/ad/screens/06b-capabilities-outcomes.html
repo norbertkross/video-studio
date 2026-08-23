@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>06b — Outcomes · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=4" />
+  <style>
+    .wrap {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .display { font-size: 2.6rem; color: var(--accent-deep); max-width: 18ch; }
+    .preview { display: grid; grid-template-columns: 560px 400px; gap: 1.2rem; }
+    .pc {
+      background: var(--surface); border-radius: 18px; padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--line);
+    }
+    .pc h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .live-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.42rem 0; font-size: 0.82rem; font-weight: 600; border-bottom: 1px solid var(--line); }
+    .live-row:last-child { border: 0; }
+    .tag { margin-left: auto; font-size: 0.6rem; font-weight: 700; padding: 0.18rem 0.45rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); }
+    .ring-row { display: flex; gap: 0.9rem; align-items: center; }
+    .ring {
+      width: 88px; height: 88px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #e8c76a, #c45c2c) border-box;
+      border: 3px solid transparent; display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 1.45rem; color: var(--accent-deep);
+    }
+    .ring-meta { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+    .ring-meta strong { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 0.15rem; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="wrap" id="root" data-widget-id="capabilities-outcomes">
+        <div>
+          <p class="eyebrow">Live outcomes</p>
+          <h1 class="display">Loops closed. Work moving.</h1>
+        </div>
+        <div class="preview">
+          <div class="pc" data-p>
+            <h4>Live workflow</h4>
+            <div class="live-row">Lead went cold <span class="tag">Understand</span></div>
+            <div class="live-row">Draft follow-up queued <span class="tag">Create</span></div>
+            <div class="live-row">CRM + email updated <span class="tag">Execute</span></div>
+            <div class="live-row">Owner notified if no reply <span class="tag">Escalate</span></div>
+          </div>
+          <div class="pc" data-p>
+            <h4>Outcome</h4>
+            <div class="ring-row">
+              <div class="ring" id="pct">0%</div>
+              <div class="ring-meta"><strong>Loops closed without a meeting</strong>Measured against busywork — not vanity demos.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="timecode">1:06 — 1:10</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=4"></script>
+  <script src="../shared/motion.js?v=4"></script>
+  <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const cu = api.countUp(root.querySelector("#pct"), 67, { from: 0, suffix: "%" });
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, root.querySelectorAll("[data-p]"), { type: "zoomFromOut", from: "down-right", stagger: 0.14, duration: 0.9 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll(".live-row"), { type: "flyIn", from: "left", stagger: 0.08, duration: 0.65 }), 0.35)
+        .to(cu.proxy, { v: 67, duration: 1.25, ease: "power2.out", onUpdate: () => cu.apply() }, 0.5)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.08, duration: 0.7 }), 0.85)
+        .to({}, { duration: 1.15 });
+    });
+  </script>
+</body>
+</html>

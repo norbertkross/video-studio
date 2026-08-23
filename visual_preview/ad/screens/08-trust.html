@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=4" />
   <style>
     .wrap {
       display: flex; flex-direction: column; justify-content: center;
@@ -76,10 +76,11 @@
     </div>
     <div class="timecode">1:20 — 1:25</div>
   </div>
-  <script src="../shared/stage-fit.js?v=2"></script>
-  <script src="../shared/motion.js"></script>
+  <script src="../shared/stage-fit.js?v=4"></script>
+  <script src="../shared/motion.js?v=4"></script>
   <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const headline = api.words(root.querySelector(".display"));
       [[8, 8], [8, 7], [8, 5]].forEach(([, on], idx) => {
         const el = root.querySelector(`#p${idx + 1}`);
         el.innerHTML = "";
@@ -89,13 +90,16 @@
           el.appendChild(s);
         }
       });
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 14 }), 0)
-        .add(api.enter(gsap, root.querySelector("[data-p]"), { y: 22, scale: 0.98, duration: 1.0 }), 0.15)
-        .add(api.enter(gsap, root.querySelector("#poly"), { type: "scale", scale: 0.9, y: 0, duration: 1.05 }), 0.4)
-        .add(api.enter(gsap, root.querySelectorAll(".node"), { type: "pop", scale: 0.4, y: 0, stagger: 0.08, duration: 0.8 }), 0.65)
-        .add(api.enter(gsap, root.querySelector("[data-t]"), { type: "slide", x: 20, duration: 0.9 }), 0.85)
-        .from("#p1 i.on, #p2 i.on, #p3 i.on", { scaleY: 0, stagger: 0.05, duration: 0.55, ease: "power2.out", transformOrigin: "bottom" }, 1.05)
-        .to({}, { duration: 1.6 });
+      const bars = root.querySelectorAll("#p1 i.on, #p2 i.on, #p3 i.on");
+      gsap.set(bars, { scaleY: 0, transformOrigin: "bottom" });
+      tl.add(api.enter(gsap, root.querySelector("[data-p]"), { type: "zoomFromOut", from: "down-right", duration: 1.0 }), 0)
+        .add(api.kenBurns(gsap, root.querySelector(".chart svg"), { from: 1.08, to: 1, duration: 4.2, origin: "35% 45%" }), 0.25)
+        .add(api.enter(gsap, root.querySelector("#poly"), { type: "zoomOut", scale: 1.2, y: 0, duration: 1.0 }), 0.3)
+        .add(api.enter(gsap, root.querySelectorAll(".node"), { type: "zoomIn", scale: 0.3, y: 0, stagger: 0.07, duration: 0.7 }), 0.55)
+        .add(api.enter(gsap, root.querySelector("[data-t]"), { type: "flyIn", from: "right", duration: 0.8 }), 0.75)
+        .to(bars, { scaleY: 1, stagger: 0.05, duration: 0.55, ease: "power2.out", transformOrigin: "bottom" }, 0.95)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.05, duration: 0.65 }), 1.15)
+        .to({}, { duration: 1.1 });
     });
   </script>
 </body>

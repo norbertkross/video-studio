@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=4" />
   <style>
     .wrap {
       display: flex; flex-direction: column; justify-content: center;
@@ -89,19 +89,20 @@
     </div>
     <div class="timecode">0:58 — 1:03</div>
   </div>
-  <script src="../shared/stage-fit.js?v=2"></script>
-  <script src="../shared/motion.js"></script>
+  <script src="../shared/stage-fit.js?v=4"></script>
+  <script src="../shared/motion.js?v=4"></script>
   <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
       const path = root.querySelector("#graph");
       const len = path.getTotalLength();
       gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
-        .add(api.enter(gsap, root.querySelectorAll("[data-c]"), { y: 28, scale: 0.97, stagger: 0.16, duration: 0.95, type: "rise" }), 0.15)
-        .add(api.enter(gsap, root.querySelectorAll(".spark"), { type: "pop", scale: 0.5, y: 0, stagger: 0.1, duration: 0.85 }), 0.55)
-        .to(path, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0.55)
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, root.querySelectorAll("[data-c]"), { type: "zoomFromOut", from: "down-left", stagger: 0.14, duration: 0.9 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll(".spark"), { type: "zoomIn", scale: 0.4, y: 0, stagger: 0.1, duration: 0.7 }), 0.45)
+        .to(path, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0.45)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.07, duration: 0.68 }), 0.95)
         .add(api.pulse(gsap, root.querySelectorAll(".spark"), { scale: 1.08, repeat: 1, duration: 0.85, stagger: 0.08 }), 1.4)
-        .to({}, { duration: 1.6 });
+        .to({}, { duration: 1.15 });
     });
   </script>
 </body>

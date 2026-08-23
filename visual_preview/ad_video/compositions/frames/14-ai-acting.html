@@ -42,8 +42,8 @@
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-deep);
       background: var(--surface); padding: 0.4rem 0.7rem; border-radius: 999px; box-shadow: var(--shadow-sm);
     }
-  </style>
-    <div class="stage" id="frame-14-ai-acting" data-composition-id="14-ai-acting" data-start="58" data-duration="5" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-14-ai-acting" data-composition-id="14-ai-acting" data-start="0" data-duration="5" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="wrap" id="root" data-widget-id="ai-acting">
@@ -87,12 +87,13 @@
       const path = root.querySelector("#graph");
       const len = path.getTotalLength();
       gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
-        .add(api.enter(gsap, root.querySelectorAll("[data-c]"), { y: 28, scale: 0.97, stagger: 0.16, duration: 0.95, type: "rise" }), 0.15)
-        .add(api.enter(gsap, root.querySelectorAll(".spark"), { type: "pop", scale: 0.5, y: 0, stagger: 0.1, duration: 0.85 }), 0.55)
-        .to(path, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0.55)
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, root.querySelectorAll("[data-c]"), { type: "zoomFromOut", from: "down-left", stagger: 0.14, duration: 0.9 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll(".spark"), { type: "zoomIn", scale: 0.4, y: 0, stagger: 0.1, duration: 0.7 }), 0.45)
+        .to(path, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0.45)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.07, duration: 0.68 }), 0.95)
         .add(api.pulse(gsap, root.querySelectorAll(".spark"), { scale: 1.08, repeat: 1, duration: 0.85, stagger: 0.08 }), 1.4)
-        .to({}, { duration: 1.6 });
+        .to({}, { duration: 1.15 });
     });
   </script>
   </template>

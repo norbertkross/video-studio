@@ -23,8 +23,8 @@
     }
     .step.on { background: #fce8de; border-color: rgba(196,92,44,0.3); }
     .step.on .n { background: var(--accent); color: #fffaf4; }
-  </style>
-    <div class="stage" id="frame-19-payoff-statement" data-composition-id="19-payoff-statement" data-start="85" data-duration="4" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-19-payoff-statement" data-composition-id="19-payoff-statement" data-start="0" data-duration="4" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="wrap" id="root" data-widget-id="payoff-statement">
@@ -44,10 +44,11 @@
   </div>
     <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 18 }), 0)
-        .add(api.enter(gsap, root.querySelectorAll("[data-s]"), { type: "slide", x: 28, stagger: 0.12, duration: 0.9 }), 0.25)
-        .add(api.pulse(gsap, root.querySelector(".step.on"), { scale: 1.03, repeat: 1, duration: 0.85 }), 1.2)
-        .to({}, { duration: 1.6 });
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.06, duration: 0.72 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll("[data-s]"), { type: "flyIn", from: "right", stagger: 0.1, duration: 0.75 }), 0.45)
+        .add(api.pulse(gsap, root.querySelector(".step.on"), { scale: 1.03, repeat: 1, duration: 0.85 }), 1.25)
+        .to({}, { duration: 1.2 });
     });
   </script>
   </template>

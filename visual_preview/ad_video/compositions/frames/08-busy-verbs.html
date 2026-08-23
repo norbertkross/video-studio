@@ -35,8 +35,8 @@
     .v11 { top: 40%; left: 72%; transform: rotate(-5deg); }
     .v12 { top: 78%; left: 70%; transform: rotate(4deg); }
     .stamp { position: absolute; bottom: 18%; left: 36%; z-index: 2; }
-  </style>
-    <div class="stage" id="frame-08-busy-verbs" data-composition-id="08-busy-verbs" data-start="30" data-duration="5" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-08-busy-verbs" data-composition-id="08-busy-verbs" data-start="0" data-duration="5" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="wrap" id="root" data-widget-id="busy-verbs">
@@ -62,10 +62,15 @@
   </div>
     <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16, duration: 0.9 }), 0)
-        .add(api.enter(gsap, root.querySelectorAll(".verb"), { y: 16, scale: 0.97, stagger: 0.09, duration: 0.85, type: "pop" }), 0.25)
-        .add(api.enter(gsap, root.querySelector(".stamp"), { type: "pop", scale: 0.92, duration: 0.9 }), 1.35)
-        .to({}, { duration: 1.6 });
+      const headline = api.words(root.querySelector(".display"));
+      const verbs = root.querySelectorAll(".verb");
+      const waveA = Array.from(verbs).filter((_, i) => i % 2 === 0);
+      const waveB = Array.from(verbs).filter((_, i) => i % 2 === 1);
+      tl.add(api.enter(gsap, waveA, { type: "flyIn", from: "left", stagger: 0.07, duration: 0.7, rotate: -8, rotateTo: 0 }), 0)
+        .add(api.enter(gsap, waveB, { type: "flyIn", from: "right", stagger: 0.07, duration: 0.7, rotate: 8, rotateTo: 0 }), 0.12)
+        .add(api.enter(gsap, root.querySelector(".stamp"), { type: "zoomFromOut", from: "down", duration: 0.75 }), 1.05)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.05, duration: 0.68 }), 1.35)
+        .to({}, { duration: 1.15 });
     });
   </script>
   </template>

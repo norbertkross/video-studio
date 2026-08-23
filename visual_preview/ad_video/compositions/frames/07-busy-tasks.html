@@ -25,10 +25,10 @@
     .done { opacity: 0.45; text-decoration: line-through; }
     .done .box { background: var(--accent); border-color: var(--accent); }
     .progress { height: 8px; background: var(--paper-2); border-radius: 99px; overflow: hidden; margin-top: 0.6rem; }
-    .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #e07840); border-radius: inherit; }
+    .progress i { display: block; height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, var(--accent), #e07840); border-radius: inherit; }
     .note { position: absolute; right: 160px; bottom: 140px; z-index: 3; }
-  </style>
-    <div class="stage" id="frame-07-busy-tasks" data-composition-id="07-busy-tasks" data-start="26" data-duration="4" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-07-busy-tasks" data-composition-id="07-busy-tasks" data-start="0" data-duration="4" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="stage-inner" id="root" data-widget-id="busy-tasks">
@@ -64,10 +64,12 @@
   </div>
     <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 18, duration: 0.85 }), 0)
-        .add(api.enter(gsap, root.querySelectorAll("[data-w]"), { y: 36, scale: 0.97, stagger: 0.14, duration: 0.95 }), 0.12)
-        .to("#bar", { width: "78%", duration: 1.5, ease: "power2.inOut" }, 0.45)
-        .to({}, { duration: 1.6 });
+      const headline = api.words(root.querySelector(".display"));
+      gsap.set("#bar", { scaleX: 0 });
+      tl.add(api.enter(gsap, root.querySelectorAll("[data-w]"), { type: "zoomFromOut", from: "up-right", stagger: 0.12, duration: 0.9 }), 0)
+        .to("#bar", { scaleX: 0.78, duration: 1.5, ease: "power2.inOut" }, 0.4)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.06, duration: 0.7 }), 0.85)
+        .to({}, { duration: 1.2 });
     });
   </script>
   </template>

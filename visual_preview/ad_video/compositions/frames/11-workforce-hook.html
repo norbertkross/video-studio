@@ -24,8 +24,8 @@
       font-family: var(--font-display); font-size: 1.55rem; font-weight: 400;
     }
     .tag { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.3rem; font-weight: 700; }
-  </style>
-    <div class="stage" id="frame-11-workforce-hook" data-composition-id="11-workforce-hook" data-start="45" data-duration="4" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-11-workforce-hook" data-composition-id="11-workforce-hook" data-start="0" data-duration="4" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="wrap" id="root" data-widget-id="workforce-hook">
@@ -45,9 +45,10 @@
   </div>
     <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 20, duration: 0.9 }), 0)
-        .add(api.enter(gsap, root.querySelectorAll("[data-l]"), { y: 40, scale: 0.97, stagger: 0.12, duration: 0.9, ease: "back.out(1.12)" }), 0.2)
-        .to({}, { duration: 1.6 });
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, root.querySelectorAll("[data-l]"), { type: "flyIn", from: "right", stagger: 0.1, duration: 0.8 }), 0)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.07, duration: 0.72 }), 0.75)
+        .to({}, { duration: 1.25 });
     });
   </script>
   </template>

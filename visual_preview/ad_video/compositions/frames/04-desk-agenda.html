@@ -23,8 +23,8 @@
     .ev small { display: block; font-weight: 500; opacity: 0.85; margin-top: 0.2rem; font-size: 0.75rem; }
     .e1 { background: #2a6b63; } .e2 { background: #3d342c; } .e3 { background: var(--accent); }
     .note { margin-top: 1rem; }
-  </style>
-    <div class="stage" id="frame-04-desk-agenda" data-composition-id="04-desk-agenda" data-start="14" data-duration="4" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-04-desk-agenda" data-composition-id="04-desk-agenda" data-start="0" data-duration="4" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="wrap" id="root" data-widget-id="desk-agenda">
@@ -49,11 +49,12 @@
   </div>
     <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
-        .add(api.enter(gsap, root.querySelector(".lede"), { y: 12, duration: 0.75 }), 0.1)
-        .add(api.enter(gsap, root.querySelectorAll("[data-w]"), { y: 32, scale: 0.97, stagger: 0.12, duration: 0.95 }), 0.15)
-        .add(api.enter(gsap, root.querySelectorAll("[data-e]"), { x: -14, y: 0, stagger: 0.1, duration: 0.75 }), 0.4)
-        .to({}, { duration: 1.6 });
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, root.querySelectorAll("[data-w]"), { type: "zoomFromOut", from: "right", stagger: 0.1, duration: 0.9 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll("[data-e]"), { type: "flyIn", from: "left", stagger: 0.1, duration: 0.7 }), 0.28)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.06, duration: 0.7 }), 0.85)
+        .add(api.enter(gsap, root.querySelector(".lede"), { type: "flyIn", from: "left", duration: 0.7 }), 1.15)
+        .to({}, { duration: 1.2 });
     });
   </script>
   </template>

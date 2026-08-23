@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>07b — Around copy · Sailnex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=4" />
+  <style>
+    .center {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .display {
+      font-size: 3.4rem;
+      color: var(--accent-deep);
+      max-width: 16ch;
+    }
+    .lede { max-width: 34rem; }
+    .promise {
+      margin-top: 1.6rem;
+      display: inline-block;
+      padding: 0.95rem 1.2rem;
+      background: var(--accent);
+      color: #fffaf4;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      max-width: 28rem;
+      clip-path: polygon(
+        1% 10%, 4% 2%, 14% 7%, 28% 1%, 45% 6%, 60% 0%, 78% 5%, 92% 1%,
+        99% 12%, 100% 85%, 96% 98%, 80% 92%, 62% 100%, 40% 93%, 22% 99%, 6% 90%, 0% 70%
+      );
+      box-shadow: 0 12px 28px rgba(158, 63, 24, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand-mark"><span class="dot"></span> Sailnex</div>
+    <div class="frame-pad">
+      <div class="center" id="root" data-widget-id="around-copy">
+        <p class="eyebrow">Integration</p>
+        <h1 class="display">No need to rebuild your company around AI.</h1>
+        <p class="lede">We build AI around your company — inside the CRM, email, calendar, documents, knowledge, and systems you already run.</p>
+        <div class="promise">We work inside your stack. You keep your system of record.</div>
+      </div>
+    </div>
+    <div class="timecode">1:13 — 1:16</div>
+  </div>
+  <script src="../shared/stage-fit.js?v=4"></script>
+  <script src="../shared/motion.js?v=4"></script>
+  <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, root.querySelector(".eyebrow"), { type: "fade", duration: 0.45 }), 0)
+        .add(api.enter(gsap, headline, { type: "zoomFromOut", from: "left", stagger: 0.055, duration: 0.75 }), 0.08)
+        .add(api.enter(gsap, root.querySelector(".lede"), { type: "flyIn", from: "down", duration: 0.7 }), 0.7)
+        .add(api.enter(gsap, root.querySelector(".promise"), { type: "zoomIn", duration: 0.8 }), 1.05)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
+</body>
+</html>

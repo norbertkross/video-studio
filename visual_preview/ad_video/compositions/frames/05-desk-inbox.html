@@ -38,8 +38,8 @@
       width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
       box-shadow: 0 0 0 4px var(--accent-soft); margin-left: auto; flex-shrink: 0;
     }
-  </style>
-    <div class="stage" id="frame-05-desk-inbox" data-composition-id="05-desk-inbox" data-start="18" data-duration="4" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-05-desk-inbox" data-composition-id="05-desk-inbox" data-start="0" data-duration="4" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="wrap" id="root" data-widget-id="desk-inbox">
@@ -62,13 +62,14 @@
     <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
       const cu = api.countUp(root.querySelector("#n"), 14, { from: 0, suffix: " new" });
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
-        .add(api.enter(gsap, root.querySelector(".lede"), { y: 10, duration: 0.75 }), 0.08)
-        .add(api.enter(gsap, root.querySelector("[data-w]"), { y: 36, scale: 0.97, duration: 0.95 }), 0.12)
-        .add(api.enter(gsap, root.querySelectorAll("[data-r]"), { x: 18, y: 0, stagger: 0.1, duration: 0.75 }), 0.35)
-        .to(cu.proxy, { v: 14, duration: 0.9, ease: "power2.out", onUpdate: () => cu.apply() }, 0.4)
-        .add(api.pulse(gsap, root.querySelectorAll(".pulse"), { scale: 1.12, repeat: 1, duration: 0.85, stagger: 0.1 }), 1.0)
-        .to({}, { duration: 1.6 });
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, root.querySelector("[data-w]"), { type: "zoomFromOut", from: "right", duration: 0.95 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll("[data-r]"), { type: "flyIn", from: "right", stagger: 0.08, duration: 0.65 }), 0.22)
+        .to(cu.proxy, { v: 14, duration: 0.9, ease: "power2.out", onUpdate: () => cu.apply() }, 0.35)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.055, duration: 0.68 }), 0.85)
+        .add(api.enter(gsap, root.querySelector(".lede"), { type: "fade", duration: 0.6 }), 1.15)
+        .add(api.pulse(gsap, root.querySelectorAll(".pulse"), { scale: 1.12, repeat: 1, duration: 0.85, stagger: 0.1 }), 1.2)
+        .to({}, { duration: 1.15 });
     });
   </script>
   </template>

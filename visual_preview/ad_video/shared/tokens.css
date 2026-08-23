@@ -209,6 +209,25 @@ body {
   color: var(--accent-deep);
 }
 
+span.w {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform;
+}
+
+[data-widget-id]:not([data-ready="true"]):not([data-ready="error"]) {
+  visibility: hidden;
+}
+
+.media-zoom {
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+.shot {
+  overflow: hidden;
+}
+
 .display.sans {
   font-family: var(--font-sans);
   font-weight: 700;

@@ -72,11 +72,11 @@
       right: -2%;
       z-index: 2;
     }
-  </style>
-    <div class="stage" id="frame-09-hours-drain" data-composition-id="09-hours-drain" data-start="35" data-duration="5" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-09-hours-drain" data-composition-id="09-hours-drain" data-start="0" data-duration="5" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
-      <div class="layout">
+      <div class="layout" id="root" data-widget-id="hours-drain">
         <div class="copy" id="copy">
           <p class="eyebrow">The cost</p>
           <h1 class="display">And every one of those tasks takes time away from work that moves the business.</h1>
@@ -110,7 +110,7 @@
     <div class="timecode">0:35 — 0:40</div>
   </div>
     <script>
-    MotionWidget.mount(document.getElementById("drain"), (gsap, tl, root, api) => {
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
       const ideal = root.querySelector("#ideal");
       const actual = root.querySelector("#actual");
       const li = ideal.getTotalLength(), la = actual.getTotalLength();
@@ -119,16 +119,19 @@
 
       const c1 = api.countUp(root.querySelector("#h1"), 18, { from: 0 });
       const c2 = api.countUp(root.querySelector("#h2"), 34, { from: 0, suffix: "%" });
+      const headline = api.words(root.querySelector(".display"));
 
-      tl.add(api.enter(gsap, root.querySelector("#copy"), { x: -18, y: 0, duration: 0.85 }), 0)
-        .add(api.enter(gsap, root.querySelector(".cp"), { y: 24, duration: 0.85 }), 0.1)
-        .to(ideal, { strokeDashoffset: 0, duration: 1, ease: "power2.out" }, 0.25)
-        .to(actual, { strokeDashoffset: 0, duration: 1.25, ease: "power2.out" }, 0.4)
-        .add(api.enter(gsap, root.querySelector(".stat-row"), { y: 16, duration: 0.8 }), 0.9)
-        .to(c1.proxy, { v: 18, duration: 1, ease: "power2.out", onUpdate: () => c1.apply() }, 0.95)
-        .to(c2.proxy, { v: 34, duration: 1, ease: "power2.out", onUpdate: () => c2.apply() }, 0.95)
-        .add(api.enter(gsap, root.querySelector(".float-note"), { scale: 0.96, duration: 0.75 }), 1.1)
-        .to({}, { duration: 1.6 });
+      tl.add(api.enter(gsap, root.querySelector(".cp"), { type: "zoomFromOut", from: "right", duration: 0.95 }), 0)
+        .add(api.kenBurns(gsap, root.querySelector(".chart"), { from: 1.08, to: 1, duration: 4.2, origin: "70% 40%" }), 0.2)
+        .to(ideal, { strokeDashoffset: 0, duration: 1, ease: "power2.out" }, 0.2)
+        .to(actual, { strokeDashoffset: 0, duration: 1.25, ease: "power2.out" }, 0.35)
+        .add(api.enter(gsap, root.querySelector(".stat-row"), { type: "flyIn", from: "down", duration: 0.7 }), 0.75)
+        .to(c1.proxy, { v: 18, duration: 1, ease: "power2.out", onUpdate: () => c1.apply() }, 0.8)
+        .to(c2.proxy, { v: 34, duration: 1, ease: "power2.out", onUpdate: () => c2.apply() }, 0.8)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.045, duration: 0.65 }), 1.35)
+        .add(api.enter(gsap, root.querySelector(".lede"), { type: "fade", duration: 0.55 }), 1.7)
+        .add(api.enter(gsap, root.querySelector(".float-note"), { type: "zoomIn", duration: 0.6 }), 1.05)
+        .to({}, { duration: 1.1 });
     });
   </script>
   </template>

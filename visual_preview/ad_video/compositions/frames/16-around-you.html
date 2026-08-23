@@ -6,17 +6,12 @@
     <style>
     .layout {
       display: grid;
-      grid-template-columns: 480px 560px;
-      gap: 64px;
-      align-items: center;
-      justify-content: center;
+      place-items: center;
       margin: 0 auto;
       max-width: 1120px;
     }
 
-    .copy {
-      opacity: 0;
-    }
+    .copy { display: none; }
 
     .copy .display {
       font-size: 3rem;
@@ -47,7 +42,6 @@
       height: 520px;
       display: grid;
       place-items: center;
-      opacity: 0;
     }
 
     .svg-links {
@@ -114,7 +108,6 @@
       font-weight: 700;
       box-shadow: var(--shadow-float);
       z-index: 4;
-      opacity: 0;
       --rot: 0deg;
     }
 
@@ -144,11 +137,11 @@
     .tool.t4 { bottom: 4%; left: 34%; --rot: 6deg; }
     .tool.t5 { bottom: 28%; left: 0; --rot: -7deg; }
     .tool.t6 { top: 22%; left: 0; --rot: 3deg; }
-  </style>
-    <div class="stage" id="frame-16-around-you" data-composition-id="16-around-you" data-start="70" data-duration="6" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-16-around-you" data-composition-id="16-around-you" data-start="0" data-duration="3" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
-      <div class="layout" id="root">
+      <div class="layout" id="root" data-widget-id="around-you">
         <div class="copy">
           <p class="eyebrow">Integration</p>
           <h1 class="display">No need to rebuild your company around AI.</h1>
@@ -197,21 +190,20 @@
         </div>
       </div>
     </div>
-    <div class="timecode">1:10 — 1:16</div>
+    <div class="timecode">1:10 — 1:13</div>
   </div>
     <script>
-      MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-        tl.add(api.enter(gsap, root.querySelector(".copy"), { y: 20, duration: 1.1 }), 0.2)
-          .add(api.enter(gsap, root.querySelector(".ring-wrap"), { type: "scale", scale: 0.96, y: 0, duration: 1.2 }), 0.4)
-          .add(api.enter(gsap, root.querySelector(".tool.t1"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 0.6)
-          .add(api.enter(gsap, root.querySelector(".tool.t2"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 0.75)
-          .add(api.enter(gsap, root.querySelector(".tool.t3"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 0.9)
-          .add(api.enter(gsap, root.querySelector(".tool.t4"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 1.05)
-          .add(api.enter(gsap, root.querySelector(".tool.t5"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 1.2)
-          .add(api.enter(gsap, root.querySelector(".tool.t6"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 1.35)
-          .to({}, { duration: 2.0 });
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const dirs = ["up", "up-right", "right", "down", "left", "up-left"];
+      const tools = root.querySelectorAll(".tool");
+      tl.add(api.enter(gsap, root.querySelector(".ring-wrap"), { type: "zoomFromOut", from: "down", duration: 1.05 }), 0)
+        .add(api.enter(gsap, root.querySelector(".core"), { type: "zoomIn", duration: 0.8 }), 0.18);
+      tools.forEach((el, i) => {
+        tl.add(api.enter(gsap, el, { type: "flyIn", from: dirs[i], duration: 0.7 }), 0.35 + i * 0.08);
       });
-    </script>
+      tl.to({}, { duration: 1.2 });
+    });
+  </script>
   </template>
 </body>
 </html>

@@ -31,6 +31,7 @@ Keyboard in the scrubber: ← / → or Space to move between screens. Use the to
 |------|------|
 | `index.html` | Storyboard scrubber |
 | `STORYBOARD.md` | Timecodes + narrative arc |
+| `MOTION.md` | **Required** motion language for agents (zoom / fly / Ken Burns / split density) |
 | `shared/tokens.css` | Design tokens + fixed stage |
 | `shared/stage-fit.js` | Fits the stage into the preview frame |
 | `shared/motion.js` | GSAP mount helper |

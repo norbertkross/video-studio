@@ -25,13 +25,11 @@
       background:
         linear-gradient(transparent, transparent) padding-box,
         linear-gradient(135deg, rgba(201,162,39,0.55), rgba(196,92,44,0.45), rgba(201,162,39,0.2)) border-box;
-      opacity: 0;
       pointer-events: none;
     }
 
     .orbit-ring.inner {
       width: 360px;
-      opacity: 0;
     }
 
     .hero-orb {
@@ -45,20 +43,17 @@
       box-shadow: var(--shadow-float), inset 0 0 40px rgba(201, 162, 39, 0.12);
       display: grid;
       place-items: center;
-      opacity: 0;
       margin-bottom: 2rem;
     }
 
     .hero-orb svg {
       width: 54%;
       filter: drop-shadow(0 8px 16px rgba(196, 92, 44, 0.25));
-      animation: floatY 4s ease-in-out infinite;
     }
 
     .eyebrow {
       position: relative;
       z-index: 2;
-      opacity: 0;
     }
 
     .display {
@@ -67,7 +62,6 @@
       max-width: 16ch;
       font-size: 3.4rem;
       color: var(--accent-deep);
-      opacity: 0;
     }
 
     .underline {
@@ -76,14 +70,8 @@
       margin: 1.5rem auto 0;
       border-radius: 4px;
       background: linear-gradient(90deg, var(--gold), var(--accent));
-      opacity: 0;
-      transform: scaleX(0.2);
       position: relative;
       z-index: 2;
-    }
-
-    @keyframes lineGrow {
-      to { opacity: 1; transform: scaleX(1); }
     }
 
     .lede {
@@ -92,7 +80,6 @@
       max-width: 28rem;
       margin-left: auto;
       margin-right: auto;
-      opacity: 0;
     }
 
     .float-icon {
@@ -104,7 +91,6 @@
       box-shadow: var(--shadow-sm);
       display: grid;
       place-items: center;
-      opacity: 0;
     }
 
     .float-icon svg { width: 28px; height: 28px; }
@@ -112,11 +98,11 @@
     .float-icon.f2 { top: 28%; right: 16%; --rot: 6deg; }
     .float-icon.f3 { bottom: 24%; left: 22%; --rot: 4deg; }
     .float-icon.f4 { bottom: 22%; right: 18%; --rot: -5deg; }
-  </style>
-    <div class="stage" id="frame-10-possibility" data-composition-id="10-possibility" data-start="40" data-duration="5" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-10-possibility" data-composition-id="10-possibility" data-start="0" data-duration="5" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
-      <div class="center" id="root">
+      <div class="center" id="root" data-widget-id="possibility">
         <div class="orbit-ring" aria-hidden="true"></div>
         <div class="orbit-ring inner" aria-hidden="true"></div>
         <div class="float-icon f1" aria-hidden="true">
@@ -176,21 +162,23 @@
     <div class="timecode">0:40 — 0:45</div>
   </div>
     <script>
-      MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-        tl.add(api.enter(gsap, root.querySelector(".orbit-ring:not(.inner)"), { type: "scale", scale: 0.96, y: 0, duration: 1.25 }), 0.25)
-          .add(api.enter(gsap, root.querySelector(".orbit-ring.inner"), { type: "scale", scale: 0.96, y: 0, duration: 1.25 }), 0.4)
-          .add(api.enter(gsap, root.querySelector(".hero-orb"), { type: "scale", scale: 0.96, y: 0, duration: 1.15 }), 0.45)
-          .add(api.enter(gsap, root.querySelector(".eyebrow"), { y: 16, duration: 1.05 }), 0.55)
-          .add(api.enter(gsap, root.querySelector(".display"), { y: 18, duration: 1.0 }), 0.7)
-          .add(api.enter(gsap, root.querySelector(".float-icon.f1"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 1.0)
-          .add(gsap.fromTo(root.querySelector(".underline"), { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 1.05, ease: "power3.out" }), 1.15)
-          .add(api.enter(gsap, root.querySelector(".float-icon.f2"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 1.2)
-          .add(api.enter(gsap, root.querySelector(".lede"), { y: 16, duration: 1.05 }), 1.25)
-          .add(api.enter(gsap, root.querySelector(".float-icon.f3"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 1.35)
-          .add(api.enter(gsap, root.querySelector(".float-icon.f4"), { type: "pop", scale: 0.9, y: 8, duration: 1.05 }), 1.5)
-          .to({}, { duration: 1.0 });
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const headline = api.words(root.querySelector(".display"));
+      const dirs = ["up-left", "up-right", "down-left", "down-right"];
+      tl.add(api.enter(gsap, root.querySelector(".hero-orb"), { type: "zoomFromOut", from: "down", duration: 1.05 }), 0)
+        .add(api.enter(gsap, root.querySelectorAll(".orbit-ring"), { type: "zoomOut", scale: 1.22, y: 0, stagger: 0.12, duration: 1.1 }), 0.1);
+      root.querySelectorAll(".float-icon").forEach((el, i) => {
+        tl.add(api.enter(gsap, el, { type: "flyIn", from: dirs[i], duration: 0.7 }), 0.45 + i * 0.1);
       });
-    </script>
+      const underline = root.querySelector(".underline");
+      gsap.set(underline, { scaleX: 0.2, opacity: 0, transformOrigin: "left center" });
+      tl.add(api.enter(gsap, root.querySelector(".eyebrow"), { type: "fade", duration: 0.5 }), 0.7)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.07, duration: 0.72 }), 0.82)
+        .to(underline, { scaleX: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.25)
+        .add(api.enter(gsap, root.querySelector(".lede"), { type: "fade", duration: 0.65 }), 1.4)
+        .to({}, { duration: 1.15 });
+    });
+  </script>
   </template>
 </body>
 </html>

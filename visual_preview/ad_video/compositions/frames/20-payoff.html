@@ -51,8 +51,8 @@
       position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
       font-size: 0.78rem; font-weight: 700; color: #fffaf4; text-shadow: 0 2px 8px rgba(0,0,0,0.35);
     }
-  </style>
-    <div class="stage" id="frame-20-payoff" data-composition-id="20-payoff" data-start="89" data-duration="5.5" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-20-payoff" data-composition-id="20-payoff" data-start="0" data-duration="5.5" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="wrap" id="root" data-widget-id="payoff-cta">
@@ -75,18 +75,20 @@
   </div>
     <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-      tl.add(api.enter(gsap, root.querySelector(".map"), { type: "scale", scale: 0.97, y: 0, duration: 1.05 }), 0)
-        .add(api.enter(gsap, root.querySelector(".card"), { type: "rise", y: 28, rotate: -2, duration: 1.05 }), 0.15)
-        .add(api.enter(gsap, root.querySelector(".bc"), { y: 14, duration: 0.8 }), 0.45)
+      const tagline = api.words(root.querySelector(".tagline"));
+      tl.add(api.enter(gsap, root.querySelector(".map"), { type: "zoomFromOut", from: "down", duration: 1.05 }), 0)
+        .add(api.enter(gsap, root.querySelector(".card"), { type: "zoomFromOut", from: "up", duration: 0.95 }), 0.35)
+        .add(api.enter(gsap, tagline, { type: "zoomIn", stagger: 0.07, duration: 0.7 }), 0.7)
+        .add(api.enter(gsap, root.querySelector(".bc"), { type: "flyIn", from: "down", duration: 0.7 }), 1.05)
         .add(() => {
           const cta = root.querySelector(".bc-cta");
           const overlay = document.createElement("span");
           overlay.style.cssText = "position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35),transparent 70%);pointer-events:none;";
           cta.appendChild(overlay);
           gsap.fromTo(overlay, { x: "-120%" }, { x: "120%", duration: 0.9, ease: "power2.inOut" });
-        }, 0.7)
-        .add(api.enter(gsap, root.querySelectorAll(".pin, .loc"), { y: 8, stagger: 0.08, duration: 0.75 }), 0.85)
-        .to({}, { duration: 1.6 });
+        }, 1.2)
+        .add(api.enter(gsap, root.querySelectorAll(".pin, .loc"), { type: "zoomIn", stagger: 0.08, duration: 0.65 }), 1.15)
+        .to({}, { duration: 1.2 });
     });
   </script>
   </template>

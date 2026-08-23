@@ -14,7 +14,6 @@
     }
 
     .scene-label {
-      opacity: 0;
       max-width: 28rem;
     }
 
@@ -27,8 +26,9 @@
       position: relative;
       width: 1280px;
       height: 520px;
-      opacity: 0;
+      overflow: hidden;
     }
+    .collage-zoom { position: absolute; inset: 0; }
 
     .collage-base {
       position: absolute;
@@ -63,7 +63,7 @@
       border-radius: 40% / 12%;
       box-shadow: 0 20px 40px rgba(0,0,0,0.35);
       z-index: 3;
-      animation: floatY 6s ease-in-out infinite;
+      animation: none;
     }
 
     .mono.tall {
@@ -135,7 +135,6 @@
     .scrap {
       z-index: 7;
       border-radius: 4px 10px 6px 8px;
-      opacity: 0;
       font-size: 0.85rem;
     }
 
@@ -155,7 +154,6 @@
       padding: 0.55rem 0.7rem;
       font-size: 0.68rem;
       font-weight: 700;
-      opacity: 0;
     }
     .mini-w small { display: block; font-weight: 500; color: var(--muted); margin-top: 0.15rem; }
     .mini-w.m1 { top: 52%; right: 6%; --rot: 5deg; width: 28%; }
@@ -166,19 +164,38 @@
       z-index: 8;
       bottom: 28%;
       left: 12%;
-      opacity: 0;
       font-size: 2rem;
     }
-  </style>
-    <div class="stage" id="frame-03-open-collage" data-composition-id="03-open-collage" data-start="9" data-duration="5" data-width="1920" data-height="1080">
+    </style>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <clipPath id="wave-soft-top" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.1
+          C0.08,0.02 0.16,0.14 0.25,0.06
+          C0.34,0 0.42,0.12 0.5,0.05
+          C0.58,0 0.66,0.11 0.75,0.04
+          C0.84,0 0.92,0.1 1,0.05
+          L1,1 L0,1 Z" />
+      </clipPath>
+      <clipPath id="wave-soft-ground" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.42
+          C0.1,0.22 0.2,0.48 0.32,0.28
+          C0.44,0.1 0.56,0.4 0.68,0.22
+          C0.8,0.08 0.9,0.36 1,0.2
+          L1,1 L0,1 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+  <div class="stage" id="frame-03-open-collage" data-composition-id="03-open-collage" data-start="0" data-duration="5" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
-      <div class="scene" id="root">
+      <div class="scene" id="root" data-widget-id="open-collage">
         <div class="scene-label">
           <p class="eyebrow">As it already runs</p>
           <h2 class="display">Your business — customers, tools, and the work in between.</h2>
         </div>
-        <div class="collage" aria-hidden="true">
+        <div class="collage" aria-hidden="true" data-collage>
+          <div class="collage-zoom media-zoom">
           <div class="collage-base">
             <div class="sun"></div>
             <div class="mono"></div>
@@ -200,25 +217,25 @@
           <div class="mini-w m2">Calendar · 4 gaps<small>Approvals pending</small></div>
           <div class="note hand-note">the real work →</div>
         </div>
+        </div>
       </div>
     </div>
     <div class="timecode">0:09 — 0:14</div>
   </div>
     <script>
-      MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-        tl.add(api.enter(gsap, root.querySelector(".scene-label"), { y: 18, duration: 1.05 }), 0.2)
-          .add(api.enter(gsap, root.querySelector(".collage"), { type: "scale", scale: 0.96, y: 0, duration: 1.2 }), 0.35)
-          .add(api.enter(gsap, root.querySelector(".scrap.s1"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 0.55)
-          .add(api.enter(gsap, root.querySelector(".scrap.s2"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 0.7)
-          .add(api.enter(gsap, root.querySelector(".scrap.s3"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 0.85)
-          .add(api.enter(gsap, root.querySelector(".scrap.s4"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 1.0)
-          .add(api.enter(gsap, root.querySelector(".scrap.s5"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 1.15)
-          .add(api.enter(gsap, root.querySelector(".note"), { y: 10, duration: 0.6 }), 1.35)
-          .add(api.enter(gsap, root.querySelector(".mini-w.m1"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 1.4)
-          .add(api.enter(gsap, root.querySelector(".mini-w.m2"), { type: "pop", scale: 0.9, y: 10, duration: 1.05 }), 1.55)
-          .to({}, { duration: 1.0 });
-      });
-    </script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const headline = api.words(root.querySelector(".display"));
+      const scraps = root.querySelectorAll(".scrap");
+      tl.add(api.enter(gsap, root.querySelector("[data-collage]"), { type: "zoomFromOut", from: "down", duration: 1.1 }), 0)
+        .add(api.kenBurns(gsap, root.querySelector(".collage-zoom"), { from: 1.06, to: 1, duration: 4.6, origin: "40% 55%" }), 0.2)
+        .add(api.enter(gsap, scraps, { type: "flyIn", from: "up-left", stagger: 0.08, duration: 0.7, rotate: -8, rotateTo: 0 }), 0.35)
+        .add(api.enter(gsap, root.querySelectorAll(".mini-w"), { type: "zoomFromOut", from: "right", stagger: 0.12, duration: 0.8 }), 0.7)
+        .add(api.enter(gsap, root.querySelector(".note"), { type: "zoomIn", duration: 0.65 }), 1.05)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.05, duration: 0.68 }), 1.45)
+        .add(api.enter(gsap, root.querySelector(".eyebrow"), { type: "fade", duration: 0.5 }), 1.35)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
   </template>
 </body>
 </html>

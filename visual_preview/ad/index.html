@@ -583,6 +583,10 @@
       background: #f3ebe2;
     }
 
+    .frame iframe.is-waiting {
+      visibility: hidden;
+    }
+
     @media (max-width: 960px) {
       .shell {
         grid-template-columns: 1fr;
@@ -625,7 +629,7 @@
           </button>
         </div>
         <h1>Your business. With an AI workforce.</h1>
-        <p class="sub">90-second master brand ad · rich editorial visuals. Hover the speaking-head icon on each beat to preview narrator copy.</p>
+        <p class="sub">90-second master brand ad · zoom/fly motion language. Hover the speaking-head icon on each beat to preview narrator copy.</p>
       </div>
       <div class="beats" id="beats"></div>
       <div class="controls">
@@ -655,7 +659,7 @@
       </div>
       <div class="viewport">
         <div class="frame" id="preview-frame" data-aspect="16-9">
-          <iframe id="frame" title="Sailnex ad screen" src="screens/01a-open-hook.html?aspect=16-9"></iframe>
+          <iframe id="frame" class="is-waiting" title="Sailnex ad screen" src="screens/01a-open-hook.html?aspect=16-9"></iframe>
         </div>
       </div>
     </main>
@@ -771,16 +775,30 @@
       },
       {
         file: "screens/06-capabilities.html",
-        time: "1:03–1:10",
+        time: "1:03–1:06",
         name: "Capabilities",
-        desc: "Flow + live outcomes",
+        desc: "Flow rail — eight verbs",
+        narrator: "Workflows that can understand, decide, create, communicate, coordinate, execute, monitor, and escalate.",
+      },
+      {
+        file: "screens/06b-capabilities-outcomes.html",
+        time: "1:06–1:10",
+        name: "Outcomes",
+        desc: "Live workflow + closed loops",
         narrator: "Workflows that can understand, decide, create, communicate, coordinate, execute, monitor, and escalate.",
       },
       {
         file: "screens/07-around-you.html",
-        time: "1:10–1:16",
+        time: "1:10–1:13",
         name: "Around you",
-        desc: "Build AI around the company",
+        desc: "Built around the stack you run",
+        narrator: "No need to rebuild your company around AI. We build AI around your company — your CRM, email, calendar, documents, knowledge, and business systems.",
+      },
+      {
+        file: "screens/07b-around-copy.html",
+        time: "1:13–1:16",
+        name: "Around you · Copy",
+        desc: "AI around the company, not the reverse",
         narrator: "No need to rebuild your company around AI. We build AI around your company — your CRM, email, calendar, documents, knowledge, and business systems.",
       },
       {
@@ -841,9 +859,33 @@
     function screenUrl(file) {
       const url = new URL(file, location.href);
       url.searchParams.set("aspect", aspect);
-      url.searchParams.set("v", "2"); // bust stale screen / stage-fit cache
+      url.searchParams.set("v", "4"); // bust stale screen / motion.js cache
       return url.pathname + url.search;
     }
+
+    function revealFrameWhenReady() {
+      const doc = frame.contentDocument;
+      if (!doc) {
+        frame.classList.remove("is-waiting");
+        return;
+      }
+      const start = performance.now();
+      const tick = () => {
+        const w = doc.querySelector("[data-widget-id]");
+        const ready =
+          !w ||
+          w.getAttribute("data-ready") === "true" ||
+          w.getAttribute("data-ready") === "error";
+        if (ready || performance.now() - start > 3000) {
+          frame.classList.remove("is-waiting");
+          return;
+        }
+        requestAnimationFrame(tick);
+      };
+      tick();
+    }
+
+    frame.addEventListener("load", revealFrameWhenReady);
 
     function syncAspectChrome() {
       const info = ASPECTS[aspect];
@@ -975,6 +1017,7 @@
     function show(i) {
       index = (i + screens.length) % screens.length;
       const s = screens[index];
+      frame.classList.add("is-waiting");
       frame.src = screenUrl(s.file);
       title.textContent = `${String(index + 1).padStart(2, "0")} · ${s.name}`;
       meta.textContent = `${s.time} · ${ASPECTS[aspect].label} · ${ASPECTS[aspect].meta}`;

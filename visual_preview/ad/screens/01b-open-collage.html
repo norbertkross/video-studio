@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../shared/tokens.css?v=2" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=4" />
   <style>
     .scene {
       display: grid;
@@ -19,8 +19,6 @@
     }
 
     .scene-label {
-      opacity: 0;
-      animation: fadeUp 1.05s var(--ease) 0.2s forwards;
       max-width: 28rem;
     }
 
@@ -33,9 +31,9 @@
       position: relative;
       width: 1280px;
       height: 520px;
-      opacity: 0;
-      animation: scaleIn 1.2s var(--ease) 0.35s forwards;
+      overflow: hidden;
     }
+    .collage-zoom { position: absolute; inset: 0; }
 
     .collage-base {
       position: absolute;
@@ -70,7 +68,7 @@
       border-radius: 40% / 12%;
       box-shadow: 0 20px 40px rgba(0,0,0,0.35);
       z-index: 3;
-      animation: floatY 6s ease-in-out infinite;
+      animation: none;
     }
 
     .mono.tall {
@@ -142,16 +140,14 @@
     .scrap {
       z-index: 7;
       border-radius: 4px 10px 6px 8px;
-      opacity: 0;
-      animation: paperIn 1.05s var(--ease) forwards, floatTilt 5s ease-in-out infinite;
       font-size: 0.85rem;
     }
 
-    .scrap.s1 { top: 2%; left: 14%; --rot: -8deg; animation-delay: 0.55s, 0s; background: #fff3e6; }
-    .scrap.s2 { top: 10%; right: 10%; --rot: 5deg; animation-delay: 0.7s, 0.4s; background: #eef6f4; color: var(--teal); }
-    .scrap.s3 { bottom: 18%; right: 8%; --rot: -4deg; animation-delay: 0.85s, 0.8s; }
-    .scrap.s4 { bottom: 6%; left: 18%; --rot: 7deg; animation-delay: 1s, 0.2s; background: #fce8de; color: var(--accent-deep); }
-    .scrap.s5 { top: 36%; left: 6%; --rot: -11deg; animation-delay: 1.15s, 1s; }
+    .scrap.s1 { top: 2%; left: 14%; --rot: -8deg; background: #fff3e6; }
+    .scrap.s2 { top: 10%; right: 10%; --rot: 5deg; background: #eef6f4; color: var(--teal); }
+    .scrap.s3 { bottom: 18%; right: 8%; --rot: -4deg; }
+    .scrap.s4 { bottom: 6%; left: 18%; --rot: 7deg; background: #fce8de; color: var(--accent-deep); }
+    .scrap.s5 { top: 36%; left: 6%; --rot: -11deg; }
 
     .mini-w {
       position: absolute;
@@ -163,20 +159,16 @@
       padding: 0.55rem 0.7rem;
       font-size: 0.68rem;
       font-weight: 700;
-      opacity: 0;
-      animation: paperIn 1.05s var(--ease) forwards, floatTilt 5.5s ease-in-out infinite;
     }
     .mini-w small { display: block; font-weight: 500; color: var(--muted); margin-top: 0.15rem; }
-    .mini-w.m1 { top: 52%; right: 6%; --rot: 5deg; animation-delay: 1.4s, 0.3s; width: 28%; }
-    .mini-w.m2 { bottom: 14%; left: 48%; --rot: -4deg; animation-delay: 1.55s, 0.8s; width: 26%; background: #fce8de; color: var(--accent-deep); }
+    .mini-w.m1 { top: 52%; right: 6%; --rot: 5deg; width: 28%; }
+    .mini-w.m2 { bottom: 14%; left: 48%; --rot: -4deg; width: 26%; background: #fce8de; color: var(--accent-deep); }
 
     .note {
       position: absolute;
       z-index: 8;
       bottom: 28%;
       left: 12%;
-      opacity: 0;
-      animation: fadeUp 0.6s var(--ease) 1.35s forwards;
       font-size: 2rem;
     }
   </style>
@@ -204,12 +196,13 @@
   <div class="stage">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
-      <div class="scene">
+      <div class="scene" id="root" data-widget-id="open-collage">
         <div class="scene-label">
           <p class="eyebrow">As it already runs</p>
           <h2 class="display">Your business — customers, tools, and the work in between.</h2>
         </div>
-        <div class="collage" aria-hidden="true">
+        <div class="collage" aria-hidden="true" data-collage>
+          <div class="collage-zoom media-zoom">
           <div class="collage-base">
             <div class="sun"></div>
             <div class="mono"></div>
@@ -231,10 +224,26 @@
           <div class="mini-w m2">Calendar · 4 gaps<small>Approvals pending</small></div>
           <div class="note hand-note">the real work →</div>
         </div>
+        </div>
       </div>
     </div>
     <div class="timecode">0:09 — 0:14</div>
   </div>
-  <script src="../shared/stage-fit.js?v=2"></script>
+  <script src="../shared/stage-fit.js?v=4"></script>
+  <script src="../shared/motion.js?v=4"></script>
+  <script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const headline = api.words(root.querySelector(".display"));
+      const scraps = root.querySelectorAll(".scrap");
+      tl.add(api.enter(gsap, root.querySelector("[data-collage]"), { type: "zoomFromOut", from: "down", duration: 1.1 }), 0)
+        .add(api.kenBurns(gsap, root.querySelector(".collage-zoom"), { from: 1.06, to: 1, duration: 4.6, origin: "40% 55%" }), 0.2)
+        .add(api.enter(gsap, scraps, { type: "flyIn", from: "up-left", stagger: 0.08, duration: 0.7, rotate: -8, rotateTo: 0 }), 0.35)
+        .add(api.enter(gsap, root.querySelectorAll(".mini-w"), { type: "zoomFromOut", from: "right", stagger: 0.12, duration: 0.8 }), 0.7)
+        .add(api.enter(gsap, root.querySelector(".note"), { type: "zoomIn", duration: 0.65 }), 1.05)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.05, duration: 0.68 }), 1.45)
+        .add(api.enter(gsap, root.querySelector(".eyebrow"), { type: "fade", duration: 0.5 }), 1.35)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
 </body>
 </html>

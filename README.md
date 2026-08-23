@@ -14,7 +14,7 @@ Most AI video tools jump straight to a final render. This workspace is the step 
 2. Preview the full story beat-by-beat in your browser (16:9 or 9:16).
 3. When it looks right, ask an agent to convert it into a HyperFrames composition and render the video.
 
-Agents read [`AGENTS.md`](./AGENTS.md) (and [`CLAUDE.md`](./CLAUDE.md), which points at it) for standing instructions.
+Agents read [`AGENTS.md`](./AGENTS.md) (and [`CLAUDE.md`](./CLAUDE.md), which points at it) for standing instructions. Scene motion for the Sailnex ad is specified in [`visual_preview/ad/MOTION.md`](./visual_preview/ad/MOTION.md).
 
 ## Quick start
 

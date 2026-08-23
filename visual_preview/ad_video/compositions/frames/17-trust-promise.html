@@ -28,8 +28,8 @@
     }
     .step h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.3rem; }
     .step p { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
-  </style>
-    <div class="stage" id="frame-17-trust-promise" data-composition-id="17-trust-promise" data-start="76" data-duration="4" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-17-trust-promise" data-composition-id="17-trust-promise" data-start="0" data-duration="4" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="wrap" id="root" data-widget-id="trust-promise">
@@ -50,10 +50,11 @@
   </div>
     <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 18 }), 0)
-        .to("#line", { scaleX: 1, duration: 0.9, ease: "power2.out" }, 0.15)
-        .add(api.enter(gsap, root.querySelectorAll("[data-s]"), { y: 26, stagger: 0.1, duration: 0.85 }), 0.25)
-        .to({}, { duration: 1.6 });
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, headline, { type: "zoomFromOut", from: "left", stagger: 0.07, duration: 0.72 }), 0)
+        .to("#line", { scaleX: 1, duration: 0.85, ease: "power2.out" }, 0.2)
+        .add(api.enter(gsap, root.querySelectorAll("[data-s]"), { type: "flyIn", from: "down", stagger: 0.1, duration: 0.75 }), 0.3)
+        .to({}, { duration: 1.25 });
     });
   </script>
   </template>

@@ -35,8 +35,8 @@
     }
     .yes .title { margin: 0; color: var(--accent-deep); }
     .yes p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); font-weight: 600; max-width: 42rem; }
-  </style>
-    <div class="stage" id="frame-12-not-this" data-composition-id="12-not-this" data-start="49" data-duration="4" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-12-not-this" data-composition-id="12-not-this" data-start="0" data-duration="4" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
       <div class="wrap" id="root" data-widget-id="not-this">
@@ -72,11 +72,12 @@
   </div>
     <script>
     MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-      tl.add(api.enter(gsap, root.querySelector(".display"), { y: 16 }), 0)
-        .add(api.enter(gsap, root.querySelectorAll(".card.no"), { y: 28, stagger: 0.1, duration: 0.85 }), 0.15)
-        .to(root.querySelectorAll(".strike"), { opacity: 0.55, duration: 0.75 }, 0.55)
-        .add(api.enter(gsap, root.querySelector(".card.yes"), { y: 24, scale: 0.96, duration: 0.9, ease: "back.out(1.12)" }), 0.7)
-        .to({}, { duration: 1.6 });
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, root.querySelectorAll(".card.no"), { type: "flyIn", from: "up", stagger: 0.1, duration: 0.75 }), 0)
+        .to(root.querySelectorAll(".strike"), { opacity: 0.55, duration: 0.6 }, 0.4)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.05, duration: 0.65 }), 0.55)
+        .add(api.enter(gsap, root.querySelector(".card.yes"), { type: "zoomFromOut", from: "down", duration: 0.9 }), 1.05)
+        .to({}, { duration: 1.15 });
     });
   </script>
   </template>

@@ -14,7 +14,6 @@
     }
 
     .scene-label {
-      opacity: 0;
       max-width: 32rem;
     }
 
@@ -34,7 +33,6 @@
       position: absolute;
       border-radius: 18px;
       padding: 1.5rem 1.6rem;
-      opacity: 0;
       overflow: hidden;
     }
 
@@ -131,18 +129,17 @@
       top: -1%;
       right: 2%;
       z-index: 5;
-      opacity: 0;
     }
-  </style>
-    <div class="stage" id="frame-13-workforce-layer" data-composition-id="13-workforce-layer" data-start="53" data-duration="5" data-width="1920" data-height="1080">
+    </style>
+    <div class="stage" id="frame-13-workforce-layer" data-composition-id="13-workforce-layer" data-start="0" data-duration="5" data-width="1920" data-height="1080">
     <div class="brand-mark"><span class="dot"></span> Sailnex</div>
     <div class="frame-pad">
-      <div class="scene" id="root">
+      <div class="scene" id="root" data-widget-id="workforce-layer">
         <div class="scene-label">
           <p class="eyebrow">How it sits on the business</p>
           <h2 class="display">A Sailnex layer over the way you already operate.</h2>
         </div>
-        <div class="stack" aria-hidden="true" data-layout-allow-overlap data-layout-allow-occlusion>
+        <div class="stack" aria-hidden="true">
           <div class="paint-tag"><span class="paint-banner" style="font-size:0.75rem;">Sailnex layer</span></div>
           <div class="layer base">
             <h3>Business foundation</h3>
@@ -171,15 +168,17 @@
     <div class="timecode">0:53 — 0:58</div>
   </div>
     <script>
-      MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
-        tl.add(api.enter(gsap, root.querySelector(".scene-label"), { y: 18, duration: 1.05 }), 0.15)
-          .add(api.enter(gsap, root.querySelector(".layer.base"), { type: "scale", scale: 0.94, y: 32, duration: 1.15 }), 0.35)
-          .add(api.enter(gsap, root.querySelector(".layer.ops"), { type: "scale", scale: 0.94, y: 32, duration: 1.15 }), 0.7)
-          .add(api.enter(gsap, root.querySelector(".layer.ai"), { type: "scale", scale: 0.94, y: 32, duration: 1.15 }), 1.1)
-          .add(api.enter(gsap, root.querySelector(".paint-tag"), { type: "pop", scale: 0.92, y: 0, duration: 1.05 }), 1.45)
-          .to({}, { duration: 1.5 });
-      });
-    </script>
+    MotionWidget.mount(document.getElementById("root"), (gsap, tl, root, api) => {
+      const headline = api.words(root.querySelector(".display"));
+      tl.add(api.enter(gsap, root.querySelector(".layer.base"), { type: "flyIn", from: "down", duration: 0.8 }), 0)
+        .add(api.enter(gsap, root.querySelector(".layer.ops"), { type: "zoomFromOut", from: "right", duration: 0.85 }), 0.18)
+        .add(api.enter(gsap, root.querySelector(".layer.ai"), { type: "zoomFromOut", from: "up-left", duration: 0.9 }), 0.38)
+        .add(api.enter(gsap, root.querySelector(".paint-tag"), { type: "zoomIn", duration: 0.65 }), 0.7)
+        .add(api.enter(gsap, headline, { type: "zoomIn", stagger: 0.05, duration: 0.68 }), 0.85)
+        .add(api.enter(gsap, root.querySelector(".eyebrow"), { type: "fade", duration: 0.45 }), 0.75)
+        .to({}, { duration: 1.2 });
+    });
+  </script>
   </template>
 </body>
 </html>
